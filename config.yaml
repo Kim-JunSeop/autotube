@@ -6,6 +6,9 @@ common:
   # private | unlisted | public
   # ※ Google API 감사를 통과하기 전에는 public으로 해도 유튜브가 '비공개'로 잠급니다.
   privacy: private
+  # 예약 공개: 올린 영상을 다음 '09:00'(한국 시간)에 유튜브가 자동 공개합니다. 비우면 위 privacy 대로 바로 적용.
+  publish_time: "09:00"
+  publish_min_lead_hours: 1   # 공개까지 1시간도 안 남았으면 그다음 날 09:00 으로
   width: 1920
   height: 1080
   fps: 30

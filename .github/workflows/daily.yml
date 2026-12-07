@@ -2,9 +2,10 @@ name: daily-videos
 
 on:
   schedule:
-    - cron: "17 22 * * *"   # 매일 07:17 KST → 시사: 해외 뉴스 브리핑 롱폼
-    - cron: "43 7 * * *"    # 매일 16:43 KST → 키즈: 동물 상식 롱폼
-    - cron: "13 10 * * *"   # 매일 19:13 KST → 만약에: 과학 상상 쇼츠
+    # 제작 시작 시간 (공개는 모두 config.yaml 의 publish_time = 09:00 에 예약)
+    - cron: "17 21 * * *"   # 매일 06:17 KST → 시사: 해외 뉴스 롱폼 → 같은 날 09:00 공개 (최신 뉴스 유지)
+    - cron: "43 7 * * *"    # 매일 16:43 KST → 키즈: 동물 상식 롱폼 → 다음 날 09:00 공개
+    - cron: "13 10 * * *"   # 매일 19:13 KST → 만약에: 과학 상상 쇼츠 → 다음 날 09:00 공개
   workflow_dispatch:         # Actions 탭에서 수동 실행
     inputs:
       kind:
@@ -37,7 +38,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "kind=${{ inputs.kind }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "17 22 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "17 21 * * *" ]; then
             echo "kind=news" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "13 10 * * *" ]; then
             echo "kind=whatif" >> "$GITHUB_OUTPUT"

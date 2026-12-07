@@ -49,7 +49,9 @@ def _fit_tags(tags, limit=450):
     return out
 
 
-def upload(video_path, thumb_path, title, description, tags, category_id, made_for_kids, privacy, channel=None):
+def upload(video_path, thumb_path, title, description, tags, category_id, made_for_kids, privacy, channel=None,
+           publish_at=None):
+    """publish_at(UTC, 예: 2026-12-08T00:00:00Z)이 있으면 비공개로 올린 뒤 그 시각에 유튜브가 자동 공개합니다."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
@@ -64,11 +66,13 @@ def upload(video_path, thumb_path, title, description, tags, category_id, made_f
             "defaultAudioLanguage": "ko",
         },
         "status": {
-            "privacyStatus": privacy,
+            "privacyStatus": "private" if publish_at else privacy,
             "selfDeclaredMadeForKids": bool(made_for_kids),
             "embeddable": True,
         },
     }
+    if publish_at:
+        body["status"]["publishAt"] = publish_at
     media = MediaFileUpload(video_path, mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
 

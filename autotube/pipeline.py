@@ -1,5 +1,5 @@
 """두 채널 공통 제작 흐름: 장면 목록 → 내레이션 → 렌더 → 완성본 → 썸네일 → 업로드 → 기록."""
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -66,13 +66,31 @@ def make_thumbnail(media: dict, text: str, badge: str, work: Path, style: str):
     return graphics.thumbnail(frame, text, badge, work / "thumbnail.jpg", style)
 
 
+def next_publish_time(cfg):
+    """config common.publish_time(예: "09:00", 한국 시간) 기준 다음 공개 시각(UTC 문자열).
+    지금부터 publish_min_lead_hours 시간 이내면 그다음 날로 넘깁니다."""
+    t = cfg["common"].get("publish_time")
+    if not t:
+        return None, None
+    hh, mm = (int(x) for x in str(t).split(":"))
+    now = today()
+    cand = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    if cand < now + timedelta(hours=float(cfg["common"].get("publish_min_lead_hours", 1))):
+        cand += timedelta(days=1)
+    return cand.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), cand
+
+
 def publish(final, thumb, title, description, tags, section_cfg, cfg, upload: bool):
     """thumb=None 이면 썸네일 생략(쇼츠)."""
     if not upload:
         log("업로드 생략(--no-upload/오프라인). 결과물: " + final)
         return None
+    publish_at, local = next_publish_time(cfg)
     vid = uploader.upload(final, thumb, title, description, tags, section_cfg["category_id"],
-                          section_cfg["made_for_kids"], cfg["common"]["privacy"], section_cfg.get("channel"))
-    notify.send(f"✅ 업로드 완료 ({cfg['common']['privacy']})\n{title}\nhttps://youtu.be/{vid}\n"
+                          section_cfg["made_for_kids"], cfg["common"]["privacy"], section_cfg.get("channel"),
+                          publish_at=publish_at)
+    when = f"{local:%m월 %d일 %H:%M} 공개 예약" if local else cfg["common"]["privacy"]
+    log(f"공개 설정: {when}")
+    notify.send(f"✅ 업로드 완료 ({when})\n{title}\nhttps://youtu.be/{vid}\n"
                 f"Studio: https://studio.youtube.com/video/{vid}/edit")
     return vid
