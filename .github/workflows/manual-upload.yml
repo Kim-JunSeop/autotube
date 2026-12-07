@@ -1,0 +1,41 @@
+name: manual-upload
+
+# manual-uploads 브랜치에 올린 완성 영상(uploads/)을 한 번 업로드합니다. 결과는 manual-upload-results 브랜치.
+on:
+  push:
+    branches: [manual-uploads]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autotube
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth requests pyyaml
+      - name: Upload videos
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+        run: python uploads/run_upload.py 2>&1 | tee upload.log
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p results && cp upload.log results/ 2>/dev/null || true
+          cd results
+          git init -q -b manual-upload-results
+          git config user.name "autotube-bot"
+          git config user.email "autotube-bot@users.noreply.github.com"
+          git add -A && git commit -qm "manual upload results $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" manual-upload-results
