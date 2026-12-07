@@ -1,0 +1,29 @@
+{
+  "hook_title": "중력이 사라진다면?",
+  "title": "중력이 5초 동안 사라진다면?",
+  "description": "샘플",
+  "tags": [
+    "과학"
+  ],
+  "scenes": [
+    {
+      "sentences": [
+        "중력이 5초 동안 사라진다면?"
+      ],
+      "search_en": "kids floating in a classroom with pencils floating"
+    },
+    {
+      "sentences": [
+        "모든 물건이 둥둥 떠올라요."
+      ],
+      "search_en": "a ball floating above a playground"
+    },
+    {
+      "sentences": [
+        "실제로는 중력이 사라지지 않으니 걱정 없어요!"
+      ],
+      "search_en": "kids landing softly on grass, smiling"
+    }
+  ],
+  "fallback_en": "space"
+}

@@ -14,13 +14,39 @@ common:
   output_dir: output
 
 kids:
+  # mode: ai    → AI 그림(Higgsfield) 롱폼 동화 + 쇼츠 '만약에?'   (HF_API_KEY_ID/SECRET 필요)
+  # mode: stock → 무료 스톡 영상(Pixabay) 동물 상식 롱폼 + 쇼츠
+  mode: stock
+  ai:
+    series_name: 토리와 모모
+    story_scenes: 9            # 동화 장면 수 (장면당 그림 1장)
+    resolution: 2K
+    story_style_en: >-
+      Soft 2D children's picture book illustration, warm pastel colors, clean rounded shapes,
+      gentle soft lighting, cute friendly characters, consistent cartoon style, wide shot
+    whatif_style_en: >-
+      Bright colorful kid-friendly 3D cartoon illustration, playful and vivid, clear simple composition,
+      vertical poster framing
+    characters:                # 고정 캐릭터 (외모 묘사가 매 그림에 똑같이 들어가서 일관성 유지)
+      - id: tori
+        name_ko: 토리
+        personality: 호기심 많고 씩씩한 아기 여우. 먼저 나서서 해 보는 편
+        look_en: "Tori, a small cheerful orange fox cub with big round dark eyes, cream-white belly and tail tip, wearing a light blue scarf"
+      - id: momo
+        name_ko: 모모
+        personality: 조심성 많고 다정한 아기 토끼. 꼼꼼하게 생각하는 편
+        look_en: "Momo, a small round fluffy white bunny with long ears with pink insides and rosy cheeks, wearing a yellow raincoat"
+      - id: bori
+        name_ko: 보리
+        personality: 느긋하고 힘센 아기 곰. 친구를 잘 도와줌
+        look_en: "Bori, a chubby little brown bear cub with a round tummy, wearing a small green backpack"
   channel: kids              # 업로드할 채널: Secrets의 YT_REFRESH_TOKEN_KIDS (없으면 YT_REFRESH_TOKEN)
   # 음성: "supertonic:번호"(오프라인 무료, 0~4 여성 / 5~9 남성) 또는 edge-tts 이름(예: ko-KR-SunHiNeural)
   voice: "supertonic:1"
   rate: "-4%"
   bgm_dir: assets/bgm/kids   # 직접 합성한 저작권 free 음악. 원하는 mp3를 추가해도 됩니다
   scenes: 7                  # 롱폼 본문 장면 수 (장면당 2~4문장 → 약 2~3분)
-  shorts: true               # 같은 주제로 세로 쇼츠 1개 추가 제작·업로드
+  shorts: false              # true 면 같은 주제로 동물 쇼츠도 추가 (지금은 '만약에' 쇼츠가 따로 있음)
   category_id: "27"          # Education
   made_for_kids: true
   # 날짜별로 돌아가며 주제 영역을 고릅니다. Claude가 그 안에서 겹치지 않는 세부 주제를 정합니다.
@@ -57,3 +83,12 @@ news:
     - {name: Al Jazeera, url: "https://www.aljazeera.com/xml/rss/all.xml"}
   base_tags: [해외뉴스, 오늘의뉴스, 뉴스요약, 세계뉴스, 브리핑]
   outro_card: "내일 아침에 또 만나요"
+
+whatif:                      # '만약에?' 과학 상상 쇼츠 (하루 1개, 세로 약 35초)
+  channel: kids              # 키즈 채널에 업로드 (YT_REFRESH_TOKEN_KIDS 없으면 YT_REFRESH_TOKEN)
+  voice: "supertonic:1"
+  rate: "+2%"
+  bgm_dir: assets/bgm/kids
+  category_id: "28"          # Science & Technology
+  made_for_kids: true
+  base_tags: [만약에, 과학, 어린이과학, 상상, 쇼츠]

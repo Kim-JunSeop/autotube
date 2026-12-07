@@ -48,6 +48,16 @@ def _credits(media_list):
 
 
 def run(cfg, upload=True):
+    """config 의 kids.mode 에 따라 AI 그림 동화(ai) 또는 스톡 영상 상식(stock)."""
+    from . import aiimage, kids_ai
+    if cfg["kids"].get("mode", "stock") == "ai":
+        if aiimage.available():
+            return kids_ai.run(cfg, upload)
+        log("HF_API_KEY_ID/SECRET 이 없어 스톡 영상 모드로 대신 만듭니다")
+    return run_stock(cfg, upload)
+
+
+def run_stock(cfg, upload=True):
     sec, common = cfg["kids"], cfg["common"]
     W, H = common["width"], common["height"]
     hist = load_history()

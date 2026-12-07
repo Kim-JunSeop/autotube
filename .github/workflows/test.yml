@@ -1,6 +1,6 @@
 name: test-run
 
-# 업로드 없이 영상 4개(키즈·뉴스 × 롱폼·쇼츠)를 만들고 유튜브 연결만 확인합니다.
+# 업로드 없이 하루치 영상 3개(키즈·시사·만약에)를 만들고 유튜브 연결만 확인합니다.
 # 결과(로그·영상·썸네일)는 test-results 브랜치에 저장됩니다.
 on:
   push:
@@ -23,6 +23,8 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
+      HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -49,7 +51,7 @@ jobs:
       - name: Check secrets are present (values hidden)
         run: |
           mkdir -p results
-          for k in ANTHROPIC_API_KEY PIXABAY_API_KEY YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN YT_REFRESH_TOKEN_KIDS YT_REFRESH_TOKEN_NEWS; do
+          for k in ANTHROPIC_API_KEY PIXABAY_API_KEY HF_API_KEY_ID HF_API_KEY_SECRET YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN YT_REFRESH_TOKEN_KIDS YT_REFRESH_TOKEN_NEWS; do
             if [ -n "${!k}" ]; then echo "OK: $k 등록됨" ; else echo "-- $k 없음"; fi
           done | tee results/secrets.txt
 
@@ -61,7 +63,7 @@ jobs:
         run: |
           [ -z "$ANTHROPIC_MODEL" ] && unset ANTHROPIC_MODEL
           set -o pipefail
-          for k in kids news; do
+          for k in kids news whatif; do
             if python run.py $k --no-upload 2>&1 | tee results/$k.log; then echo "OK: $k" >> results/status.txt
             else echo "FAIL: $k" >> results/status.txt; fi
           done

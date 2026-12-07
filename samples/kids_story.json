@@ -1,0 +1,47 @@
+{
+  "episode_title": "무지개 연못의 비밀",
+  "title": "토리와 모모 | 무지개 연못의 비밀 🌈",
+  "thumb_text": "연못이 사라졌다?",
+  "description": "샘플 에피소드입니다.",
+  "tags": [
+    "동화"
+  ],
+  "lesson": "친구와 힘을 합치면 어려운 일도 해낼 수 있어요.",
+  "scenes": [
+    {
+      "characters": [
+        "tori",
+        "momo"
+      ],
+      "image_en": "Tori and Momo waving hello in a sunny meadow",
+      "sentences": [
+        "안녕, 친구들!",
+        "오늘도 토리와 모모가 놀러 나왔어요."
+      ]
+    },
+    {
+      "characters": [
+        "tori",
+        "momo",
+        "bori"
+      ],
+      "image_en": "three friends looking at a dried up pond, worried faces",
+      "sentences": [
+        "그런데 연못이 말라 있었어요.",
+        "\"어떡하지?\" 모모가 걱정했어요."
+      ]
+    },
+    {
+      "characters": [
+        "tori",
+        "momo",
+        "bori"
+      ],
+      "image_en": "friends carrying water together with buckets, smiling, rainbow",
+      "sentences": [
+        "셋이 힘을 합쳐 물을 날랐어요.",
+        "연못에 무지개가 떴어요!"
+      ]
+    }
+  ]
+}
