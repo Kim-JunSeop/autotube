@@ -1,0 +1,1 @@
+OK [공용]: 토큰 정상 · 채널 = 김준섭 · 권한 = https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload
