@@ -1,0 +1,103 @@
+name: daily-videos
+
+on:
+  schedule:
+    - cron: "17 22 * * *"   # 매일 07:17 KST → 해외 뉴스 브리핑
+    - cron: "43 7 * * *"    # 매일 16:43 KST → 키즈 영상
+  workflow_dispatch:         # Actions 탭에서 수동 실행
+    inputs:
+      kind:
+        description: "kids 또는 news"
+        required: true
+        default: kids
+        type: choice
+        options: [kids, news]
+      no_upload:
+        description: "업로드 없이 영상만 만들기 (결과는 Artifacts에서 다운로드)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: autotube
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # state/history.json 기록 커밋용
+
+jobs:
+  make-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decide which video
+        id: kind
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "kind=${{ inputs.kind }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "17 22 * * *" ]; then
+            echo "kind=news" >> "$GITHUB_OUTPUT"
+          else
+            echo "kind=kids" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg + Korean fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+
+      - run: pip install -r requirements.txt
+
+      - name: Cache Korean voice model
+        uses: actions/cache@v4
+        with:
+          path: models/supertonic3
+          key: supertonic3-v1
+
+      - name: Get offline Korean voice (first run only)
+        run: python tools/get_supertonic.py
+
+      - name: Make video and upload
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -z "$ANTHROPIC_MODEL" ] && unset ANTHROPIC_MODEL
+          if [ "${{ inputs.no_upload }}" = "true" ]; then
+            python run.py "${{ steps.kind.outputs.kind }}" --no-upload
+          else
+            python run.py "${{ steps.kind.outputs.kind }}"
+          fi
+
+      - name: Save produced video (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.kind.outputs.kind }}-video
+          path: |
+            output/*/final.mp4
+            output/*/thumbnail.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit history (중복 주제 방지 기록)
+        if: success()
+        run: |
+          git config user.name "autotube-bot"
+          git config user.email "autotube-bot@users.noreply.github.com"
+          git add state/history.json
+          git diff --cached --quiet || git commit -m "history: ${{ steps.kind.outputs.kind }} $(date -u +%F)"
+          git pull --rebase -q && git push -q

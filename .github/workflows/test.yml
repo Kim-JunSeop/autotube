@@ -1,0 +1,81 @@
+name: test-run
+
+# 업로드 없이 영상 4개(키즈·뉴스 × 롱폼·쇼츠)를 만들고 유튜브 연결만 확인합니다.
+# 결과(로그·영상·썸네일)는 test-results 브랜치에 저장됩니다.
+on:
+  push:
+    branches: [main]
+    paths: ["test-trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autotube
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg + Korean fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: models/supertonic3
+          key: supertonic3-v1
+      - run: python tools/get_supertonic.py
+
+      - name: Check secrets are present (values hidden)
+        run: |
+          mkdir -p results
+          for k in ANTHROPIC_API_KEY PIXABAY_API_KEY YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do
+            if [ -n "${!k}" ]; then echo "OK: $k 등록됨" ; else echo "FAIL: $k 없음"; fi
+          done | tee results/secrets.txt
+
+      - name: YouTube connection check (no upload)
+        run: python tools/check_youtube.py 2>&1 | tee results/youtube.txt
+        continue-on-error: true
+
+      - name: Make videos (no upload)
+        run: |
+          [ -z "$ANTHROPIC_MODEL" ] && unset ANTHROPIC_MODEL
+          set -o pipefail
+          for k in kids news; do
+            if python run.py $k --no-upload 2>&1 | tee results/$k.log; then echo "OK: $k" >> results/status.txt
+            else echo "FAIL: $k" >> results/status.txt; fi
+          done
+        continue-on-error: true
+
+      - name: Save results to test-results branch
+        if: always()
+        run: |
+          for d in output/*/; do
+            n=$(basename "$d")
+            for f in long.mp4 short.mp4 thumbnail.jpg; do [ -f "$d$f" ] && cp "$d$f" "results/${n%%-*}_$f"; done
+          done
+          ls -la results
+          cd results
+          git init -q -b test-results
+          git config user.name "autotube-bot"
+          git config user.email "autotube-bot@users.noreply.github.com"
+          git add -A && git commit -qm "test results $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results

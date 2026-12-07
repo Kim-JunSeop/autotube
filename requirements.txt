@@ -1,0 +1,12 @@
+anthropic>=0.40
+edge-tts>=6.1
+feedparser>=6.0
+google-api-python-client>=2.100
+google-auth>=2.20
+google-auth-oauthlib>=1.0
+pillow>=10.0
+pyyaml>=6.0
+requests>=2.31
+numpy>=1.26
+sherpa-onnx>=1.12
+soundfile>=0.12

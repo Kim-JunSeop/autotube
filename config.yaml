@@ -1,0 +1,57 @@
+# ─────────────────────────────────────────────
+#  AutoTube 설정 파일 — 여기만 바꾸면 주제/음성/공개설정이 바뀝니다
+# ─────────────────────────────────────────────
+
+common:
+  # private | unlisted | public
+  # ※ Google API 감사를 통과하기 전에는 public으로 해도 유튜브가 '비공개'로 잠급니다.
+  privacy: private
+  width: 1920
+  height: 1080
+  fps: 30
+  bgm_dir: assets/bgm        # 기본 배경음악 폴더 (kids/news 별 폴더가 우선)
+  bgm_volume: 0.12
+  output_dir: output
+
+kids:
+  # 음성: "supertonic:번호"(오프라인 무료, 0~4 여성 / 5~9 남성) 또는 edge-tts 이름(예: ko-KR-SunHiNeural)
+  voice: "supertonic:1"
+  rate: "-4%"
+  bgm_dir: assets/bgm/kids   # 직접 합성한 저작권 free 음악. 원하는 mp3를 추가해도 됩니다
+  scenes: 7                  # 롱폼 본문 장면 수 (장면당 2~4문장 → 약 2~3분)
+  shorts: true               # 같은 주제로 세로 쇼츠 1개 추가 제작·업로드
+  category_id: "27"          # Education
+  made_for_kids: true
+  # 날짜별로 돌아가며 주제 영역을 고릅니다. Claude가 그 안에서 겹치지 않는 세부 주제를 정합니다.
+  themes:
+    - 아프리카 초원의 동물
+    - 바다 생물
+    - 곤충과 작은 생물
+    - 새
+    - 숲 속 동물
+    - 극지방 동물
+    - 농장 동물
+    - 날씨와 하늘
+    - 식물과 꽃
+    - 우리 몸의 신기한 점
+  base_tags: [어린이, 유아교육, 동물, 키즈, 상식, 어린이동화]
+  outro_card: "오늘도 함께해 줘서 고마워요!"
+
+news:
+  voice: "supertonic:6"
+  rate: "+3%"
+  bgm_dir: assets/bgm/news
+  stories: 4                 # 롱폼 브리핑에 넣을 기사 수
+  shorts: true               # 그중 3개를 골라 세로 쇼츠 1개 추가 제작·업로드
+  category_id: "25"          # News & Politics
+  made_for_kids: false
+  lookback_hours: 30
+  feeds:
+    - {name: BBC News World, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
+    - {name: BBC News Technology, url: "https://feeds.bbci.co.uk/news/technology/rss.xml"}
+    - {name: BBC News Business, url: "https://feeds.bbci.co.uk/news/business/rss.xml"}
+    - {name: NPR News, url: "https://feeds.npr.org/1001/rss.xml"}
+    - {name: The Guardian World, url: "https://www.theguardian.com/world/rss"}
+    - {name: Al Jazeera, url: "https://www.aljazeera.com/xml/rss/all.xml"}
+  base_tags: [해외뉴스, 오늘의뉴스, 뉴스요약, 세계뉴스, 브리핑]
+  outro_card: "내일 아침에 또 만나요"

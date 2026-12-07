@@ -1,0 +1,77 @@
+{
+  "topic": "기린",
+  "title": "기린은 왜 목이 길까요? 🦒 키 큰 친구 기린 이야기",
+  "thumb_text": "기린 목의 비밀",
+  "description": "세상에서 가장 키가 큰 동물, 기린에 대해 알아봐요. 기린이 무엇을 먹는지, 어떻게 잠을 자는지 쉽고 재미있게 소개합니다.",
+  "tags": [
+    "기린",
+    "아프리카동물",
+    "동물상식",
+    "유아동물",
+    "어린이교육"
+  ],
+  "intro": [
+    "안녕하세요, 친구들!",
+    "오늘은 키가 아주 큰 친구, 기린을 만나 볼 거예요."
+  ],
+  "scenes": [
+    {
+      "search_en": "giraffe savanna",
+      "sentences": [
+        "기린은 세상에서 가장 키가 큰 동물이에요.",
+        "다 자란 기린은 집 두 층만큼 커요."
+      ]
+    },
+    {
+      "search_en": "giraffe eating leaves",
+      "sentences": [
+        "기린은 높은 나무의 잎을 먹어요.",
+        "긴 목 덕분에 다른 동물이 닿지 않는 잎도 먹을 수 있어요."
+      ]
+    },
+    {
+      "search_en": "giraffe tongue",
+      "sentences": [
+        "기린의 혀는 아주 길고 색이 진해요.",
+        "혀로 나뭇잎을 쏙 감아서 먹는답니다."
+      ]
+    },
+    {
+      "search_en": "giraffe walking",
+      "sentences": [
+        "퀴즈! 기린 목뼈는 몇 개일까요?",
+        "잠깐 생각해 볼까요?",
+        "정답은 일곱 개! 우리랑 똑같아요."
+      ]
+    }
+  ],
+  "outro": [
+    "오늘은 키 큰 친구 기린을 알아봤어요.",
+    "다음에 또 만나요, 안녕!"
+  ],
+  "short": {
+    "hook_title": "기린 혀는 무슨 색?",
+    "title": "기린 혀는 무슨 색일까? 🦒",
+    "description": "기린의 신기한 혀 이야기",
+    "scenes": [
+      {
+        "search_en": "giraffe head",
+        "sentences": [
+          "기린 혀는 무슨 색일까요?"
+        ]
+      },
+      {
+        "search_en": "giraffe tongue",
+        "sentences": [
+          "정답은 짙은 보라색이에요!"
+        ]
+      },
+      {
+        "search_en": "giraffe eating",
+        "sentences": [
+          "긴 영상에서 더 만나요!"
+        ]
+      }
+    ]
+  }
+}
