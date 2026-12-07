@@ -11,25 +11,31 @@
   "stories": [
     {
       "headline_ko": "샘플 헤드라인 첫 번째 소식",
-      "search_en": "city skyline",
       "sentences": [
         "첫 번째 샘플 문장입니다.",
         "편집 테스트를 위한 두 번째 문장입니다."
       ],
       "sources": [
         0
-      ]
+      ],
+      "category": "economy",
+      "trend": "down",
+      "key_figure": "−6,000개",
+      "key_caption": "미국 11월 비농업 일자리 증감"
     },
     {
       "headline_ko": "두 번째 소식은 기술 분야입니다",
-      "search_en": "server room",
       "sentences": [
         "두 번째 기사 요약 문장입니다.",
         "자막과 헤드라인이 잘 보이는지 확인합니다."
       ],
       "sources": [
         1
-      ]
+      ],
+      "category": "tech",
+      "trend": "none",
+      "key_figure": "23시간 거래",
+      "key_caption": "미국 주식시장 거래 시간 확대"
     }
   ],
   "outro": [

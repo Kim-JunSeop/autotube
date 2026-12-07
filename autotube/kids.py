@@ -11,7 +11,9 @@ SYSTEM = """당신은 4~8세 어린이를 위한 한국어 교육 유튜브 채�
 - 사실만 말하세요. 확실하지 않은 숫자나 주장은 쓰지 마세요.
 - 무섭거나 폭력적인 묘사(사냥 장면의 잔인함 등), 위험한 행동 따라하기는 금지.
 - 매번 구성에 변화를 주세요. 롱폼 본문 장면 중 하나는 꼭 '퀴즈' 장면(질문 → "잠깐 생각해 볼까요?" → 정답)으로 만드세요.
-- search_en 은 무료 스톡 영상 사이트에서 찾을 구체적인 영어 검색어입니다 (예: "giraffe eating leaves savanna"). 사람 얼굴이 주인공인 검색어는 피하세요.
+- subject_en 은 오늘 주인공의 영어 이름 한 단어입니다 (예: "octopus", "giraffe", "penguin"). 스톡 영상 사이트에 영상이 많은, 눈에 보이는 대상으로 정하세요.
+- 모든 search_en 은 subject_en 으로 시작하고, 그 주인공이 실제로 화면에 보이는 장면이어야 합니다 (예: "octopus swimming", "octopus tentacles close up").
+  비유나 추상적인 장면(예: "squeeze", "lime", "small gap")은 쓰지 마세요. 사람 얼굴이 주인공인 검색어도 피하세요.
 - 반드시 JSON 하나만 출력하세요."""
 
 PROMPT = """오늘의 주제 영역: {theme}
@@ -23,7 +25,8 @@ PROMPT = """오늘의 주제 영역: {theme}
   마지막 문장은 "긴 영상에서 더 만나요" 같은 안내.
 
 {{
-  "topic": "세부 주제 (예: 기린)",
+  "topic": "세부 주제 (예: 문어)",
+  "subject_en": "주인공 영어 한 단어 (예: octopus)",
   "title": "롱폼 유튜브 제목 (50자 이내, 호기심을 끄는 문장, 이모지 최대 1개)",
   "thumb_text": "썸네일 큰 글씨 (12자 이내, 퀴즈 정답을 드러내지 말 것)",
   "description": "영상 설명 3~4문장 (부모님이 읽는다고 생각하고)",
@@ -60,6 +63,7 @@ def run(cfg, upload=True):
         required_keys=("title", "intro", "scenes", "outro"),
     )
     work = workdir("kids")
+    subject = (script.get("subject_en") or "").strip().split(" ")[0] or None
     used = set(hist["pexels_used"])
     hashtags = " ".join(f"#{t.replace(' ', '')}" for t in script.get("tags", [])[:3])
     tags = sec["base_tags"] + script.get("tags", [])
@@ -71,7 +75,7 @@ def run(cfg, upload=True):
                            "path": graphics.title_card(script["title"], "", work / "intro.jpg", W, H, "kids")}}]
     long_media = []
     for i, sc in enumerate(script["scenes"]):
-        media = get_media(sc["search_en"], used, work, i)
+        media = get_media(sc["search_en"], used, work, i, subject=subject)
         long_media.append(media)
         segments.append({"sentences": sc["sentences"], "media": media})
     outro = graphics.title_card(sec["outro_card"], script.get("topic", ""), work / "outro.jpg", W, H, "kids")
@@ -90,7 +94,7 @@ def run(cfg, upload=True):
                                               1080, 1920, "kids")
         s_segments, s_media = [], []
         for i, sc in enumerate(short["scenes"]):
-            media = get_media(sc["search_en"], used, work, i, portrait=True)
+            media = get_media(sc["search_en"], used, work, i, portrait=True, subject=subject)
             s_media.append(media)
             s_segments.append({"sentences": sc["sentences"], "media": media, "overlay": title_png})
         s_final = build_video(s_segments, work, cfg, "kids", sec["voice"], sec["rate"], sec.get("bgm_dir"),

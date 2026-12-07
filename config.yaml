@@ -14,6 +14,7 @@ common:
   output_dir: output
 
 kids:
+  channel: kids              # 업로드할 채널: Secrets의 YT_REFRESH_TOKEN_KIDS (없으면 YT_REFRESH_TOKEN)
   # 음성: "supertonic:번호"(오프라인 무료, 0~4 여성 / 5~9 남성) 또는 edge-tts 이름(예: ko-KR-SunHiNeural)
   voice: "supertonic:1"
   rate: "-4%"
@@ -38,11 +39,12 @@ kids:
   outro_card: "오늘도 함께해 줘서 고마워요!"
 
 news:
+  channel: news              # 업로드할 채널: Secrets의 YT_REFRESH_TOKEN_NEWS (없으면 YT_REFRESH_TOKEN)
   voice: "supertonic:6"
   rate: "+3%"
   bgm_dir: assets/bgm/news
   stories: 4                 # 롱폼 브리핑에 넣을 기사 수
-  shorts: true               # 그중 3개를 골라 세로 쇼츠 1개 추가 제작·업로드
+  shorts: false              # true 로 바꾸면 그중 3개를 골라 세로 쇼츠 1개도 추가 제작·업로드
   category_id: "25"          # News & Politics
   made_for_kids: false
   lookback_hours: 30

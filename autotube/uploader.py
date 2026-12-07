@@ -9,14 +9,23 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube"]
 
 
-def _client():
+def _refresh_token(channel=None):
+    """채널별 토큰(YT_REFRESH_TOKEN_KIDS / _NEWS)이 있으면 그걸, 없으면 공용 YT_REFRESH_TOKEN 사용."""
+    if channel:
+        tok = os.environ.get(f"YT_REFRESH_TOKEN_{channel.upper()}")
+        if tok:
+            return tok
+    return os.environ["YT_REFRESH_TOKEN"]
+
+
+def _client(channel=None):
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
 
     creds = Credentials(
         None,
-        refresh_token=os.environ["YT_REFRESH_TOKEN"],
+        refresh_token=_refresh_token(channel),
         client_id=os.environ["YT_CLIENT_ID"],
         client_secret=os.environ["YT_CLIENT_SECRET"],
         token_uri="https://oauth2.googleapis.com/token",
@@ -40,11 +49,11 @@ def _fit_tags(tags, limit=450):
     return out
 
 
-def upload(video_path, thumb_path, title, description, tags, category_id, made_for_kids, privacy):
+def upload(video_path, thumb_path, title, description, tags, category_id, made_for_kids, privacy, channel=None):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
-    yt = _client()
+    yt = _client(channel)
     body = {
         "snippet": {
             "title": _clean_title(title),

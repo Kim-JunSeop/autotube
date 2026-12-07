@@ -1,12 +1,12 @@
 """해외 뉴스 채널: 하루 1회 실행으로 롱폼 브리핑 1개 + 쇼츠 1개를 만들어 업로드."""
 import json
 
-from . import graphics
+from . import graphics, newsviz
 from .common import log
 from .llm import generate_json
 from .pipeline import (build_video, load_history, make_thumbnail, publish, save_history, today,
                        workdir)
-from .sources import fetch_news, get_media
+from .sources import fetch_news
 
 SYSTEM = """당신은 한국어 해외뉴스 브리핑 채널의 기자입니다.
 - 주어진 기사 목록(제목·짧은 요약)만 근거로 씁니다. 목록에 없는 사실, 추측, 의견은 넣지 않습니다.
@@ -14,7 +14,12 @@ SYSTEM = """당신은 한국어 해외뉴스 브리핑 채널의 기자입니다
 - 중립적이고 차분한 합니다체. 한 문장은 45자 이내.
 - 같은 사건을 두 번 고르지 말고, 분야(국제/경제/기술/사회)를 다양하게 고르세요.
 - 사망·폭력 사건은 선정적 표현 없이 사실만.
-- search_en 은 배경 화면용 일반 스톡 영상 검색어입니다. 특정 실존 인물, 로고, 실제 사건 현장이 아닌 일반 장면으로 (예: "stock market screen", "city skyline night", "server room").
+- 화면에는 사진 대신 '핵심 숫자 카드'가 나옵니다. 각 기사마다:
+  category: economy / markets / tech / climate / weather / politics / conflict / disaster / health / science / society / world 중 하나
+  trend: up / down / none (숫자가 오르거나 내린 뉴스일 때만 up/down)
+  key_figure: 카드에 크게 보일 핵심 숫자나 짧은 말 (12자 이내, 예: "−6,000개", "98명 사망", "23시간 거래")
+  key_caption: 그 숫자를 설명하는 한 줄 (24자 이내)
+  key_figure 와 key_caption 은 기사 목록에 있는 사실만 쓰세요.
 - 반드시 JSON 하나만 출력하세요."""
 
 PROMPT = """오늘 날짜: {date}
@@ -32,7 +37,8 @@ PROMPT = """오늘 날짜: {date}
   "description": "영상 설명 2~3문장",
   "tags": ["태그", "... 10개"],
   "intro": ["오늘 브리핑 소개 1~2문장"],
-  "stories": [{{"headline_ko": "자막 헤드라인 (28자 이내)", "search_en": "...", "sentences": ["..."], "sources": [0]}}],
+  "stories": [{{"headline_ko": "자막 헤드라인 (28자 이내)", "category": "economy", "trend": "none",
+               "key_figure": "...", "key_caption": "...", "sentences": ["..."], "sources": [0]}}],
   "outro": ["마무리 1~2문장"],
   "short": {{
     "title": "쇼츠 제목 (40자 이내)",
@@ -74,15 +80,24 @@ def run(cfg, upload=True):
     intro = graphics.title_card(f"{date_str} 해외 뉴스 브리핑", script["title"], work / "intro.jpg", W, H, "news")
     segments = [{"sentences": script["intro"], "media": {"kind": "image", "path": intro, "zoom": 1.03}}]
     first_media, used_sources = None, []
+
+    def src_of(st):
+        idxs = [i for i in st.get("sources", []) if isinstance(i, int) and 0 <= i < len(items)]
+        return [items[i] for i in idxs]
+
+    def card_media(st, name, w, h):
+        srcs = src_of(st)
+        label = "출처: " + ", ".join(dict.fromkeys(s["source"] for s in srcs)) if srcs else ""
+        return newsviz.story_clip(work, name, w, h, st.get("category", "world"), st.get("trend", "none"),
+                                  st.get("key_figure", ""), st.get("key_caption", ""), label)
+
     for i, st in enumerate(script["stories"]):
-        media = get_media(st["search_en"], used, work, i)
+        media = card_media(st, f"story_{i:02d}", W, H)
         first_media = first_media or media
         overlay = graphics.headline_png(f"{i + 1}/{total}  해외 뉴스", st["headline_ko"],
                                         work / f"headline_{i:02d}.png", W, H, "news")
-        segments.append({"sentences": st["sentences"], "media": media, "overlay": overlay, "dim": 0.35})
-        for idx in st.get("sources", []):
-            if isinstance(idx, int) and 0 <= idx < len(items):
-                used_sources.append(items[idx])
+        segments.append({"sentences": st["sentences"], "media": media, "overlay": overlay})
+        used_sources += src_of(st)
     outro = graphics.title_card(sec["outro_card"], date_str, work / "outro.jpg", W, H, "news")
     segments.append({"sentences": script["outro"], "media": {"kind": "image", "path": outro, "zoom": 1.03}})
     final = build_video(segments, work, cfg, "news", sec["voice"], sec["rate"], sec.get("bgm_dir"), name="long")
@@ -92,7 +107,7 @@ def run(cfg, upload=True):
     src_lines = "\n".join(f"- {s['source']}: {s['title']}\n  {s['link']}"
                           for s in {s["link"]: s for s in used_sources}.values())
     disclaimer = ("※ 위 기사들을 참고해 채널이 직접 요약·재구성한 내용입니다. 내레이션은 AI 음성입니다.\n"
-                  "🎬 배경 영상: Pixabay·Pexels (무료 라이선스)")
+                  "🎬 그래픽: 채널 자체 제작")
     description = (f"{script.get('description', '')}\n\n"
                    + "\n".join(f"{i + 1}. {s['headline_ko']}" for i, s in enumerate(script["stories"]))
                    + f"\n\n📰 참고한 원문 기사\n{src_lines}\n\n{disclaimer}")
@@ -109,10 +124,10 @@ def run(cfg, upload=True):
         picks = [p for p in short.get("stories", []) if 0 <= p.get("story_index", -1) < total][:3]
         for k, p in enumerate(picks):
             st = script["stories"][p["story_index"]]
-            media = get_media(st["search_en"], used, work, 20 + k, portrait=True)
+            media = card_media(st, f"s_story_{k}", VW, VH)
             hl = graphics.headline_png(f"{k + 1}/{len(picks)}  해외뉴스", st["headline_ko"],
                                        work / f"s_headline_{k}.png", VW, VH, "news")
-            s_segments.append({"sentences": p["sentences"], "media": media, "overlay": hl, "dim": 0.4})
+            s_segments.append({"sentences": p["sentences"], "media": media, "overlay": hl})
         s_outro = graphics.title_card("자세한 내용은", "브리핑 영상에서", work / "s_outro.jpg", VW, VH, "news")
         s_segments.append({"sentences": [short.get("outro", "자세한 내용은 브리핑 영상에서 확인하세요.")],
                            "media": {"kind": "image", "path": s_outro, "zoom": 1.03}})

@@ -27,6 +27,8 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+      YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,7 +38,7 @@ jobs:
       - name: Install ffmpeg + Korean fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk librsvg2-bin
       - run: pip install -r requirements.txt
       - uses: actions/cache@v4
         with:
@@ -47,8 +49,8 @@ jobs:
       - name: Check secrets are present (values hidden)
         run: |
           mkdir -p results
-          for k in ANTHROPIC_API_KEY PIXABAY_API_KEY YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do
-            if [ -n "${!k}" ]; then echo "OK: $k 등록됨" ; else echo "FAIL: $k 없음"; fi
+          for k in ANTHROPIC_API_KEY PIXABAY_API_KEY YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN YT_REFRESH_TOKEN_KIDS YT_REFRESH_TOKEN_NEWS; do
+            if [ -n "${!k}" ]; then echo "OK: $k 등록됨" ; else echo "-- $k 없음"; fi
           done | tee results/secrets.txt
 
       - name: YouTube connection check (no upload)

@@ -72,7 +72,7 @@ def publish(final, thumb, title, description, tags, section_cfg, cfg, upload: bo
         log("업로드 생략(--no-upload/오프라인). 결과물: " + final)
         return None
     vid = uploader.upload(final, thumb, title, description, tags, section_cfg["category_id"],
-                          section_cfg["made_for_kids"], cfg["common"]["privacy"])
+                          section_cfg["made_for_kids"], cfg["common"]["privacy"], section_cfg.get("channel"))
     notify.send(f"✅ 업로드 완료 ({cfg['common']['privacy']})\n{title}\nhttps://youtu.be/{vid}\n"
                 f"Studio: https://studio.youtube.com/video/{vid}/edit")
     return vid
