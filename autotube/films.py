@@ -105,3 +105,18 @@ def cut(url, start, dur, out):
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", url, "-t", f"{dur:.2f}",
          "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)])
     return Path(out)
+
+
+def local_copy(src, work, max_mb=2500):
+    """원격 장면을 하나하나 탐색하면 느리므로, 파일을 한 번에 받아 로컬에서 작업합니다."""
+    if src.get("size", 0) and src["size"] > max_mb * 1e6:
+        log(f"파일이 커서({src['size'] / 1e6:.0f}MB) 원격으로 작업합니다")
+        return src["url"]
+    out = Path(work) / ("source" + Path(src["name"]).suffix)
+    with requests.get(src["url"], headers=UA, stream=True, timeout=120) as r:
+        r.raise_for_status()
+        with open(out, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    log(f"원본 받기 완료: {out.stat().st_size / 1e6:.0f}MB")
+    return str(out)

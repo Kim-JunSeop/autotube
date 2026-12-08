@@ -4,7 +4,8 @@
 
 # 채널 연결 (Secrets 이름 → 실제 채널)
 #   KIDS → kids : 키즈 / SHORT → nnewss : 시사 / NEWS → sshort : 만약에 쇼츠
-#   FREE → ffree : 사용자가 준 아이디어로 그때그때 제작·즉시 공개 / SHORTFLIX → 드라마 쇼츠 채널 (추후)
+#   FREE → ffree : 사용자가 준 아이디어로 그때그때 제작·즉시 공개
+#   SHORTFLIX → shortflix : 드라마 쇼츠 (고전 명장면 해설 / CC 영화 해설 / 오리지널 메신저 드라마) / SHORTFLIX → 드라마 쇼츠 채널 (추후)
 
 common:
   # private | unlisted | public
@@ -112,3 +113,37 @@ free:                        # 아이디어 → 자동 제작 → 바로 공개 
   privacy: public
   publish_time: ""           # 비워 두면 예약 없이 바로 공개 (예: "09:00" 이면 다음 09시 예약)
   base_tags: []
+
+shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode classic|cc|original)
+  channel: shortflix         # → YT_REFRESH_TOKEN_SHORTFLIX
+  narrator: "supertonic:1"   # 메신저 드라마 장면 안내 목소리
+  narrator_film: "supertonic:6"
+  rate: "+3%"
+  bgm_dir: assets/bgm/news
+  category_id: "1"           # Film & Animation
+  made_for_kids: false
+  min_len: 35
+  max_len: 55
+  rotation: [original, classic, original, cc]
+  base_tags: [숏드라마, 쇼츠]
+  library:                   # 저작권 확인을 마친 작품만 (archive.org 항목 ID)
+    - id: TheGeneral720p1926
+      kind: classic
+      title_en: "The General"
+      title_ko: "제너럴"
+      year: 1926
+      hashtag: 고전영화
+      skip_start: 90
+      skip_end: 120
+      credit_short: "The General (1926) · 버스터 키튼 · 퍼블릭 도메인"
+      credit: "🎬 원작: The General (1926), 감독 버스터 키튼·클라이드 브럭먼 — 미국에서 저작권이 만료된 퍼블릭 도메인 작품입니다.\n편집·세로 구성·한국어 해설은 채널이 새로 만들었고, 원본 음향은 사용하지 않았습니다."
+    - id: SINTEL_ID
+      kind: cc
+      title_en: "Sintel"
+      title_ko: "신텔"
+      year: 2010
+      hashtag: 단편애니
+      skip_start: 20
+      skip_end: 150
+      credit_short: "Sintel © copyright Blender Foundation | durian.blender.org · CC BY 3.0"
+      credit: "🎬 원작: Sintel (2010) © copyright Blender Foundation | durian.blender.org\n라이선스: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/\n변경 사항: 일부 장면 발췌, 세로 화면 편집, 한국어 해설·자막 추가, 원본 음향 제외."

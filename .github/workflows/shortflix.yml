@@ -1,0 +1,103 @@
+name: shortflix
+
+# SHORTFLIX 드라마 쇼츠. 수동 실행(Actions → shortflix) 또는 shortflix-trigger.txt push.
+# trigger 파일 형식: 첫 줄 = 방식들(예: "original classic cc"), 둘째 줄에 no-upload 이 있으면 업로드 생략
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto / classic / cc / original"
+        type: choice
+        default: auto
+        options: [auto, classic, cc, original]
+      no_upload:
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["shortflix-trigger.txt"]
+
+concurrency:
+  group: autotube
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  shortflix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg + Korean fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk librsvg2-bin
+
+      - run: pip install -r requirements.txt
+
+      - name: Cache Korean voice model
+        uses: actions/cache@v4
+        with:
+          path: models/supertonic3
+          key: supertonic3-v1
+
+      - name: Get offline Korean voice (first run only)
+        run: python tools/get_supertonic.py
+
+      - name: Make shortflix video(s)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
+          HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -z "$ANTHROPIC_MODEL" ] && unset ANTHROPIC_MODEL
+          mkdir -p results
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODES="${{ inputs.mode }}"; FLAG=""; [ "${{ inputs.no_upload }}" = "true" ] && FLAG="--no-upload"
+          else
+            MODES="$(sed -n 1p shortflix-trigger.txt)"; FLAG=""; grep -q no-upload shortflix-trigger.txt && FLAG="--no-upload"
+          fi
+          for m in $MODES; do
+            if python run.py shortflix --mode "$m" $FLAG 2>&1 | tee "results/$m.log"; then echo "OK: $m" >> results/status.txt
+            else echo "FAIL: $m" >> results/status.txt; fi
+            for d in output/shortflix-*/; do [ -f "$d/short.mp4" ] && mv "$d/short.mp4" "results/${m}.mp4"; done
+            rm -rf output/shortflix-*
+          done
+
+      - name: Commit history
+        if: always()
+        run: |
+          git config user.name "autotube-bot"
+          git config user.email "autotube-bot@users.noreply.github.com"
+          git add state/history.json
+          git diff --cached --quiet || git commit -m "history: shortflix $(date -u +%F)"
+          git pull --rebase -q && git push -q
+
+      - name: Publish results (shortflix-results branch)
+        if: always()
+        run: |
+          cd results && git init -q -b shortflix-results
+          git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"
+          git add -A && git commit -qm "shortflix ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shortflix-results

@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from autotube.films import archive_source, contact_sheets  # noqa: E402
+from autotube.films import archive_source, contact_sheets, local_copy  # noqa: E402
 
 out = Path("results")
 out.mkdir(exist_ok=True)
@@ -13,7 +13,7 @@ for arg in sys.argv[1:]:
     ident, _, step = arg.partition(":")
     try:
         src = archive_source(ident)
-        sheets = contact_sheets(src["url"], 0, src["length"], float(step or 20), out, ident)
+        sheets = contact_sheets(local_copy(src, "/tmp"), 0, src["length"], float(step or 20), out, ident)
         info[ident] = {**src, "sheets": [str(p.name) for p, _ in sheets]}
         print(f"OK {ident}: {len(sheets)} sheets", flush=True)
     except Exception as e:  # noqa: BLE001
