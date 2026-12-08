@@ -54,7 +54,9 @@ NARR_PROMPT = """영화: {title} ({year}). 고른 구간: {start:.0f}~{end:.0f}�
 }}"""
 
 
-def _bgm(sec):
+def _bgm(sec, common=None):
+    if common is not None and not common.get("bgm", True):
+        return None  # 배경음악 끔
     d = ROOT / sec.get("bgm_dir", "assets/bgm/news")
     files = sorted(d.glob("*.mp3")) if d.exists() else []
     return str(random.choice(files)) if files else None
@@ -175,7 +177,7 @@ def make_film(cfg, sec, hist, upload, kind, work_id=None):
     if local != src["url"]:
         Path(local).unlink(missing_ok=True)  # 디스크 절약 (하루 6개 연속 제작)
     final, _ = render_film(clip, src, script["lines"], hook, entry["credit_short"], work,
-                           sec.get("narrator_film", "supertonic:6"), sec.get("rate", "+3%"), bgm=_bgm(sec))
+                           sec.get("narrator_film", "supertonic:6"), sec.get("rate", "+3%"), bgm=_bgm(sec, cfg["common"]))
     title = growth.choose_title(script, 45) + " #Shorts"
     desc = growth.description(script.get("description", ""), credits=entry["credit"],
                               hashtags=["Shorts", entry.get("hashtag", "명장면")] + script.get("tags", [])[:1])

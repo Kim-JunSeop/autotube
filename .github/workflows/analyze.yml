@@ -1,0 +1,38 @@
+name: analyze
+
+# 읽기 전용 분석 (업로드 없음). 수동 실행만.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "유튜브 영상 ID (공백 구분)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Analyze
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          IDS: ${{ inputs.ids }}
+        run: python tools/analyze_videos.py $IDS
+      - name: Push results
+        if: always()
+        run: |
+          mkdir -p results && cd results && git init -q -b analyze-results
+          git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"
+          git add -A && git commit -qm "analyze" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" analyze-results

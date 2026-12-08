@@ -101,6 +101,8 @@ def concat_and_finish(scene_files, out_path, work: Path, cfg_common: dict, bgm_d
 
     bgm_dir = ROOT / (bgm_dir or cfg_common.get("bgm_dir", "assets/bgm"))
     tracks = sorted(p for ext in ("mp3", "m4a", "wav") for p in bgm_dir.rglob(f"*.{ext}"))
+    if not cfg_common.get("bgm", True):
+        tracks = []  # 배경음악 끔
     fade_st = max(0.0, total - 3)
     if tracks:
         bgm = random.choice(tracks)
