@@ -172,6 +172,8 @@ def make_film(cfg, sec, hist, upload, kind, work_id=None):
     hook = growth.check_thumb(script.get("hook_title"), entry.get("title_ko", ""))
     log("해설:\n" + "\n".join(f"  {ln['t']}s {ln['text']}" for ln in script["lines"]))
     clip = films.cut(local, start, end - start, work / "clip.mp4")
+    if local != src["url"]:
+        Path(local).unlink(missing_ok=True)  # 디스크 절약 (하루 6개 연속 제작)
     final, _ = render_film(clip, src, script["lines"], hook, entry["credit_short"], work,
                            sec.get("narrator_film", "supertonic:6"), sec.get("rate", "+3%"), bgm=_bgm(sec))
     title = growth.choose_title(script, 45) + " #Shorts"
@@ -182,7 +184,7 @@ def make_film(cfg, sec, hist, upload, kind, work_id=None):
     return final, title, desc, script.get("tags", []), meta
 
 
-def run(cfg, upload=True, mode="auto", work_id=None):
+def make_one(cfg, upload=True, mode="auto", work_id=None, slot=None):
     sec = cfg["shortflix"]
     hist = load_history()
     hist.setdefault("shortflix", [])
@@ -194,7 +196,10 @@ def run(cfg, upload=True, mode="auto", work_id=None):
     log(f"SHORTFLIX 방식: {mode}")
     final, title, desc, tags, meta = make_film(cfg, sec, hist, upload, mode, work_id)
     log(f"제목: {title}")
-    vid = publish(final, None, title, desc, sec.get("base_tags", []) + tags, sec, cfg, upload)
+    section = dict(sec)
+    if slot:
+        section["publish_time"] = slot
+    vid = publish(final, None, title, desc, sec.get("base_tags", []) + tags, section, cfg, upload)
     if not upload:
         return {"video": final, "video_id": None, "title": title, "ids": {}}
     hist = load_history()
@@ -202,3 +207,26 @@ def run(cfg, upload=True, mode="auto", work_id=None):
     hist["shortflix"].append({"date": today().strftime("%Y-%m-%d %H:%M"), "title": title, "video_id": vid, **meta})
     save_history(hist)
     return {"video": final, "video_id": vid, "title": title, "ids": {"short": vid}}
+
+
+def run(cfg, upload=True, mode="auto", work_id=None, count=1):
+    """count 개를 연달아 만들어 publish_slots 시각에 하나씩 예약 공개합니다. 하나가 실패해도 나머지는 계속."""
+    from . import notify
+
+    slots = cfg["shortflix"].get("publish_slots") or [None]
+    done, fails = [], []
+    for i in range(count):
+        try:
+            r = make_one(cfg, upload, mode, work_id, slots[i % len(slots)] if count > 1 else None)
+            done.append(r["title"])
+        except Exception as e:  # noqa: BLE001
+            import traceback
+
+            traceback.print_exc()
+            fails.append(str(e)[:200])
+            log(f"{i + 1}번째 실패: {e}")
+    if fails:
+        notify.send(f"⚠️ shortflix {len(fails)}/{count}개 실패: " + " / ".join(fails)[:3000])
+    if not done:
+        raise RuntimeError("shortflix 영상을 하나도 만들지 못했습니다")
+    return {"title": f"{len(done)}/{count}개 완료: " + " / ".join(done), "ids": {}}

@@ -22,5 +22,55 @@
       "title": "상추 먹으면 졸릴까? 30분 속설까지 팩트 체크",
       "video_id": "h--r4OzgjcQ"
     }
+  ],
+  "shortflix": [
+    {
+      "date": "2026-12-08 14:30",
+      "mode": "classic",
+      "id": "TheGeneral720p1926",
+      "start": 5540,
+      "end": 5595,
+      "video_id": "U7GSPiSbjUc"
+    },
+    {
+      "date": "2026-12-08 14:30",
+      "mode": "classic",
+      "id": "his_girl_friday",
+      "start": 330,
+      "end": 375,
+      "video_id": "9h7dn7RFRjQ"
+    },
+    {
+      "date": "2026-12-08 14:30",
+      "mode": "cc",
+      "id": "sintel-open-movie-by-blender",
+      "start": 304,
+      "end": 354,
+      "video_id": "DkNlgzGcY4A"
+    },
+    {
+      "date": "2026-12-08 14:30",
+      "mode": "classic",
+      "id": "Detour",
+      "start": 3660,
+      "end": 3715,
+      "video_id": "c8Wc779Pd1I"
+    },
+    {
+      "date": "2026-12-08 14:30",
+      "mode": "cc",
+      "id": "Tears-of-Steel",
+      "start": 363,
+      "end": 417,
+      "video_id": "UNSMkeVWUAI"
+    },
+    {
+      "date": "2026-12-08 14:30",
+      "mode": "cc",
+      "id": "CosmosLaundromatFirstCycle",
+      "start": 435,
+      "end": 489,
+      "video_id": "gITdxWL4Hh8"
+    }
   ]
 }

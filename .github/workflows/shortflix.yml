@@ -3,6 +3,8 @@ name: shortflix
 # SHORTFLIX 드라마 쇼츠. 수동 실행(Actions → shortflix) 또는 shortflix-trigger.txt push.
 # trigger 파일 형식: 첫 줄 = 방식들(예: "classic cc"), 둘째 줄에 no-upload 이 있으면 업로드 생략
 on:
+  schedule:
+    - cron: "37 19 * * *"   # 04:37 KST → 쇼츠 6개 제작, 10·12·14·17·19·21시 예약 공개
   workflow_dispatch:
     inputs:
       mode:
@@ -27,7 +29,7 @@ permissions:
 jobs:
   shortflix:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -73,6 +75,11 @@ jobs:
         run: |
           [ -z "$ANTHROPIC_MODEL" ] && unset ANTHROPIC_MODEL
           mkdir -p results
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python run.py shortflix --count 6 2>&1 | tee results/daily.log
+            echo "daily done" >> results/status.txt
+            exit 0
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODES="${{ inputs.mode }}"; FLAG=""; [ "${{ inputs.no_upload }}" = "true" ] && FLAG="--no-upload"
           else

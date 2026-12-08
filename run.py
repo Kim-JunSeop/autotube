@@ -17,6 +17,7 @@ def main():
     ap.add_argument("--format", default="auto", choices=["auto", "long", "short"])
     ap.add_argument("--mode", default="auto", choices=["auto", "classic", "cc"])
     ap.add_argument("--work", default="", help="shortflix 작품 ID 지정")
+    ap.add_argument("--count", type=int, default=1, help="shortflix 몇 개 만들지")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--no-upload", action="store_true")
     args = ap.parse_args()
@@ -30,7 +31,7 @@ def main():
     module = {"kids": kids, "news": news, "whatif": whatif, "free": free, "shortflix": shortflix}[args.kind]
     extra = {"idea": args.idea.strip(), "fmt": args.format} if args.kind == "free" else {}
     if args.kind == "shortflix":
-        extra = {"mode": args.mode, "work_id": args.work or None}
+        extra = {"mode": args.mode, "work_id": args.work or None, "count": args.count}
     try:
         result = module.run(cfg, upload=not (args.no_upload or args.offline), **extra)
         log(f"완료: {result['title']}")
