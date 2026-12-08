@@ -137,7 +137,7 @@ shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode 
       skip_end: 120
       credit_short: "The General (1926) · 버스터 키튼 · 퍼블릭 도메인"
       credit: "🎬 원작: The General (1926), 감독 버스터 키튼·클라이드 브럭먼 — 미국에서 저작권이 만료된 퍼블릭 도메인 작품입니다.\n편집·세로 구성·한국어 해설은 채널이 새로 만들었고, 원본 음향은 사용하지 않았습니다."
-    - id: SINTEL_ID
+    - id: sintel-open-movie-by-blender
       kind: cc
       title_en: "Sintel"
       title_ko: "신텔"
