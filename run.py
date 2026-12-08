@@ -15,7 +15,7 @@ def main():
     ap.add_argument("kind", choices=["kids", "news", "whatif", "free", "shortflix"])
     ap.add_argument("--idea", default="")
     ap.add_argument("--format", default="auto", choices=["auto", "long", "short"])
-    ap.add_argument("--mode", default="auto", choices=["auto", "classic", "cc", "original"])
+    ap.add_argument("--mode", default="auto", choices=["auto", "classic", "cc"])
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--no-upload", action="store_true")
     args = ap.parse_args()

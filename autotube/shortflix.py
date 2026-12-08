@@ -1,85 +1,21 @@
-"""SHORTFLIX: 드라마 쇼츠 3가지 방식.
+"""SHORTFLIX: 영화 명장면 해설 쇼츠.
 - classic : 퍼블릭 도메인 고전 영화 명장면 + 한국어 해설 (원본 소리는 쓰지 않음)
 - cc      : CC-BY 공개 영화(블렌더 재단 등) 명장면 + 한국어 해설 + 출처 표기
-- original: 채널 오리지널 메신저 숏드라마 (대본 Claude, 목소리 AI)
-python run.py shortflix --mode classic|cc|original [--no-upload]
+python run.py shortflix --mode classic|cc [--no-upload]
 """
 import random
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from . import chatdrama, films, graphics, growth
+from . import films, graphics, growth
 from .common import ROOT, log, probe_duration
 from .common import run as sh
-from .llm import generate_json, generate_json_images
+from .llm import generate_json_images
 from .pipeline import load_history, publish, save_history, today, workdir
 from .tts import synthesize
 
 W, H = 1080, 1920
-FEMALE, MALE = ["supertonic:2", "supertonic:3", "supertonic:4", "supertonic:0"], \
-               ["supertonic:6", "supertonic:7", "supertonic:8", "supertonic:5"]
-
-# ───────────────────────── 오리지널 메신저 드라마 ─────────────────────────
-DRAMA_SYSTEM = """당신은 한국어 '메신저 숏드라마' 작가입니다. 화면에는 두 사람(또는 세 사람)의 채팅만 보이고, 각 줄을 성우가 읽습니다.
-- 길이 40~60초: messages 12~18개. 한 메시지 32자 이내, 말하듯 짧게.
-- 첫 메시지 = 이야기 속 인물의 실제 대사로 된 훅(바로 궁금해지는 상황). 시청자에게 말 거는 문장("너도 ~한 적 있지?")은 메시지에 쓰지 말고 hook_title 에만. 중간에 긴장 → 마지막 1~2줄에 반전(웃기거나 뭉클하거나 사이다).
-- 반전은 앞 대사에 단서가 있어야 하고, 억지 막장·혐오·선정·폭력·범죄 미화는 금지. 실존 인물·브랜드·앱 이름 금지.
-- from 값: "me"(주인공), 상대 인물 키(예: "mom", "boss", "ex"), "sys"(장면 전환 안내, 예: "3시간 후") — sys 는 0~2번만.
-- "..." 같은 말없음표만 있는 메시지는 최대 1번.
-- 반드시 JSON 하나만 출력하세요."""
-
-DRAMA_PROMPT = """장르: {genre}
-최근에 쓴 이야기(겹치지 않게): {recent}
-
-{hook_rules}
-
-{package_rules}
-
-{{
-  "hooks": [{{"ko": "후보", "en": "english", "specificity": 0, "address": 0, "stakes": 0, "curiosity": 0, "brevity": 0, "total": 0}}],
-  "best_hook": "1위 후보",
-  "hook_title": "화면 상단 고정 제목 14자 이내 (첫 메시지와 다르게, 궁금증)",
-  "title": "쇼츠 제목", "title_candidates": ["...", "...", "..."],
-  "description": "설명 1~2문장 (스포일러 없이)",
-  "tags": ["태그 8개"],
-  "contact_name": "대화방 이름 (상대 이름이나 관계)",
-  "characters": {{"me": {{"name": "나", "gender": "male|female"}}, "상대키": {{"name": "표시 이름", "gender": "male|female"}}}},
-  "messages": [{{"from": "상대키", "text": "..."}}, {{"from": "me", "text": "..."}}]
-}}"""
-
-GENRES = ["가족 반전 감동", "연애 반전 코미디", "직장 사이다", "친구 우정 반전", "이웃 미스터리(무섭지 않게)",
-          "중고거래 반전 코미디", "보이스피싱 역관광(예방 메시지)", "첫 출근 해프닝", "할머니 손주 감동", "소개팅 반전"]
-
-
-def make_original(cfg, sec, hist, upload):
-    recent = [h.get("title", "") for h in hist["shortflix"] if h.get("mode") == "original"][-30:]
-    genre = GENRES[len([h for h in hist["shortflix"] if h.get("mode") == "original"]) % len(GENRES)]
-    script = generate_json(DRAMA_SYSTEM, DRAMA_PROMPT.format(
-        genre=genre, recent=", ".join(recent) or "없음", hook_rules=growth.HOOK_RULES,
-        package_rules=growth.PACKAGE_RULES.format(max_title=40)), "shortflix_drama.json",
-        required_keys=("messages", "characters"))
-    chars = script["characters"]
-    voices, f_i, m_i = {"sys": sec.get("narrator", "supertonic:1")}, 0, 0
-    for key, c in chars.items():
-        if c.get("gender", "").startswith("f"):
-            voices[key] = FEMALE[f_i % len(FEMALE)]
-            f_i += 1
-        else:
-            voices[key] = MALE[m_i % len(MALE)]
-            m_i += 1
-    script["names"] = {k: c.get("name", k) for k, c in chars.items()}
-    script["hook_title"] = growth.check_thumb(script.get("hook_title"), "이 대화의 결말은?")
-    log(f"메신저 드라마({genre}): {script['hook_title']}")
-    work = workdir("shortflix")
-    bgm = _bgm(sec)
-    final, _ = chatdrama.render(script, work, voices, sec.get("rate", "+3%"), bgm=bgm)
-    title = growth.choose_title(script, 45) + " #Shorts"
-    desc = growth.description(script.get("description", ""),
-                              extra="📱 채널 오리지널 숏드라마 · 모든 인물과 이야기는 허구입니다.\n🎙 목소리는 AI 음성입니다.",
-                              hashtags=["Shorts", "숏드라마"] + script.get("tags", [])[:1])
-    return final, title, desc, script.get("tags", []), {"mode": "original", "genre": genre}
-
 
 # ───────────────────────── 고전·CC 영화 해설 쇼츠 ─────────────────────────
 FILM_SYSTEM = """당신은 한국어 '영화 명장면 해설 쇼츠' 작가입니다. 퍼블릭 도메인/CC 라이선스 영화의 한 장면을 세로로 보여 주고,
@@ -209,7 +145,8 @@ def make_film(cfg, sec, hist, upload, kind):
     if not lib:
         raise RuntimeError(f"shortflix.library 에 {kind} 작품이 없습니다")
     used_all = [h for h in hist["shortflix"] if h.get("mode") == kind]
-    entry = lib[len(used_all) % len(lib)]
+    counts = {e["id"]: sum(1 for h in used_all if h.get("id") == e["id"]) for e in lib}
+    entry = min(lib, key=lambda e: (counts[e["id"]], lib.index(e)))
     used = [f"{h['start']:.0f}~{h['end']:.0f}" for h in used_all if h.get("id") == entry["id"]]
     src = films.archive_source(entry["id"], entry.get("file"))
     work = workdir("shortflix")
@@ -250,13 +187,10 @@ def run(cfg, upload=True, mode="auto"):
     hist = load_history()
     hist.setdefault("shortflix", [])
     if mode in (None, "", "auto"):
-        rot = sec.get("rotation", ["original", "classic", "original", "cc"])
+        rot = sec.get("rotation", ["classic", "cc"])
         mode = rot[len(hist["shortflix"]) % len(rot)]
     log(f"SHORTFLIX 방식: {mode}")
-    if mode == "original":
-        final, title, desc, tags, meta = make_original(cfg, sec, hist, upload)
-    else:
-        final, title, desc, tags, meta = make_film(cfg, sec, hist, upload, mode)
+    final, title, desc, tags, meta = make_film(cfg, sec, hist, upload, mode)
     log(f"제목: {title}")
     vid = publish(final, None, title, desc, sec.get("base_tags", []) + tags, sec, cfg, upload)
     if not upload:

@@ -1,15 +1,15 @@
 name: shortflix
 
 # SHORTFLIX 드라마 쇼츠. 수동 실행(Actions → shortflix) 또는 shortflix-trigger.txt push.
-# trigger 파일 형식: 첫 줄 = 방식들(예: "original classic cc"), 둘째 줄에 no-upload 이 있으면 업로드 생략
+# trigger 파일 형식: 첫 줄 = 방식들(예: "classic cc"), 둘째 줄에 no-upload 이 있으면 업로드 생략
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "auto / classic / cc / original"
+        description: "auto / classic / cc"
         type: choice
         default: auto
-        options: [auto, classic, cc, original]
+        options: [auto, classic, cc]
       no_upload:
         type: boolean
         default: false
