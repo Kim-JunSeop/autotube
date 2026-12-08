@@ -1,40 +1,22 @@
 [
   {
-    "file": "news1.mp4",
-    "thumb": "news_thumb1.jpg",
-    "title": "[12월 7일] 이스라엘 아이젠코트 새 정부 구성, 미 F-16 아군 오인 격추",
-    "description": "12월 7일 해외 주요 뉴스 4가지를 정리했습니다.\n\n1. 아이젠코트, 이스라엘 새 정부 구성 선언\n2. 호르무즈 인근 F-16 격추는 아군 오인\n3. 월가 주식, 하루 23시간 거래 시작\n4. 나이지리아 중부 마을 공격, 98명 사망\n\n📰 참고한 매체: BBC News, NPR News, Al Jazeera (각 기사 화면에 출처 표기)\n\n※ 위 매체의 보도를 참고해 채널이 직접 요약·재구성한 내용입니다. 내레이션은 AI 음성입니다.\n🎬 그래픽: 채널 자체 제작\n#해외뉴스 #뉴스요약 #세계뉴스",
+    "file": "free_cat.mp4",
+    "thumb": "free_cat_thumb.jpg",
+    "title": "고양이가 상자를 그렇게 좋아하는 진짜 이유 3가지",
+    "description": "고양이가 상자를 좋아하는 이유를 안정감, 온기, 사냥 본능 세 가지로 정리했습니다. 보호소 고양이 연구와 집사가 알아둘 상자 안전 팁까지 담았어요.\n\n⏱ 챕터\n00:00 오늘 볼 내용\n00:15 흔한 오해\n00:27 이유 1 안정감\n00:45 보호소 연구\n01:02 이유 2 온기\n01:21 이유 3 사냥 본능\n01:39 네모만 있어도\n01:54 상자 안전 팁\n02:10 정리\n02:22 마무리\n\n🎬 영상 소재 (Pixabay·Pexels 무료 라이선스)\n- matlevesque (Pixabay) https://pixabay.com/videos/id-8686/\n- yeracastelan (Pixabay) https://pixabay.com/videos/id-46230/\n- yeracastelan (Pixabay) https://pixabay.com/videos/id-39009/\n- Kmeel_com (Pixabay) https://pixabay.com/videos/id-65438/\n- kieutruongphoto (Pixabay) https://pixabay.com/videos/id-35693/\n- Nova_27 (Pixabay) https://pixabay.com/videos/id-3408/\n- NickyPe (Pixabay) https://pixabay.com/videos/id-191159/\n- XiaosKitchen (Pixabay) https://pixabay.com/videos/id-11606/\n- JawadAliKhan (Pixabay) https://pixabay.com/videos/id-161726/\n- yeracastelan (Pixabay) https://pixabay.com/videos/id-46226/\n\n🎙 내레이션은 AI 음성입니다.\n\n#고양이 #고양이상자 #고양이행동",
     "tags": [
-      "해외뉴스",
-      "오늘의뉴스",
-      "뉴스요약",
-      "세계뉴스",
-      "브리핑",
-      "이스라엘",
-      "월가",
-      "나이지리아"
+      "고양이",
+      "고양이상자",
+      "고양이행동",
+      "집사",
+      "반려묘",
+      "고양이습성",
+      "고양이상식",
+      "냥이"
     ],
-    "channel": "short",
+    "channel": "free",
     "made_for_kids": false,
-    "category": "25",
-    "privacy": "public"
-  },
-  {
-    "file": "whatif1.mp4",
-    "thumb": null,
-    "title": "만약 구름 위를 걸을 수 있다면? 구름의 비밀! #Shorts",
-    "description": "구름은 사실 아주 작은 물방울이 모여서 생겨요. 만약 구름 위를 걸을 수 있다면 어떻게 될까요?\n\n🎬 영상 소재 (무료 라이선스)\n- Pixabay https://pixabay.com/videos/id-214784/\n- Pixabay https://pixabay.com/videos/id-5647/\n- Pixabay https://pixabay.com/videos/id-178484/\n- Pixabay https://pixabay.com/videos/id-294617/\n- Pixabay https://pixabay.com/videos/id-180279/\n- Pixabay https://pixabay.com/videos/id-298643/\n🎙 내레이션은 AI 음성입니다.\n#Shorts #만약에 #과학 #어린이과학",
-    "tags": [
-      "만약에",
-      "과학",
-      "어린이과학",
-      "구름",
-      "상상",
-      "쇼츠"
-    ],
-    "channel": "news",
-    "made_for_kids": true,
-    "category": "28",
+    "category": "15",
     "privacy": "public"
   }
 ]

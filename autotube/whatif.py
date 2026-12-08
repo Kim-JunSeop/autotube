@@ -1,5 +1,5 @@
 """'만약에?' 과학 상상 쇼츠 (세로 약 35초). 대본은 Claude, 화면은 무료 스톡 영상(Pixabay)."""
-from . import graphics
+from . import graphics, growth
 from .common import log
 from .llm import generate_json
 from .pipeline import build_video, load_history, publish, save_history, today, workdir
@@ -18,8 +18,19 @@ SYSTEM = """당신은 6~10세 어린이를 위한 '만약에?' 과학 상상 쇼
 
 PROMPT = """최근 주제(겹치지 않게): {recent}
 
+{bench}
+
+{hook_rules}
+(쇼츠 첫 문장 = best_hook = 질문. 1.5초 안에 궁금하게.)
+
+{package_rules}
+
 새 '만약에?' 쇼츠 1편을 쓰세요.
 {{
+  "hooks": [{{"ko": "후보", "en": "english", "specificity": 0, "address": 0, "stakes": 0, "curiosity": 0, "brevity": 0, "total": 0}}],
+  "best_hook": "1위 후보 (첫 장면 첫 문장과 같게)",
+  "title_candidates": ["제목1", "제목2", "제목3"],
+  "thumb_text": "hook_title과 같게",
   "hook_title": "화면 위에 계속 뜰 질문 (14자 이내, 예: 중력이 사라진다면?)",
   "title": "쇼츠 제목 (40자 이내)",
   "description": "설명 1~2문장",
@@ -35,8 +46,13 @@ def run(cfg, upload=True):
     hist.setdefault("whatif", [])
     now = today()
     recent = [h.get("hook", "") for h in hist["whatif"][-80:]]
-    script = generate_json(SYSTEM, PROMPT.format(recent=", ".join(r for r in recent if r) or "없음"),
-                           "kids_whatif.json", required_keys=("hook_title", "scenes"))
+    bench = growth.benchmark_block(growth.benchmark("만약에 과학 쇼츠", "YT_REFRESH_TOKEN_NEWS"))
+    script = generate_json(SYSTEM, PROMPT.format(
+        recent=", ".join(r for r in recent if r) or "없음", bench=bench, hook_rules=growth.HOOK_RULES,
+        package_rules=growth.PACKAGE_RULES.format(max_title=40)),
+        "kids_whatif.json", required_keys=("hook_title", "scenes"))
+    script["scenes"][0]["sentences"] = growth.apply_hook(script["scenes"][0]["sentences"], growth.best_hook(script))
+    script["hook_title"] = growth.check_thumb(script.get("hook_title"), "만약에?")
     log(f"만약에: {script['hook_title']}")
     work = workdir("whatif")
     used = set(hist["pexels_used"])
@@ -57,12 +73,12 @@ def run(cfg, upload=True):
 
     final = build_video(segments, work, cfg, "kids", sec["voice"], sec["rate"], sec.get("bgm_dir"),
                         fmt="short", name="short")
-    title = script.get("title", script["hook_title"])
+    title = growth.choose_title(script, 40) or script["hook_title"]
     if "#shorts" not in title.lower():
         title += " #Shorts"
     credits = "\n".join(f"- {m['credit']} {m['url']}".rstrip() for m in media_list if m.get("url"))
-    desc = (f"{script.get('description', '')}\n\n🎬 영상 소재 (무료 라이선스)\n{credits}\n"
-            "🎙 내레이션은 AI 음성입니다.\n#Shorts #만약에 #과학 #어린이과학")
+    desc = growth.description(script.get("description", ""), credits=f"🎬 영상 소재 (무료 라이선스)\n{credits}",
+                              extra="🎙 내레이션은 AI 음성입니다.", hashtags=["Shorts", "만약에", "어린이과학"])
     tags = sec["base_tags"] + script.get("tags", [])
     vid = publish(final, None, title, desc, tags, sec, cfg, upload)
 

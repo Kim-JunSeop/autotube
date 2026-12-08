@@ -1,4 +1,4 @@
-"""uploads/manifest.json 에 적힌 영상들을 키즈 채널에 업로드하고, publish_at 시각에 예약 공개합니다."""
+"""uploads/manifest.json 에 적힌 영상들을 지정한 채널에 업로드하고, publish_at 시각에 예약 공개합니다."""
 import json
 import sys
 import traceback

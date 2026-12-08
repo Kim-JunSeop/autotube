@@ -37,6 +37,7 @@ def save_history(h):
     write_json(HISTORY, h)
 
 
+TIMINGS = {}  # name → 장면별 길이(초)
 SHORTS = {"width": 1080, "height": 1920, "lead": 0.12, "gap": 0.18, "tail": 0.35}
 
 
@@ -46,13 +47,15 @@ def build_video(segments, work: Path, cfg: dict, style: str, voice: str, rate: s
     common = dict(cfg["common"])
     if fmt == "short":
         common.update(SHORTS)
-    scene_files = []
+    scene_files, durations = [], []
     for i, seg in enumerate(segments):
         log(f"장면 {i + 1}/{len(segments)} 제작 중")
         lines = editor.narrate(seg["sentences"], voice, rate, work, f"{name}_seg{i:02d}")
-        out, _ = editor.render_scene(seg["media"], lines, work / f"{name}_scene_{i:02d}.mp4", work, common,
-                                     style, overlay_png=seg.get("overlay"), dim=seg.get("dim", 0.0))
+        out, dur = editor.render_scene(seg["media"], lines, work / f"{name}_scene_{i:02d}.mp4", work, common,
+                                       style, overlay_png=seg.get("overlay"), dim=seg.get("dim", 0.0))
         scene_files.append(out)
+        durations.append(dur)
+    TIMINGS[name] = durations  # 챕터 만들 때 사용
     final = work / f"{name}.mp4"
     editor.concat_and_finish(scene_files, final, work, common, bgm_dir, tag=name)
     return str(final)
@@ -66,10 +69,11 @@ def make_thumbnail(media: dict, text: str, badge: str, work: Path, style: str):
     return graphics.thumbnail(frame, text, badge, work / "thumbnail.jpg", style)
 
 
-def next_publish_time(cfg):
+def next_publish_time(cfg, section_cfg=None):
     """config common.publish_time(예: "09:00", 한국 시간) 기준 다음 공개 시각(UTC 문자열).
-    지금부터 publish_min_lead_hours 시간 이내면 그다음 날로 넘깁니다."""
-    t = cfg["common"].get("publish_time")
+    섹션에 publish_time 이 있으면 그 값(빈 값이면 예약 없이 바로 적용). 1시간 이내면 다음 날로."""
+    section_cfg = section_cfg or {}
+    t = section_cfg["publish_time"] if "publish_time" in section_cfg else cfg["common"].get("publish_time")
     if not t:
         return None, None
     hh, mm = (int(x) for x in str(t).split(":"))
@@ -84,12 +88,14 @@ def publish(final, thumb, title, description, tags, section_cfg, cfg, upload: bo
     """thumb=None 이면 썸네일 생략(쇼츠)."""
     if not upload:
         log("업로드 생략(--no-upload/오프라인). 결과물: " + final)
+        log(f"제목: {title}\n----- 설명란 -----\n{description}\n------------------")
         return None
-    publish_at, local = next_publish_time(cfg)
+    publish_at, local = next_publish_time(cfg, section_cfg)
+    privacy = section_cfg.get("privacy", cfg["common"]["privacy"])
     vid = uploader.upload(final, thumb, title, description, tags, section_cfg["category_id"],
-                          section_cfg["made_for_kids"], cfg["common"]["privacy"], section_cfg.get("channel"),
+                          section_cfg["made_for_kids"], privacy, section_cfg.get("channel"),
                           publish_at=publish_at)
-    when = f"{local:%m월 %d일 %H:%M} 공개 예약" if local else cfg["common"]["privacy"]
+    when = f"{local:%m월 %d일 %H:%M} 공개 예약" if local else privacy
     log(f"공개 설정: {when}")
     notify.send(f"✅ 업로드 완료 ({when})\n{title}\nhttps://youtu.be/{vid}\n"
                 f"Studio: https://studio.youtube.com/video/{vid}/edit")

@@ -2,6 +2,10 @@
 #  AutoTube 설정 파일 — 여기만 바꾸면 주제/음성/공개설정이 바뀝니다
 # ─────────────────────────────────────────────
 
+# 채널 연결 (Secrets 이름 → 실제 채널)
+#   KIDS → kids : 키즈 / SHORT → nnewss : 시사 / NEWS → sshort : 만약에 쇼츠
+#   FREE → ffree : 사용자가 준 아이디어로 그때그때 제작·즉시 공개 / SHORTFLIX → 드라마 쇼츠 채널 (추후)
+
 common:
   # private | unlisted | public
   # ※ Google API 감사를 통과하기 전에는 public으로 해도 유튜브가 '비공개'로 잠급니다.
@@ -43,7 +47,7 @@ kids:
         name_ko: 보리
         personality: 느긋하고 힘센 아기 곰. 친구를 잘 도와줌
         look_en: "Bori, a chubby little brown bear cub with a round tummy, wearing a small green backpack"
-  channel: kids              # 업로드할 채널: Secrets의 YT_REFRESH_TOKEN_KIDS (없으면 YT_REFRESH_TOKEN)
+  channel: kids              # → YT_REFRESH_TOKEN_KIDS = 'kids' 채널
   # 음성: "supertonic:번호"(오프라인 무료, 0~4 여성 / 5~9 남성) 또는 edge-tts 이름(예: ko-KR-SunHiNeural)
   voice: "supertonic:1"
   rate: "-4%"
@@ -68,7 +72,7 @@ kids:
   outro_card: "오늘도 함께해 줘서 고마워요!"
 
 news:
-  channel: news              # 업로드할 채널: Secrets의 YT_REFRESH_TOKEN_NEWS (없으면 YT_REFRESH_TOKEN)
+  channel: short             # → YT_REFRESH_TOKEN_SHORT = 'nnewss' 뉴스 채널 (전화 인증됨, 이름만 바꾼 채널)
   voice: "supertonic:6"
   rate: "+3%"
   bgm_dir: assets/bgm/news
@@ -88,10 +92,23 @@ news:
   outro_card: "내일 아침에 또 만나요"
 
 whatif:                      # '만약에?' 과학 상상 쇼츠 (하루 1개, 세로 약 35초)
-  channel: kids              # 키즈 채널에 업로드 (YT_REFRESH_TOKEN_KIDS 없으면 YT_REFRESH_TOKEN)
+  channel: news              # → YT_REFRESH_TOKEN_NEWS = 'sshort' 쇼츠 채널 (이름만 바꾼 채널)
   voice: "supertonic:1"
   rate: "+2%"
   bgm_dir: assets/bgm/kids
   category_id: "28"          # Science & Technology
   made_for_kids: true
   base_tags: [만약에, 과학, 어린이과학, 상상, 쇼츠]
+
+free:                        # 아이디어 → 자동 제작 → 바로 공개 (ideas/*.txt 또는 Actions 'free' 실행)
+  channel: free              # → YT_REFRESH_TOKEN_FREE = 'ffree' 채널
+  voice: "supertonic:6"
+  rate: "+3%"
+  bgm_dir: assets/bgm/news
+  style: news
+  badge: ""
+  category_id: "22"          # 기본값. 대본이 주제에 맞게 22/24/25/26/27/28 중 고르면 그걸 씀
+  made_for_kids: false
+  privacy: public
+  publish_time: ""           # 비워 두면 예약 없이 바로 공개 (예: "09:00" 이면 다음 09시 예약)
+  base_tags: []

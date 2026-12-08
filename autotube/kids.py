@@ -1,9 +1,9 @@
 """키즈 채널: 하루 1회 실행으로 롱폼 1개 + 쇼츠 1개를 만들어 업로드."""
-from . import graphics
+from . import graphics, growth
 from .common import log
 from .llm import generate_json
-from .pipeline import (build_video, load_history, make_thumbnail, publish, save_history, today,
-                       workdir)
+from .pipeline import (TIMINGS, build_video, load_history, make_thumbnail, publish, save_history,
+                       today, workdir)
 from .sources import get_media
 
 SYSTEM = """당신은 4~8세 어린이를 위한 한국어 교육 유튜브 채널의 작가입니다.
@@ -19,6 +19,12 @@ SYSTEM = """당신은 4~8세 어린이를 위한 한국어 교육 유튜브 채�
 PROMPT = """오늘의 주제 영역: {theme}
 최근에 이미 다룬 주제(겹치지 않게): {recent}
 
+{bench}
+
+{hook_rules}
+
+{package_rules}
+
 위 영역에서 새로운 세부 주제 하나를 정해, 같은 주제로 '롱폼'과 '쇼츠' 대본을 함께 쓰세요.
 - 롱폼: 본문 scenes {n}개, 각 장면 sentences 2~4문장 (약 2~3분)
 - 쇼츠: 세로 영상 40초 안팎. 첫 문장은 궁금증을 일으키는 질문(후킹). scenes 4~5개, 각 1~2문장, 전체 7~9문장.
@@ -28,11 +34,14 @@ PROMPT = """오늘의 주제 영역: {theme}
   "topic": "세부 주제 (예: 문어)",
   "subject_en": "주인공 영어 한 단어 (예: octopus)",
   "title": "롱폼 유튜브 제목 (50자 이내, 호기심을 끄는 문장, 이모지 최대 1개)",
+  "title_candidates": ["제목1", "제목2", "제목3"],
+  "hooks": [{{"ko": "후보", "en": "english", "specificity": 0, "address": 0, "stakes": 0, "curiosity": 0, "brevity": 0, "total": 0}}],
+  "best_hook": "1위 후보 (intro 첫 문장과 같게)",
   "thumb_text": "썸네일 큰 글씨 (12자 이내, 퀴즈 정답을 드러내지 말 것)",
   "description": "영상 설명 3~4문장 (부모님이 읽는다고 생각하고)",
   "tags": ["태그", "... 10개"],
   "intro": ["인사와 오늘 주제 소개 2~3문장"],
-  "scenes": [{{"search_en": "english stock footage query", "sentences": ["...", "..."]}}],
+  "scenes": [{{"chapter": "챕터 이름 (12자 이내)", "search_en": "english stock footage query", "sentences": ["...", "..."]}}],
   "outro": ["오늘 배운 것 한 줄 정리", "다음에 또 만나요 인사"],
   "short": {{
     "hook_title": "화면 위에 계속 떠 있을 질문형 문구 (12자 이내)",
@@ -66,12 +75,18 @@ def run_stock(cfg, upload=True):
     recent = [h["topic"] for h in hist["kids"][-60:]]
     log(f"키즈 — 주제 영역: {theme}")
 
+    bench = growth.benchmark_block(growth.benchmark(f"{theme} 어린이", "YT_REFRESH_TOKEN_KIDS"))
     script = generate_json(
         SYSTEM,
-        PROMPT.format(theme=theme, recent=", ".join(recent) or "없음", n=sec["scenes"]),
+        PROMPT.format(theme=theme, recent=", ".join(recent) or "없음", n=sec["scenes"], bench=bench,
+                      hook_rules=growth.HOOK_RULES, package_rules=growth.PACKAGE_RULES.format(max_title=45)),
         "kids.json",
         required_keys=("title", "intro", "scenes", "outro"),
     )
+    script["intro"] = growth.apply_hook(script["intro"], growth.best_hook(script))
+    script["thumb_text"] = growth.check_thumb(script.get("thumb_text"), script.get("topic", ""))
+    script["title"] = growth.choose_title(script, 50, script["thumb_text"])
+    log(f"제목: {script['title']} / 썸네일: {script['thumb_text']}")
     work = workdir("kids")
     subject = (script.get("subject_en") or "").strip().split(" ")[0] or None
     used = set(hist["pexels_used"])
@@ -92,9 +107,12 @@ def run_stock(cfg, upload=True):
     segments.append({"sentences": script["outro"], "media": {"kind": "image", "path": outro, "zoom": 1.03}})
     final = build_video(segments, work, cfg, "kids", sec["voice"], sec["rate"], sec.get("bgm_dir"), name="long")
     thumb = make_thumbnail(long_media[0], script.get("thumb_text", script["topic"]), "어린이 상식", work, "kids")
-    desc = (f"{script.get('description', '')}\n\n📚 오늘의 주제: {script.get('topic', '')}\n\n"
-            f"🎬 영상 소재: Pixabay·Pexels (무료 라이선스)\n{_credits(long_media)}\n\n"
-            f"🎙 내레이션은 AI 음성으로 제작되었습니다.\n{hashtags}")
+    labels = ["인트로"] + [sc.get("chapter") or "" for sc in script["scenes"]] + ["마무리"]
+    desc = growth.description(
+        script.get("description", ""), body=f"📚 오늘의 주제: {script.get('topic', '')}",
+        chapter_text=growth.chapters(TIMINGS.get("long", []), labels),
+        credits=f"🎬 영상 소재: Pixabay·Pexels (무료 라이선스)\n{_credits(long_media)}",
+        extra="🎙 내레이션은 AI 음성으로 제작되었습니다.", hashtags=script.get("tags", []))
     results["long"] = publish(final, thumb, script["title"], desc, tags, sec, cfg, upload)
 
     # ── 쇼츠 ──
