@@ -54,7 +54,7 @@ kids:
   rate: "-4%"
   bgm_dir: assets/bgm/kids   # 직접 합성한 저작권 free 음악. 원하는 mp3를 추가해도 됩니다
   scenes: 7                  # 롱폼 본문 장면 수 (장면당 2~4문장 → 약 2~3분)
-  shorts: false              # true 면 같은 주제로 동물 쇼츠도 추가 (지금은 '만약에' 쇼츠가 따로 있음)
+  shorts: true               # 롱폼과 같은 주제로 세로 쇼츠 1개도 함께 제작·업로드
   category_id: "27"          # Education
   made_for_kids: true
   # 날짜별로 돌아가며 주제 영역을 고릅니다. Claude가 그 안에서 겹치지 않는 세부 주제를 정합니다.
