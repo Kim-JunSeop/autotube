@@ -107,6 +107,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/res && cp free.log /tmp/res/ 2>/dev/null || echo "no log" > /tmp/res/free.log
+          for d in output/*/; do for f in long.mp4 short.mp4 thumbnail.jpg; do [ -f "$d$f" ] && cp "$d$f" "/tmp/res/$(basename $d)_$f"; done; done
           echo "${{ job.status }} $(date -u +%FT%TZ)" > /tmp/res/status.txt
           cd /tmp/res && git init -q && git checkout -q -b free-results
           git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"

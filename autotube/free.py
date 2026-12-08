@@ -102,6 +102,8 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None):
     title = growth.choose_title(script, 45 if is_short else 60, None if is_short else script["thumb_text"])
     log(f"형식: {'쇼츠' if is_short else '롱폼'} / 제목: {title} / 썸네일: {script['thumb_text']}")
 
+    log("대본:\n" + "\n".join(f"[{sc.get('chapter') or i + 1}] " + " ".join(sc["sentences"])
+                                 for i, sc in enumerate(script["scenes"])))
     work = workdir("free")
     used = set(hist["pexels_used"])
     fallback = (script.get("fallback_en") or "").strip() or None
