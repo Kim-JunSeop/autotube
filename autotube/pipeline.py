@@ -95,6 +95,15 @@ def publish(final, thumb, title, description, tags, section_cfg, cfg, upload: bo
     if not upload:
         log("업로드 생략(--no-upload/오프라인). 결과물: " + final)
         log(f"제목: {title}\n----- 설명란 -----\n{description}\n------------------")
+        import json as _json
+
+        meta_p = Path(final).parent / "meta.json"
+        meta = _json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else []
+        meta.append({"file": Path(final).name, "thumb": Path(thumb).name if thumb else None, "title": title,
+                     "description": description, "tags": tags, "category": section_cfg.get("category_id"),
+                     "channel": section_cfg.get("channel"), "made_for_kids": section_cfg.get("made_for_kids", False),
+                     "privacy": section_cfg.get("privacy", cfg["common"]["privacy"])})
+        meta_p.write_text(_json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         return None
     publish_at, local = next_publish_time(cfg, section_cfg)
     privacy = section_cfg.get("privacy", cfg["common"]["privacy"])

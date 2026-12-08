@@ -14,6 +14,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", choices=["kids", "news", "whatif", "free", "shortflix"])
     ap.add_argument("--idea", default="")
+    ap.add_argument("--script-file", default="", help="FREE: 직접 쓴 대본 JSON")
     ap.add_argument("--format", default="auto", choices=["auto", "long", "short"])
     ap.add_argument("--mode", default="auto", choices=["auto", "classic", "cc"])
     ap.add_argument("--work", default="", help="shortflix 작품 ID 지정")
@@ -29,7 +30,8 @@ def main():
 
     cfg = load_config()
     module = {"kids": kids, "news": news, "whatif": whatif, "free": free, "shortflix": shortflix}[args.kind]
-    extra = {"idea": args.idea.strip(), "fmt": args.format} if args.kind == "free" else {}
+    extra = {"idea": args.idea.strip(), "fmt": args.format, "script_file": args.script_file or None} \
+        if args.kind == "free" else {}
     if args.kind == "shortflix":
         extra = {"mode": args.mode, "work_id": args.work or None, "count": args.count}
     try:

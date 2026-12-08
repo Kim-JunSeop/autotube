@@ -95,17 +95,20 @@ def pending_ideas(hist):
     return [p for p in sorted(IDEAS_DIR.glob("*.txt")) if p.name not in done and p.read_text(encoding="utf-8").strip()]
 
 
-def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None):
+def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, script=None):
     sec, common = cfg["free"], cfg["common"]
     hist = load_history()
     hist.setdefault("free", [])
     now = today()
     log(f"FREE 아이디어: {idea[:80]} (형식 {fmt})")
 
-    bench = growth.benchmark_block(growth.benchmark(idea[:40], "YT_REFRESH_TOKEN_FREE"))
-    script = generate_json(SYSTEM, PROMPT.format(
-        idea=idea, fmt_rule=_fmt_rule(fmt), bench=bench, hook_rules=growth.HOOK_RULES,
-        package_rules=growth.PACKAGE_RULES.format(max_title=50)), "free.json", required_keys=("scenes", "title"))
+    if script is not None:
+        log("직접 쓴 대본 사용 (생성 생략)")
+    else:
+        bench = growth.benchmark_block(growth.benchmark(idea[:40], "YT_REFRESH_TOKEN_FREE"))
+        script = generate_json(SYSTEM, PROMPT.format(
+            idea=idea, fmt_rule=_fmt_rule(fmt), bench=bench, hook_rules=growth.HOOK_RULES,
+            package_rules=growth.PACKAGE_RULES.format(max_title=50)), "free.json", required_keys=("scenes", "title"))
     if fmt in ("long", "short"):
         script["format"] = fmt
     is_short = script.get("format") == "short"
@@ -198,7 +201,13 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None):
     return {"video": final, "video_id": vid, "title": title, "ids": {name: vid}}
 
 
-def run(cfg, upload=True, idea=None, fmt="auto"):
+def run(cfg, upload=True, idea=None, fmt="auto", script_file=None):
+    if script_file:
+        import json
+
+        sc = json.loads(Path(script_file).read_text(encoding="utf-8"))
+        return make(cfg, sc.get("topic", ""), sc.get("format", fmt), upload, source_file=Path(script_file).name,
+                    script=sc)
     if idea:
         return make(cfg, idea, fmt, upload)
     hist = load_history()
