@@ -2,7 +2,6 @@
   {
     "file": "long1.mp4",
     "thumb": "thumb1.jpg",
-    "publish_at": "2026-12-08T00:00:00Z",
     "title": "정리 정리 노래 🧸 장난감은 제자리! | 토토와 친구들 동요",
     "description": "놀고 난 장난감, 어떻게 정리할까요? 토토와 모모가 정리 노래를 부르며 방을 깨끗하게 치워요. 정리를 하니 잃어버린 공룡 인형도 찾았어요!\n\n🧸 오늘의 약속: 놀고 나면 장난감은 제자리에!\n\n[가사]\n정리 정리\n정리 정리\n장난감\n제자리\n블록 상자 쏙쏙\n인형 침대에 쏙\n깨끗해\n좋아요\n\n책도 정리\n옷도 정리\n내가 해\n잘했어\n책은 책꽂이에\n옷은 옷장 안에\n깨끗해\n최고야\n\n🎵 멜로디: 전래 동요(저작권 만료 퍼블릭 도메인)에 새 한국어 가사를 붙였습니다.\n🎨 캐릭터·그림·편곡: 토토와 친구들 자체 제작 · 🎙 내레이션: AI 음성",
     "tags": [
@@ -15,12 +14,15 @@
       "토토와친구들",
       "키즈송",
       "율동동요"
-    ]
+    ],
+    "channel": "kids",
+    "made_for_kids": true,
+    "category": "27",
+    "privacy": "public"
   },
   {
     "file": "short1.mp4",
     "thumb": null,
-    "publish_at": "2026-12-08T00:00:00Z",
     "title": "정리 정리 노래 다 같이 불러요! 🧸 #Shorts",
     "description": "토토랑 모모랑 신나게 정리 노래! #정리노래 #동요 #Shorts\n\n🎵 멜로디: 전래 동요(저작권 만료 퍼블릭 도메인)에 새 한국어 가사를 붙였습니다.\n🎨 캐릭터·그림·편곡: 토토와 친구들 자체 제작 · 🎙 내레이션: AI 음성",
     "tags": [
@@ -28,7 +30,11 @@
       "동요",
       "쇼츠",
       "유아"
-    ]
+    ],
+    "channel": "kids",
+    "made_for_kids": true,
+    "category": "27",
+    "privacy": "public"
   },
   {
     "file": "long2.mp4",
@@ -45,7 +51,11 @@
       "이닦기",
       "토토와친구들",
       "키즈송"
-    ]
+    ],
+    "channel": "kids",
+    "made_for_kids": true,
+    "category": "27",
+    "privacy": "private"
   },
   {
     "file": "short2.mp4",
@@ -58,7 +68,11 @@
       "동요",
       "쇼츠",
       "유아"
-    ]
+    ],
+    "channel": "kids",
+    "made_for_kids": true,
+    "category": "27",
+    "privacy": "private"
   },
   {
     "file": "long3.mp4",
@@ -75,7 +89,11 @@
       "토토와친구들",
       "키즈송",
       "컵케이크"
-    ]
+    ],
+    "channel": "kids",
+    "made_for_kids": true,
+    "category": "27",
+    "privacy": "private"
   },
   {
     "file": "short3.mp4",
@@ -88,6 +106,30 @@
       "동요",
       "쇼츠",
       "유아"
-    ]
+    ],
+    "channel": "kids",
+    "made_for_kids": true,
+    "category": "27",
+    "privacy": "private"
+  },
+  {
+    "file": "news1.mp4",
+    "thumb": "news_thumb1.jpg",
+    "title": "[12월 7일] 이스라엘 아이젠코트 새 정부 구성, 미 F-16 아군 오인 격추",
+    "description": "12월 7일 해외 주요 뉴스 4가지를 정리했습니다.\n\n1. 아이젠코트, 이스라엘 새 정부 구성 선언\n2. 호르무즈 인근 F-16 격추는 아군 오인\n3. 월가 주식, 하루 23시간 거래 시작\n4. 나이지리아 중부 마을 공격, 98명 사망\n\n📰 참고한 매체: BBC News, NPR News, Al Jazeera (각 기사 화면에 출처 표기)\n\n※ 위 매체의 보도를 참고해 채널이 직접 요약·재구성한 내용입니다. 내레이션은 AI 음성입니다.\n🎬 그래픽: 채널 자체 제작\n#해외뉴스 #뉴스요약 #세계뉴스",
+    "tags": [
+      "해외뉴스",
+      "오늘의뉴스",
+      "뉴스요약",
+      "세계뉴스",
+      "브리핑",
+      "이스라엘",
+      "월가",
+      "나이지리아"
+    ],
+    "channel": "news",
+    "made_for_kids": false,
+    "category": "25",
+    "privacy": "public"
   }
 ]

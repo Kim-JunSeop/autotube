@@ -10,9 +10,7 @@ if not (os.environ.get("YT_CLIENT_ID") and os.environ.get("YT_CLIENT_SECRET")):
     print("FAIL: YT_CLIENT_ID / YT_CLIENT_SECRET 없음")
     sys.exit(1)
 
-tokens = [(label, os.environ.get(var)) for label, var in
-          (("공용", "YT_REFRESH_TOKEN"), ("키즈 채널", "YT_REFRESH_TOKEN_KIDS"), ("뉴스 채널", "YT_REFRESH_TOKEN_NEWS"))]
-tokens = [(l, t) for l, t in tokens if t]
+tokens = sorted((var, val) for var, val in os.environ.items() if var.startswith("YT_REFRESH_TOKEN") and val)
 if not tokens:
     print("FAIL: Refresh token 이 하나도 없습니다")
     sys.exit(1)
@@ -28,10 +26,11 @@ for label, tok in tokens:
         ok = False
         continue
     info = requests.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": creds.token}, timeout=20).json()
-    r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
+    r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet,statistics", "mine": "true"},
                      headers={"Authorization": f"Bearer {creds.token}"}, timeout=20)
     if r.ok and r.json().get("items"):
-        name = r.json()["items"][0]["snippet"]["title"]
+        it = r.json()["items"][0]
+        name = f"{it['snippet']['title']} ({it['snippet'].get('customUrl', '')}, id={it['id']}, 영상 {it['statistics'].get('videoCount')}개)"
     elif r.ok:
         name = "(없음 — 이 계정/브랜드 계정에 유튜브 채널이 아직 없습니다)"
     else:

@@ -22,17 +22,32 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install google-api-python-client google-auth requests pyyaml
-      - name: Upload videos
+      - name: Check which channel each token points to
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+        run: python tools/check_youtube.py 2>&1 | tee youtube.txt
+        continue-on-error: true
+      - name: Upload videos (only when uploads/GO exists)
+        if: hashFiles('uploads/GO') != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
         run: python uploads/run_upload.py 2>&1 | tee upload.log
       - name: Save results
         if: always()
         run: |
-          mkdir -p results && cp upload.log results/ 2>/dev/null || true
+          mkdir -p results && cp upload.log youtube.txt results/ 2>/dev/null || true
           cd results
           git init -q -b manual-upload-results
           git config user.name "autotube-bot"

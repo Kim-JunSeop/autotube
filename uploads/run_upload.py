@@ -15,9 +15,11 @@ lines, ok = [], True
 for item in json.loads((up / "manifest.json").read_text(encoding="utf-8")):
     try:
         vid = uploader.upload(str(up / item["file"]), str(up / item["thumb"]) if item.get("thumb") else None,
-                              item["title"], item["description"], item["tags"], "27", True, "private",
-                              channel="kids", publish_at=item["publish_at"])
-        lines.append(f"OK\t{item['file']}\t{item['publish_at']}\thttps://youtu.be/{vid}\t{item['title']}")
+                              item["title"], item["description"], item["tags"], item.get("category", "27"),
+                              item.get("made_for_kids", True), item.get("privacy", "private"),
+                              channel=item.get("channel", "kids"), publish_at=item.get("publish_at"))
+        when = item.get("publish_at") or item.get("privacy", "private")
+        lines.append(f"OK\t{item.get('channel')}\t{item['file']}\t{when}\thttps://youtu.be/{vid}\t{item['title']}")
     except Exception as e:
         ok = False
         traceback.print_exc()
