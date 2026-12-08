@@ -33,6 +33,7 @@ jobs:
       YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
       YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
       YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+      YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -2,6 +2,10 @@
 #  AutoTube 설정 파일 — 여기만 바꾸면 주제/음성/공개설정이 바뀝니다
 # ─────────────────────────────────────────────
 
+# 채널 연결 (Secrets 이름 → 실제 채널)
+#   KIDS → kids : 키즈 / SHORT → nnewss : 시사 / NEWS → sshort : 만약에 쇼츠
+#   FREE → ffree : (용도 추후) / SHORTFLIX → 드라마 쇼츠 채널 (추후)
+
 common:
   # private | unlisted | public
   # ※ Google API 감사를 통과하기 전에는 public으로 해도 유튜브가 '비공개'로 잠급니다.
