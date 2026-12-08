@@ -17,6 +17,9 @@ on:
       render_run:
         description: "upload 때: 검수한 render 실행 번호(run id)"
         default: ""
+      only:
+        description: "upload 때: 이 파일만 (예: long.mp4). 비우면 전부"
+        default: ""
 
 permissions:
   contents: write
@@ -126,8 +129,10 @@ jobs:
           YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
           YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
           PUBLISH: ${{ inputs.publish }}
+          ONLY: ${{ inputs.only }}
         run: |
-          mkdir -p up && python tools/upload_reviewed.py reviewed --publish "$PUBLISH" 2>&1 | tee up/upload.log
+          set -o pipefail
+          mkdir -p up && python tools/upload_reviewed.py reviewed --publish "$PUBLISH" --only "$ONLY" 2>&1 | tee up/upload.log
       - name: Push upload log
         if: always()
         run: |

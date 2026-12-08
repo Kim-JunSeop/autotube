@@ -12,11 +12,14 @@ from autotube.pipeline import next_publish_time  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("dir")
 ap.add_argument("--publish", default="", help="한국 시간 'YYYY-MM-DD HH:MM' (비우면 바로 공개)")
+ap.add_argument("--only", default="", help="이 파일만 올리기 (예: long.mp4)")
 a = ap.parse_args()
 cfg = load_config()
 d = Path(a.dir)
 ok = True
 for m in json.loads((d / "meta.json").read_text(encoding="utf-8")):
+    if a.only and m["file"] != a.only:
+        continue
     try:
         publish_at, local = next_publish_time(cfg, {"publish_time": a.publish}) if a.publish else (None, None)
         privacy = "private" if publish_at else m.get("privacy", "public")
