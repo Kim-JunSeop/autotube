@@ -1,0 +1,31 @@
+OK [YT_REFRESH_TOKEN_FREE]: 토큰 정상 · 채널 = ffree (@ffree-y3b, id=UCzXKqqXc0x5wV20DXF-IRNQ, 영상 2개) · 권한 = https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload
+OK [YT_REFRESH_TOKEN_KIDS]: 토큰 정상 · 채널 = kids (@kids-d7c6e, id=UCuCjVGmVUazOVm5c4Q8mczw, 영상 2개) · 권한 = https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload
+OK [YT_REFRESH_TOKEN_NEWS]: 토큰 정상 · 채널 = sshort (@nnews-j9l, id=UCKKr0Fm9GzvB0eTvj8SQAMw, 영상 1개) · 권한 = https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload
+OK [YT_REFRESH_TOKEN_SHORT]: 토큰 정상 · 채널 = nnewss (@sshort-v3u, id=UC9Q4HajJ_ZoG1AGlVQJKCLA, 영상 0개) · 권한 = https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload
+OK [YT_REFRESH_TOKEN_SHORTFLIX]: 토큰 정상 · 채널 = _Shortflix (@shortflix-x2o, id=UCP-b-CFFZhGxmJInK3Dreig, 영상 0개) · 권한 = https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload
+
+== [YT_REFRESH_TOKEN_FREE] ffree (@ffree-y3b) — 영상 2개
+   VIDEO	YT_REFRESH_TOKEN_FREE	h--r4OzgjcQ	public	-	상추 먹으면 졸릴까? 30분 속설까지 팩트 체크
+   VIDEO	YT_REFRESH_TOKEN_FREE	1Y3ItqY81CE	public	-	고양이가 상자를 그렇게 좋아하는 진짜 이유 3가지
+
+== [YT_REFRESH_TOKEN_KIDS] kids (@kids-d7c6e) — 영상 6개
+   VIDEO	YT_REFRESH_TOKEN_KIDS	pkTk_NzcTWY	public	-	정리 정리 노래 🧸 장난감은 제자리! | 토토와 친구들 동요
+   VIDEO	YT_REFRESH_TOKEN_KIDS	5Xq7DRZevYc	public	-	정리 정리 노래 다 같이 불러요! 🧸 #Shorts
+   VIDEO	YT_REFRESH_TOKEN_KIDS	ZrVjtHYb6jg	private	2026-12-10T00:00:00Z	나눠 먹어요 노래 🧁 #Shorts
+   VIDEO	YT_REFRESH_TOKEN_KIDS	-X86Y5v4Qz0	private	2026-12-10T00:00:00Z	나눠 먹어요 노래 🧁 나눔과 색깔 배우기 | 토토와 친구들 동요
+   VIDEO	YT_REFRESH_TOKEN_KIDS	EG7PItkvN4w	private	2026-12-09T00:00:00Z	치카치카 양치 노래 🪥 #Shorts
+   VIDEO	YT_REFRESH_TOKEN_KIDS	UT2GVHA4IX4	private	2026-12-09T00:00:00Z	치카치카 양치 노래 🪥 이 닦기 습관 | 토토와 친구들 동요
+
+== [YT_REFRESH_TOKEN_NEWS] sshort (@nnews-j9l) — 영상 1개
+   VIDEO	YT_REFRESH_TOKEN_NEWS	DM2HhsW2gWo	public	-	만약 구름 위를 걸을 수 있다면? 구름의 비밀! #Shorts
+
+== [YT_REFRESH_TOKEN_SHORT] nnewss (@sshort-v3u) — 영상 1개
+   VIDEO	YT_REFRESH_TOKEN_SHORT	uuFyn5WK9GA	public	-	[12월 7일] 이스라엘 아이젠코트 새 정부 구성, 미 F-16 아군 오인 격추
+
+== [YT_REFRESH_TOKEN_SHORTFLIX] _Shortflix (@shortflix-x2o) — 영상 6개
+   VIDEO	YT_REFRESH_TOKEN_SHORTFLIX	gITdxWL4Hh8	private	2026-12-08T13:30:00Z	딱 54초, 어둠이 색으로 바뀌는 순간 | 코스모스 런드로맷 #Shorts
+   VIDEO	YT_REFRESH_TOKEN_SHORTFLIX	UNSMkeVWUAI	private	2026-12-08T12:00:00Z	총구 앞에서 눈 감은 청년, 관제실엔 에러? #Shorts
+   VIDEO	YT_REFRESH_TOKEN_SHORTFLIX	c8Wc779Pd1I	private	2026-12-08T10:30:00Z	만약 이 방에 갇혔다면? 디투어 55초 #Shorts
+   VIDEO	YT_REFRESH_TOKEN_SHORTFLIX	DkNlgzGcY4A	private	2026-12-08T09:00:00Z	Sintel 명장면, 웃음이 분노로 바뀌는 50초 #Shorts
+   VIDEO	YT_REFRESH_TOKEN_SHORTFLIX	9h7dn7RFRjQ	private	2026-12-08T07:30:00Z	그녀의 표정을 놓치면 절반 놓쳐요 | His Girl Friday #Shorts
+   VIDEO	YT_REFRESH_TOKEN_SHORTFLIX	U7GSPiSbjUc	private	2026-12-08T06:00:00Z	너라면 불타는 다리를 건너겠어? 기관차의 결말 #Shorts
