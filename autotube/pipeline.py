@@ -76,8 +76,14 @@ def next_publish_time(cfg, section_cfg=None):
     t = section_cfg["publish_time"] if "publish_time" in section_cfg else cfg["common"].get("publish_time")
     if not t:
         return None, None
-    hh, mm = (int(x) for x in str(t).split(":"))
     now = today()
+    if "-" in str(t):  # 날짜까지 지정된 예약
+        cand = datetime.strptime(str(t), "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo)
+        lead = now + timedelta(hours=float(cfg["common"].get("publish_min_lead_hours", 1)))
+        if cand < lead:
+            cand = lead.replace(second=0, microsecond=0)
+        return cand.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), cand
+    hh, mm = (int(x) for x in str(t).split(":"))
     cand = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
     if cand < now + timedelta(hours=float(cfg["common"].get("publish_min_lead_hours", 1))):
         cand += timedelta(days=1)

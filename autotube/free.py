@@ -70,14 +70,22 @@ def _fmt_rule(fmt):
 
 
 def parse_idea_file(path: Path):
-    """ideas/*.txt — 첫 줄이 'format: short' 같은 형식이면 형식 지정, 나머지는 아이디어."""
+    """ideas/*.txt — 맨 위에 'format: short', 'publish: 2026-12-09 09:00'(한국 시간) 줄을 둘 수 있음."""
     text = path.read_text(encoding="utf-8").strip()
-    fmt = "auto"
-    m = re.match(r"^\s*(format|형식)\s*[:=]\s*(auto|long|short|롱폼|쇼츠)\s*\n", text, re.I)
-    if m:
-        fmt = {"롱폼": "long", "쇼츠": "short"}.get(m.group(2), m.group(2).lower())
-        text = text[m.end():].strip()
-    return text, fmt
+    fmt, publish_at = "auto", None
+    while True:
+        m = re.match(r"^\s*(format|형식)\s*[:=]\s*(auto|long|short|롱폼|쇼츠)\s*\n", text, re.I)
+        if m:
+            fmt = {"롱폼": "long", "쇼츠": "short"}.get(m.group(2), m.group(2).lower())
+            text = text[m.end():].strip()
+            continue
+        m = re.match(r"^\s*(publish|공개)\s*[:=]\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*\n", text, re.I)
+        if m:
+            publish_at = m.group(2)
+            text = text[m.end():].strip()
+            continue
+        break
+    return text, fmt, publish_at
 
 
 def pending_ideas(hist):
@@ -87,7 +95,7 @@ def pending_ideas(hist):
     return [p for p in sorted(IDEAS_DIR.glob("*.txt")) if p.name not in done and p.read_text(encoding="utf-8").strip()]
 
 
-def make(cfg, idea, fmt="auto", upload=True, source_file=None):
+def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None):
     sec, common = cfg["free"], cfg["common"]
     hist = load_history()
     hist.setdefault("free", [])
@@ -145,6 +153,9 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None):
         title += " #Shorts"
     thumb = None if is_short else make_thumbnail(media_list[0], script["thumb_text"], sec.get("badge", ""), work, style)
     section = dict(sec)
+    if publish_at:
+        section["publish_time"] = publish_at
+        section["privacy"] = "private"  # 예약 공개는 비공개 + publishAt
     if str(script.get("category_id", "")).strip() in {"15", "22", "24", "25", "26", "27", "28"}:
         section["category_id"] = str(script["category_id"]).strip()
     vid = publish(final, thumb, title, desc, sec.get("base_tags", []) + script.get("tags", []), section, cfg, upload)
@@ -196,6 +207,14 @@ def run(cfg, upload=True, idea=None, fmt="auto"):
         return {"title": "새 아이디어 없음", "ids": {}}
     results = []
     for p in files:
-        text, f = parse_idea_file(p)
-        results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name))
+        text, f, when = parse_idea_file(p)
+        try:
+            results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name, publish_at=when))
+        except Exception as e:  # noqa: BLE001 — 하나 실패해도 나머지 아이디어는 계속
+            import traceback
+
+            traceback.print_exc()
+            log(f"아이디어 실패({p.name}): {e}")
+    if not results:
+        raise RuntimeError("아이디어를 하나도 처리하지 못했습니다")
     return {"title": " / ".join(r["title"] for r in results), "ids": {}, "all": results}
