@@ -23,7 +23,7 @@ FEMALE, MALE = ["supertonic:2", "supertonic:3", "supertonic:4", "supertonic:0"],
 # ───────────────────────── 오리지널 메신저 드라마 ─────────────────────────
 DRAMA_SYSTEM = """당신은 한국어 '메신저 숏드라마' 작가입니다. 화면에는 두 사람(또는 세 사람)의 채팅만 보이고, 각 줄을 성우가 읽습니다.
 - 길이 40~60초: messages 12~18개. 한 메시지 32자 이내, 말하듯 짧게.
-- 첫 메시지 = 훅(바로 궁금해지는 상황). 중간에 긴장 → 마지막 1~2줄에 반전(웃기거나 뭉클하거나 사이다).
+- 첫 메시지 = 이야기 속 인물의 실제 대사로 된 훅(바로 궁금해지는 상황). 시청자에게 말 거는 문장("너도 ~한 적 있지?")은 메시지에 쓰지 말고 hook_title 에만. 중간에 긴장 → 마지막 1~2줄에 반전(웃기거나 뭉클하거나 사이다).
 - 반전은 앞 대사에 단서가 있어야 하고, 억지 막장·혐오·선정·폭력·범죄 미화는 금지. 실존 인물·브랜드·앱 이름 금지.
 - from 값: "me"(주인공), 상대 인물 키(예: "mom", "boss", "ex"), "sys"(장면 전환 안내, 예: "3시간 후") — sys 는 0~2번만.
 - "..." 같은 말없음표만 있는 메시지는 최대 1번.
@@ -166,7 +166,7 @@ def render_film(clip, info, lines, hook, credit, work, voice, rate, bgm=None, ou
     total = max(clip_d, prev_end + 0.8)
 
     title_png = _text_png(hook, work / "title.png", 170, size=84, color=(255, 214, 10), stroke=9)
-    credit_png = _text_png(credit, work / "credit.png", 1790, size=28, color=(200, 200, 210), stroke=3, max_lines=2)
+    credit_png = _text_png(credit, work / "credit.png", 1800, size=24, color=(200, 200, 210), stroke=3, max_lines=2)
     subs = [(_text_png(t, work / f"sub_{i:02d}.png", sub_y), st, en) for i, (t, _, st, en) in enumerate(placed)]
 
     inputs = ["-i", str(clip), "-i", title_png, "-i", credit_png]
