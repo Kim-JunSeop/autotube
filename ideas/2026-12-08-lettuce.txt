@@ -1,0 +1,22 @@
+format: long
+상추의 진실 — "상추 먹으면 졸리다", "따고 30분 안에 먹어야 효과 있다"는 말, 어디까지 사실일까? 팩트 체크 영상.
+훅 예시: "상추쌈 먹고 졸린 거, 정말 상추 탓일까?" 결론은 과장 없이: 상추는 수면제가 아니다.
+
+[팩트 — 이것만 근거로 쓰기]
+1. 상추 줄기·잎을 자르면 나오는 흰 유액(라텍스)에 락투신·락투코피크린이 들어 있다. 상추 특유의 쓴맛을 내는 성분(세스퀴테르펜 락톤)이다. 예전에는 말린 유액을 '락투카리움'이라 부르며 민간에서 진정 용도로 썼다.
+2. 동물 실험: 로메인 상추 추출물을 먹인 쥐가 더 빨리 잠들고 더 오래 잤다(2017 Food Science and Biotechnology, 2019 Biological and Pharmaceutical Bulletin). 진정제가 작용하는 GABA 수용체와 관련 있다고 봤다. 단, 농축 추출물을 체중 1kg당 100mg 수준으로 준 쥐 실험이다.
+3. 사람 연구: 상추 '씨앗' 1000mg 캡슐을 2주 먹은 불면 임신부 그룹이 위약보다 수면 점수가 좋아졌다(2018 Journal of Ethnopharmacology). 불면 환자 60명 대상 상추 씨앗 기름 캡슐 연구도 개선을 보고했다(2011). 둘 다 잎이 아니라 씨앗·씨앗 기름이다. 상추 잎을 먹고 졸음이 오는지 직접 확인한 사람 연구는 찾기 어렵다.
+4. 틱톡의 '상추 물' 유행에 대해 미국 클리블랜드 클리닉 영양사는 수면에 도움 된다는 과학적 근거가 부족하다고 했다.
+5. "따고 30분 안에 먹어야 졸린다"는 말: 이를 확인한 연구는 찾지 못했다. 2025년 일본 군마대 연구는 수확한 상추를 9℃에 9일간 보관하며 성분을 하루 단위로 쟀는데, 일부 성분은 오히려 늘었고 락투코피크린은 일정한 경향 없이 오르내렸다. '30분 지나면 사라진다'는 근거는 없다. (단, 이 연구도 30분 단위는 측정하지 않았다고 정확히 말하기)
+6. 전라남도농업기술원이 락투신이 일반 상추의 124배인 '흑하랑' 상추를 개발해 차·분말 등으로 판매 중이다. 일반 상추 몇 장의 양은 그보다 훨씬 적다.
+7. 상추쌈 먹고 졸린 건 고기·밥을 많이 먹은 식사 자체(식곤증)의 영향이 더 클 수 있다 — 가능성으로만 말하기, 단정 금지.
+8. 마무리: 상추는 건강한 채소지만 수면제는 아니다. 불면이 계속되면 전문가와 상담.
+
+[출처]
+- Kim HD 외, 2017, Food Science and Biotechnology, "Sleep-inducing effect of lettuce (Lactuca sativa) varieties on pentobarbital-induced sleep"
+- Kim HW 외, 2019, Biological and Pharmaceutical Bulletin, "Effectiveness of the Sleep Enhancement by Green Romaine Lettuce in a Rodent Model"
+- Safari Pour Z 외, 2018, Journal of Ethnopharmacology, 상추 씨앗과 임신 중 불면 무작위 대조 연구
+- Yakoot M 외, 2011, 상추 씨앗 기름과 불면 무작위 대조 연구
+- Kamata K 외, 2025, Molecules, "Diurnal and Daily Changes in the Levels of Sesquiterpene Lactone ... in Lettuce Post-Harvest"
+- Cleveland Clinic 건강자료(상추 물)
+- YTN 2023, 전라남도농업기술원 '흑하랑' 보도

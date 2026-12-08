@@ -17,6 +17,7 @@ IDEAS_DIR = ROOT / "ideas"
 
 SYSTEM = """당신은 한국어 유튜브 채널의 작가 겸 PD입니다. 사용자가 준 아이디어 하나로 바로 올릴 영상 대본을 씁니다.
 - 아이디어의 의도를 최우선으로 지키되, 시청자가 끝까지 보게 만드는 구성(훅 → 전개 → 반전/핵심 → 마무리)으로 씁니다.
+- 아이디어에 [팩트]/[출처]가 주어지면 그 사실만 근거로 쓰고, 연구 대상(사람/동물·추출물)과 한계를 정확히 구분해 말하세요.
 - 사실은 확실한 것만. 모르는 숫자·인용·통계는 지어내지 마세요. 의견은 의견이라고 말하세요.
 - 실존 인물 비방, 저작권 있는 캐릭터·노래·영화 장면 재현, 의료·투자 단정 조언은 쓰지 마세요.
 - 문장은 말하듯 짧게 (한 문장 35자 이내). 자막으로 그대로 나갑니다.
@@ -44,8 +45,9 @@ PROMPT = """아이디어: {idea}
   "thumb_text": "썸네일 문구 (롱폼) / 화면 위 고정 질문 (쇼츠), 14자 이내",
   "description": "설명란 첫 두 줄 — 검색될 핵심 키워드 포함 요약",
   "tags": ["태그", "... 10개"],
-  "category_id": "22(인물·블로그) 24(엔터) 27(교육) 28(과학기술) 25(뉴스) 26(노하우) 중 하나",
+  "category_id": "22(인물·블로그) 24(엔터) 15(동물) 27(교육) 28(과학기술) 25(뉴스) 26(노하우) 중 하나",
   "fallback_en": "어느 장면에도 어울리는 일반 검색어 1~2단어",
+  "sources": ["아이디어에 출처가 적혀 있으면 '기관/저자, 연도, 제목' 형태로 그대로 옮기기. 없으면 빈 목록"],
   "scenes": [{{"chapter": "챕터 이름(롱폼만, 12자 이내)", "search_en": "visible scene query", "sentences": ["..."]}}]
 }}"""
 
@@ -128,14 +130,16 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None):
     chapter_text = "" if is_short else growth.chapters(TIMINGS.get(name, []),
                                                        [sc.get("chapter") or "" for sc in script["scenes"]])
     tags_ht = (["Shorts"] if is_short else []) + script.get("tags", [])
+    refs = [r for r in script.get("sources", []) if r and "출처가 적혀" not in r]
+    ref_text = ("📚 참고 자료\n" + "\n".join(f"- {r}" for r in refs) + "\n\n") if refs else ""
     desc = growth.description(script.get("description", ""), chapter_text=chapter_text,
-                              credits=f"🎬 영상 소재 (Pixabay·Pexels 무료 라이선스)\n{credits}",
+                              credits=f"{ref_text}🎬 영상 소재 (Pixabay·Pexels 무료 라이선스)\n{credits}",
                               extra="🎙 내레이션은 AI 음성입니다.", hashtags=tags_ht)
     if is_short and "#shorts" not in title.lower():
         title += " #Shorts"
     thumb = None if is_short else make_thumbnail(media_list[0], script["thumb_text"], sec.get("badge", ""), work, style)
     section = dict(sec)
-    if str(script.get("category_id", "")).strip() in {"22", "24", "25", "26", "27", "28"}:
+    if str(script.get("category_id", "")).strip() in {"15", "22", "24", "25", "26", "27", "28"}:
         section["category_id"] = str(script["category_id"]).strip()
     vid = publish(final, thumb, title, desc, sec.get("base_tags", []) + script.get("tags", []), section, cfg, upload)
 
