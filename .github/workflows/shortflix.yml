@@ -97,7 +97,7 @@ jobs:
       - name: Publish results (shortflix-results branch)
         if: always()
         run: |
-          cd results && git init -q -b shortflix-results
+          mkdir -p results && cd results && git init -q -b shortflix-results
           git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"
           git add -A && git commit -qm "shortflix ${{ github.run_id }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shortflix-results
