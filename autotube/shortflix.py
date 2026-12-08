@@ -178,7 +178,6 @@ def make_film(cfg, sec, hist, upload, kind, work_id=None):
                            sec.get("narrator_film", "supertonic:6"), sec.get("rate", "+3%"), bgm=_bgm(sec))
     title = growth.choose_title(script, 45) + " #Shorts"
     desc = growth.description(script.get("description", ""), credits=entry["credit"],
-                              extra="🎙 해설은 채널이 직접 쓰고 AI 음성으로 읽었습니다. 원본 음향은 사용하지 않았습니다.",
                               hashtags=["Shorts", entry.get("hashtag", "명장면")] + script.get("tags", [])[:1])
     meta = {"mode": kind, "id": entry["id"], "start": start, "end": end}
     return final, title, desc, script.get("tags", []), meta

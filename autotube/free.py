@@ -136,7 +136,7 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None):
     ref_text = ("📚 참고 자료\n" + "\n".join(f"- {r}" for r in refs) + "\n\n") if refs else ""
     desc = growth.description(script.get("description", ""), chapter_text=chapter_text,
                               credits=f"{ref_text}🎬 영상 소재 (Pixabay·Pexels 무료 라이선스)\n{credits}",
-                              extra="🎙 내레이션은 AI 음성입니다.", hashtags=tags_ht)
+                              hashtags=tags_ht)
     if is_short and "#shorts" not in title.lower():
         title += " #Shorts"
     thumb = None if is_short else make_thumbnail(media_list[0], script["thumb_text"], sec.get("badge", ""), work, style)
