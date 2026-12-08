@@ -113,6 +113,7 @@ free:                        # 아이디어 → 자동 제작 → 바로 공개 
   privacy: public
   publish_time: ""           # 비워 두면 예약 없이 바로 공개 (예: "09:00" 이면 다음 09시 예약)
   base_tags: []
+  max_ideas_per_run: 4       # 채널 하루 업로드 한도(전화 인증 전 약 10개) 때문에 한 번에 4개(롱폼+쇼츠 8개)까지
 
 shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode classic|cc)
   channel: shortflix         # → YT_REFRESH_TOKEN_SHORTFLIX

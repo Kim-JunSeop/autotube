@@ -201,7 +201,16 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None):
 def run(cfg, upload=True, idea=None, fmt="auto"):
     if idea:
         return make(cfg, idea, fmt, upload)
-    files = pending_ideas(load_history())
+    hist = load_history()
+    block = hist.get("free_upload_block_until")
+    if upload and block and today().isoformat() < block:
+        log(f"채널 하루 업로드 한도에 걸려 {block} 이후에 이어서 처리합니다.")
+        return {"title": "업로드 한도 대기", "ids": {}}
+    files = pending_ideas(hist)
+    limit = int(cfg["free"].get("max_ideas_per_run", 4))
+    if len(files) > limit:
+        log(f"새 아이디어 {len(files)}개 중 {limit}개만 오늘 처리 (채널 하루 업로드 한도). 나머지는 다음 실행에.")
+        files = files[:limit]
     if not files:
         log("처리할 새 아이디어가 없습니다 (ideas/*.txt).")
         return {"title": "새 아이디어 없음", "ids": {}}
@@ -215,6 +224,16 @@ def run(cfg, upload=True, idea=None, fmt="auto"):
 
             traceback.print_exc()
             log(f"아이디어 실패({p.name}): {e}")
+            if "exceeded the number of videos" in str(e):
+                from datetime import timedelta
+
+                h = load_history()
+                h["free_upload_block_until"] = (today() + timedelta(hours=24)).isoformat()
+                save_history(h)
+                log("채널 하루 업로드 한도 도달 → 24시간 뒤 다음 정기 실행에서 이어서 합니다.")
+                break
     if not results:
+        if load_history().get("free_upload_block_until"):
+            return {"title": "업로드 한도 대기", "ids": {}}
         raise RuntimeError("아이디어를 하나도 처리하지 못했습니다")
     return {"title": " / ".join(r["title"] for r in results), "ids": {}, "all": results}

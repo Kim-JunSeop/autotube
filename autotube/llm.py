@@ -13,7 +13,22 @@ def _extract_json(text: str):
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end < 0:
         raise ValueError("JSON을 찾지 못했습니다")
-    return json.loads(text[start:end + 1])
+    raw = text[start:end + 1]
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        try:  # 문장 속 따옴표 등으로 살짝 깨진 JSON 고치기
+            from json_repair import repair_json
+
+            fixed = repair_json(raw, return_objects=True)
+            if isinstance(fixed, dict) and fixed:
+                return fixed
+        except ImportError:
+            pass
+        raise
+
+JSON_RULE = ("\n\n[출력 형식] JSON 하나만 출력하세요. 문자열 안에서는 큰따옴표(\")를 쓰지 말고 "
+             "작은따옴표(')나 「」를 쓰세요. 코드블록·설명 문장 없이 JSON만.")
 
 
 def generate_json(system: str, prompt: str, offline_sample: str, required_keys=()):
@@ -29,8 +44,8 @@ def generate_json(system: str, prompt: str, offline_sample: str, required_keys=(
     for attempt in range(3):
         msg = client.messages.create(
             model=model,
-            max_tokens=8000,
-            system=system,
+            max_tokens=16000,
+            system=system + JSON_RULE,
             messages=[{"role": "user", "content": prompt}],
         )
         text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
@@ -64,7 +79,7 @@ def generate_json_images(system: str, prompt: str, images, offline_sample: str, 
     model = os.environ.get("ANTHROPIC_MODEL", DEFAULT_MODEL)
     last_err = None
     for attempt in range(3):
-        msg = client.messages.create(model=model, max_tokens=8000, system=system,
+        msg = client.messages.create(model=model, max_tokens=16000, system=system + JSON_RULE,
                                      messages=[{"role": "user", "content": content}])
         text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
         try:

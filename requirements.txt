@@ -10,3 +10,4 @@ requests>=2.31
 numpy>=1.26
 sherpa-onnx>=1.12
 soundfile>=0.12
+json-repair
