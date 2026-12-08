@@ -78,7 +78,7 @@ def run(cfg, upload=True):
         title += " #Shorts"
     credits = "\n".join(f"- {m['credit']} {m['url']}".rstrip() for m in media_list if m.get("url"))
     desc = growth.description(script.get("description", ""), credits=f"🎬 영상 소재 (무료 라이선스)\n{credits}",
-                              extra="🎙 내레이션은 AI 음성입니다.", hashtags=["Shorts", "만약에", "어린이과학"])
+                              hashtags=["Shorts", "만약에", "어린이과학"])
     tags = sec["base_tags"] + script.get("tags", [])
     vid = publish(final, None, title, desc, tags, sec, cfg, upload)
 

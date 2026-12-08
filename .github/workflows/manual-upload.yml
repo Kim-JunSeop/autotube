@@ -46,6 +46,13 @@ jobs:
           YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
           YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
         run: python uploads/run_upload.py 2>&1 | tee upload.log
+      - name: Update descriptions (only when uploads/updates.json exists)
+        if: hashFiles('uploads/updates.json') != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
+        run: python uploads/run_update.py 2>&1 | tee upload.log
       - name: Save results
         if: always()
         run: |

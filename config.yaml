@@ -124,6 +124,8 @@ shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode 
   min_len: 35
   max_len: 55
   rotation: [classic, cc]
+  daily_count: 6             # 하루 6개 (쇼츠만)
+  publish_slots: ["10:00", "12:00", "14:00", "17:00", "19:00", "21:00"]   # 한국 시간, 하나씩 예약 공개
   base_tags: [명장면, 영화해설, 쇼츠]
   # 작품 목록 — 저작권을 확인한 것만 넣습니다 (archive.org 항목 ID).
   # classic: 미국 퍼블릭 도메인 + 1962년 이전 공개(국내 보호기간도 만료). 원본 음향은 쓰지 않음.
@@ -138,8 +140,8 @@ shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode 
       hashtag: 고전영화
       skip_start: 90
       skip_end: 120
-      credit_short: "The General (1926) · 버스터 키튼 · 퍼블릭 도메인"
-      credit: "🎬 원작: The General (1926), 감독 버스터 키튼·클라이드 브럭먼 — 미국에서 저작권이 만료된 퍼블릭 도메인 작품입니다.\n편집·세로 구성·한국어 해설은 채널이 새로 만들었고, 원본 음향은 사용하지 않았습니다."
+      credit_short: "The General (1926)"
+      credit: "🎬 원작: The General (1926), 감독 버스터 키튼·클라이드 브럭먼"
     - id: sintel-open-movie-by-blender
       kind: cc
       title_en: "Sintel"
@@ -149,7 +151,7 @@ shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode 
       skip_start: 20
       skip_end: 150
       credit_short: "Sintel © copyright Blender Foundation | durian.blender.org · CC BY 3.0"
-      credit: "🎬 원작: Sintel (2010) © copyright Blender Foundation | durian.blender.org\n라이선스: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/\n변경 사항: 일부 장면 발췌, 세로 화면 편집, 한국어 해설·자막 추가, 원본 음향 제외."
+      credit: "🎬 원작: Sintel (2010) © Blender Foundation | durian.blender.org\nCC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · 장면 발췌·편집"
     - id: his_girl_friday
       kind: classic
       title_en: "His Girl Friday"
@@ -158,8 +160,8 @@ shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode 
       hashtag: 고전영화
       skip_start: 90
       skip_end: 150
-      credit_short: "His Girl Friday (1940) · 퍼블릭 도메인"
-      credit: "🎬 원작: His Girl Friday (1940), 감독 하워드 혹스 — 미국에서 저작권이 만료된 퍼블릭 도메인 작품입니다.\n편집·세로 구성·한국어 해설은 채널이 새로 만들었고, 원본 음향은 사용하지 않았습니다."
+      credit_short: "His Girl Friday (1940)"
+      credit: "🎬 원작: His Girl Friday (1940), 감독 하워드 혹스"
     - id: Detour
       kind: classic
       title_en: "Detour"
@@ -168,8 +170,8 @@ shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode 
       hashtag: 고전영화
       skip_start: 90
       skip_end: 150
-      credit_short: "Detour (1945) · 퍼블릭 도메인"
-      credit: "🎬 원작: Detour (1945), 감독 에드거 G. 울머 — 미국에서 저작권이 만료된 퍼블릭 도메인 작품입니다.\n편집·세로 구성·한국어 해설은 채널이 새로 만들었고, 원본 음향은 사용하지 않았습니다."
+      credit_short: "Detour (1945)"
+      credit: "🎬 원작: Detour (1945), 감독 에드거 G. 울머"
     - id: Tears-of-Steel
       kind: cc
       title_en: "Tears of Steel"
@@ -179,7 +181,7 @@ shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode 
       skip_start: 15
       skip_end: 100
       credit_short: "Tears of Steel © Blender Foundation | mango.blender.org · CC BY 3.0"
-      credit: "🎬 원작: Tears of Steel (2012) © copyright Blender Foundation | mango.blender.org\n라이선스: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/\n변경 사항: 일부 장면 발췌, 세로 화면 편집, 한국어 해설·자막 추가, 원본 음향 제외."
+      credit: "🎬 원작: Tears of Steel (2012) © Blender Foundation | mango.blender.org\nCC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · 장면 발췌·편집"
     - id: CosmosLaundromatFirstCycle
       kind: cc
       title_en: "Cosmos Laundromat"
@@ -189,4 +191,44 @@ shortflix:                   # 드라마 쇼츠 (python run.py shortflix --mode 
       skip_start: 15
       skip_end: 90
       credit_short: "Cosmos Laundromat © Blender Foundation | gooseberry.blender.org · CC BY 4.0"
-      credit: "🎬 원작: Cosmos Laundromat (2015) © copyright Blender Foundation | gooseberry.blender.org\n라이선스: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\n변경 사항: 일부 장면 발췌, 세로 화면 편집, 한국어 해설·자막 추가, 원본 음향 제외."
+      credit: "🎬 원작: Cosmos Laundromat (2015) © Blender Foundation | gooseberry.blender.org\nCC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 장면 발췌·편집"
+    - id: meet_john_doe
+      kind: classic
+      title_en: "Meet John Doe"
+      title_ko: "존 도우를 만나요"
+      year: 1941
+      hashtag: 고전영화
+      skip_start: 90
+      skip_end: 150
+      credit_short: "Meet John Doe (1941)"
+      credit: "🎬 원작: Meet John Doe (1941), 감독 프랭크 캐프라"
+    - id: TheStranger_0
+      kind: classic
+      title_en: "The Stranger"
+      title_ko: "이방인"
+      year: 1946
+      hashtag: 고전영화
+      skip_start: 90
+      skip_end: 150
+      credit_short: "The Stranger (1946)"
+      credit: "🎬 원작: The Stranger (1946), 감독 오슨 웰스"
+    - id: sprite-fright
+      kind: cc
+      title_en: "Sprite Fright"
+      title_ko: "스프라이트 프라이트"
+      year: 2021
+      hashtag: 단편영화
+      skip_start: 15
+      skip_end: 90
+      credit_short: "Sprite Fright © Blender Foundation | studio.blender.org · CC BY 4.0"
+      credit: "🎬 원작: Sprite Fright (2021) © Blender Foundation | studio.blender.org\nCC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 장면 발췌·편집"
+    - id: spring_blenderopenmovie
+      kind: cc
+      title_en: "Spring"
+      title_ko: "스프링"
+      year: 2019
+      hashtag: 단편영화
+      skip_start: 15
+      skip_end: 60
+      credit_short: "Spring © Blender Foundation | studio.blender.org · CC BY 4.0"
+      credit: "🎬 원작: Spring (2019) © Blender Foundation | studio.blender.org\nCC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 장면 발췌·편집"

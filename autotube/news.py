@@ -118,7 +118,7 @@ def run(cfg, upload=True):
     title = f"[{date_str}] {script['title']}"
     src_lines = "\n".join(f"- {s['source']}: {s['title']}\n  {s['link']}"
                           for s in {s["link"]: s for s in used_sources}.values())
-    disclaimer = ("※ 위 기사들을 참고해 채널이 직접 요약·재구성한 내용입니다. 내레이션은 AI 음성입니다.\n"
+    disclaimer = ("※ 위 기사들을 참고해 채널이 직접 요약·재구성한 내용입니다.\n"
                   "🎬 그래픽: 채널 자체 제작")
     labels = ["오늘의 뉴스"] + [s["headline_ko"] for s in script["stories"]] + ["마무리"]
     description = growth.description(

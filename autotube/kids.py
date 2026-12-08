@@ -112,7 +112,7 @@ def run_stock(cfg, upload=True):
         script.get("description", ""), body=f"📚 오늘의 주제: {script.get('topic', '')}",
         chapter_text=growth.chapters(TIMINGS.get("long", []), labels),
         credits=f"🎬 영상 소재: Pixabay·Pexels (무료 라이선스)\n{_credits(long_media)}",
-        extra="🎙 내레이션은 AI 음성으로 제작되었습니다.", hashtags=script.get("tags", []))
+        hashtags=script.get("tags", []))
     results["long"] = publish(final, thumb, script["title"], desc, tags, sec, cfg, upload)
 
     # ── 쇼츠 ──
@@ -128,7 +128,7 @@ def run_stock(cfg, upload=True):
         s_final = build_video(s_segments, work, cfg, "kids", sec["voice"], sec["rate"], sec.get("bgm_dir"),
                               fmt="short", name="short")
         s_desc = (f"{short.get('description', '')}\n\n🎬 영상 소재\n{_credits(s_media)}\n"
-                  f"🎙 AI 음성 내레이션\n#Shorts {hashtags}")
+                  f"#Shorts {hashtags}")
         s_title = short.get("title", script["title"])
         if "#shorts" not in s_title.lower():
             s_title = f"{s_title} #Shorts"
