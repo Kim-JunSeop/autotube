@@ -1,0 +1,4 @@
+OK: kids
+OK: news
+OK: whatif
+OK: free
