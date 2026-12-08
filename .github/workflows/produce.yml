@@ -14,9 +14,13 @@ on:
       publish:
         description: "upload 때 공개 시각, 한국 시간 'YYYY-MM-DD HH:MM' (비우면 바로 공개)"
         default: ""
+      render_run:
+        description: "upload 때: 검수한 render 실행 번호(run id)"
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   render:
@@ -75,6 +79,14 @@ jobs:
           ffmpeg -loglevel error -i results/long.mp4 -vf "fps=1/6,scale=384:-1,tile=6x6" -frames:v 1 results/review_long.jpg || true
           ffmpeg -loglevel error -i results/short.mp4 -vf "fps=1/3,scale=216:-1,tile=6x2" -frames:v 1 results/review_short.jpg || true
           cp "${{ inputs.script }}" results/script.json
+          mkdir -p produced && cp results/*.mp4 results/meta.json produced/ 2>/dev/null; cp results/thumbnail.jpg produced/ 2>/dev/null || true
+          rm -f results/*.mp4
+      - name: Keep produced files (for upload)
+        uses: actions/upload-artifact@v4
+        with:
+          name: produced
+          path: produced/
+          retention-days: 14
       - name: Push results
         if: always()
         run: |
@@ -89,10 +101,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - name: Get reviewed files from the render run
+        uses: actions/download-artifact@v4
         with:
-          ref: produce-results
+          name: produced
           path: reviewed
+          run-id: ${{ inputs.render_run }}
+          github-token: ${{ github.token }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
