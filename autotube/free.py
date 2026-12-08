@@ -129,11 +129,11 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, 
     for i, sc in enumerate(script["scenes"]):
         q = sc.get("search_en") or fallback or "city"
         try:
-            media = get_media(q, used, work, i, portrait=is_short)
+            media = get_media(q, used, work, i, portrait=is_short, subject=sc.get("subject"))
         except RuntimeError:
             if not fallback:
                 raise
-            media = get_media(fallback, used, work, i, portrait=is_short)
+            media = get_media(fallback, used, work, i, portrait=is_short, subject=sc.get("subject"))
         media_list.append(media)
         seg = {"sentences": sc["sentences"], "media": media}
         if overlay:
@@ -174,9 +174,9 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, 
             for i, sc in enumerate(sh["scenes"]):
                 q = sc.get("search_en") or fallback or "city"
                 try:
-                    m = get_media(q, used, work, 100 + i, portrait=True)
+                    m = get_media(q, used, work, 100 + i, portrait=True, subject=sc.get("subject"))
                 except RuntimeError:
-                    m = get_media(fallback or "city", used, work, 100 + i, portrait=True)
+                    m = get_media(fallback or "city", used, work, 100 + i, portrait=True, subject=sc.get("subject"))
                 s_media.append(m)
                 s_segments.append({"sentences": sc["sentences"], "media": m, "overlay": s_overlay})
             s_final = build_video(s_segments, work, cfg, style, sec["voice"], sec["rate"], sec.get("bgm_dir"),

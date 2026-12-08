@@ -34,27 +34,29 @@
   "scenes": [
     {
       "chapter": "빙글빙글의 비밀",
-      "search_en": "dog lying down bed",
+      "search_en": "dog bed",
       "sentences": [
         "강아지가 눕기 전에 꼭 빙글빙글 도는 거, 보신 적 있죠?",
         "한 바퀴, 두 바퀴, 많게는 세 바퀴.",
         "그냥 귀여운 버릇일까요? 사실 이유가 있습니다.",
         "오늘은 그 이유 딱 3가지를 알아봅니다."
-      ]
+      ],
+      "subject": "dog"
     },
     {
       "chapter": "이유 1. 잠자리",
-      "search_en": "dog lying grass field",
+      "search_en": "dog lying grass",
       "sentences": [
         "첫 번째, 잠자리를 만드는 겁니다.",
         "야생에서 살던 조상들에겐 푹신한 침대가 없었죠.",
         "빙글빙글 돌면서 풀을 눕히고, 바닥을 평평하게 다졌습니다.",
         "울퉁불퉁한 땅을 침대로 바꾼 거예요."
-      ]
+      ],
+      "subject": "dog"
     },
     {
       "chapter": "62마리 실험",
-      "search_en": "dog on carpet home",
+      "search_en": "dog carpet",
       "sentences": [
         "이걸 실험으로 확인한 학자가 있습니다.",
         "심리학자 스탠리 코렌은 반려견 62마리를,",
@@ -62,7 +64,8 @@
         "매끈한 바닥에선 다섯 마리 중 한 마리꼴, 19퍼센트만 돌았습니다.",
         "그런데 털이 길고 울퉁불퉁한 카펫에선 55퍼센트가 돌았죠.",
         "바닥이 불편할수록 더 많이 돈다는 뜻입니다."
-      ]
+      ],
+      "subject": "dog"
     },
     {
       "chapter": "이유 2. 안전",
@@ -73,7 +76,8 @@
         "돌면서 주변을 한 번 더 살피고,",
         "몸을 지키기 좋은 자세로 자리를 잡는 겁니다.",
         "풀숲에 숨은 벌레를 쫓아내려는 행동이라는 설명도 있습니다."
-      ]
+      ],
+      "subject": "wolf"
     },
     {
       "chapter": "이유 3. 체온",
@@ -82,27 +86,30 @@
         "세 번째, 체온을 지키기 위해서입니다.",
         "추울 땐 몸을 동그랗게 말아야 열이 덜 빠져나가죠.",
         "빙글빙글 돌며 자리를 다지면, 몸을 말기 딱 좋은 둥지가 생깁니다."
-      ]
+      ],
+      "subject": "dog"
     },
     {
       "chapter": "남아 있는 본능",
-      "search_en": "puppy sleeping blanket",
+      "search_en": "puppy sleeping",
       "sentences": [
         "지금은 푹신한 방석에서 자는데도 왜 돌까요?",
         "조상에게서 물려받은 본능이 그대로 남아 있기 때문입니다.",
         "그래서 방석 위에서도 습관처럼 빙글빙글 도는 거죠."
-      ]
+      ],
+      "subject": "dog"
     },
     {
       "chapter": "이럴 땐 병원",
-      "search_en": "veterinarian examining dog",
+      "search_en": "dog veterinarian",
       "sentences": [
         "다만 알아 둘 점도 있습니다.",
         "눕기 전에 몇 바퀴 도는 건 아주 정상이에요.",
         "하지만 평소에도 자꾸 제자리를 돈다면,",
         "몸이 불편하다는 신호일 수 있습니다.",
         "그럴 땐 동물병원에서 확인해 보는 게 좋습니다."
-      ]
+      ],
+      "subject": "dog"
     },
     {
       "chapter": "정리",
@@ -111,7 +118,8 @@
         "정리하면 잠자리 만들기, 안전 확인, 체온 지키기.",
         "오늘 밤 우리 강아지가 몇 바퀴 도는지 세어 보세요.",
         "몇 바퀴였는지 댓글로 알려 주세요."
-      ]
+      ],
+      "subject": "dog"
     }
   ],
   "short": {
@@ -120,37 +128,42 @@
     "description": "눕기 전 빙글빙글, 그냥 버릇이 아니었습니다.",
     "scenes": [
       {
-        "search_en": "dog lying down bed",
+        "search_en": "dog bed",
         "sentences": [
           "강아지는 왜 눕기 전에 빙글빙글 돌까요?"
-        ]
+        ],
+        "subject": "dog"
       },
       {
-        "search_en": "dog lying grass field",
+        "search_en": "dog lying grass",
         "sentences": [
           "첫째, 잠자리 만들기.",
           "야생에선 돌면서 풀을 눕히고 바닥을 다졌거든요."
-        ]
+        ],
+        "subject": "dog"
       },
       {
-        "search_en": "dog on carpet home",
+        "search_en": "dog carpet",
         "sentences": [
           "실제로 울퉁불퉁한 카펫에선 55퍼센트가 돌았지만,",
           "매끈한 바닥에선 19퍼센트만 돌았습니다."
-        ]
+        ],
+        "subject": "dog"
       },
       {
         "search_en": "wolf forest",
         "sentences": [
           "둘째, 자기 전에 주변이 안전한지 한 번 더 확인하는 겁니다."
-        ]
+        ],
+        "subject": "wolf"
       },
       {
         "search_en": "dog curled up sleeping",
         "sentences": [
           "셋째, 몸을 동그랗게 말아 체온을 지키려고요.",
           "우리 강아지는 몇 바퀴 도나요?"
-        ]
+        ],
+        "subject": "dog"
       }
     ]
   }
