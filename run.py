@@ -1,4 +1,5 @@
-"""실행: python run.py kids|news|whatif [--offline] [--no-upload]
+"""실행: python run.py kids|news|whatif|free [--offline] [--no-upload]
+      python run.py free --idea "아이디어" [--format auto|long|short]
 
 --offline   : API 키 없이 더미 대본/화면/신호음으로 편집 과정만 테스트
 --no-upload : 실제 영상까지 만들고 업로드만 생략
@@ -11,20 +12,23 @@ import traceback
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["kids", "news", "whatif"])
+    ap.add_argument("kind", choices=["kids", "news", "whatif", "free"])
+    ap.add_argument("--idea", default="")
+    ap.add_argument("--format", default="auto", choices=["auto", "long", "short"])
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--no-upload", action="store_true")
     args = ap.parse_args()
     if args.offline:
         os.environ["AUTOTUBE_OFFLINE"] = "1"
 
-    from autotube import kids, news, notify, whatif
+    from autotube import free, kids, news, notify, whatif
     from autotube.common import load_config, log
 
     cfg = load_config()
-    module = {"kids": kids, "news": news, "whatif": whatif}[args.kind]
+    module = {"kids": kids, "news": news, "whatif": whatif, "free": free}[args.kind]
+    extra = {"idea": args.idea.strip(), "fmt": args.format} if args.kind == "free" else {}
     try:
-        result = module.run(cfg, upload=not (args.no_upload or args.offline))
+        result = module.run(cfg, upload=not (args.no_upload or args.offline), **extra)
         log(f"완료: {result['title']}")
     except Exception as e:
         traceback.print_exc()

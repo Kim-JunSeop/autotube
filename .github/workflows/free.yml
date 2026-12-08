@@ -1,0 +1,114 @@
+name: free
+
+# FREE 채널(ffree): 아이디어 1개 → 대본·편집·업로드 자동 (바로 공개)
+# 방법 1) Actions → free → Run workflow → 아이디어 입력
+# 방법 2) ideas/ 폴더에 .txt 파일 추가해서 push (첫 줄 "format: short" 로 형식 지정 가능)
+on:
+  workflow_dispatch:
+    inputs:
+      idea:
+        description: "영상 아이디어 (자유롭게)"
+        required: true
+        type: string
+      format:
+        description: "auto = 알아서 / long = 롱폼 / short = 쇼츠"
+        type: choice
+        default: auto
+        options: [auto, long, short]
+  push:
+    branches: [main]
+    paths: ["ideas/**"]
+
+concurrency:
+  group: autotube
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  free:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg + Korean fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk librsvg2-bin
+
+      - run: pip install -r requirements.txt
+
+      - name: Cache Korean voice model
+        uses: actions/cache@v4
+        with:
+          path: models/supertonic3
+          key: supertonic3-v1
+
+      - name: Get offline Korean voice (first run only)
+        run: python tools/get_supertonic.py
+
+      - name: Make FREE video(s) and upload
+        env:
+          IDEA: ${{ inputs.idea }}
+          FORMAT: ${{ inputs.format }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
+          HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -z "$ANTHROPIC_MODEL" ] && unset ANTHROPIC_MODEL
+          set -o pipefail
+          if [ -n "$IDEA" ]; then
+            python run.py free --idea "$IDEA" --format "${FORMAT:-auto}" 2>&1 | tee free.log
+          else
+            python run.py free 2>&1 | tee free.log
+          fi
+
+      - name: Save produced video (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: free-video
+          path: |
+            output/*/*.mp4
+            output/*/thumbnail.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit history
+        if: success()
+        run: |
+          git config user.name "autotube-bot"
+          git config user.email "autotube-bot@users.noreply.github.com"
+          git add state/history.json
+          git diff --cached --quiet || git commit -m "history: free $(date -u +%F)"
+          git pull --rebase -q && git push -q
+
+      - name: Publish run log (free-results branch)
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp free.log /tmp/res/ 2>/dev/null || echo "no log" > /tmp/res/free.log
+          echo "${{ job.status }} $(date -u +%FT%TZ)" > /tmp/res/status.txt
+          cd /tmp/res && git init -q && git checkout -q -b free-results
+          git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "free run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" free-results

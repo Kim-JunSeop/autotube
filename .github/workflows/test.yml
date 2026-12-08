@@ -70,6 +70,8 @@ jobs:
             if python run.py $k --no-upload 2>&1 | tee results/$k.log; then echo "OK: $k" >> results/status.txt
             else echo "FAIL: $k" >> results/status.txt; fi
           done
+          if python run.py free --idea "고양이가 상자를 그렇게 좋아하는 진짜 이유" --no-upload 2>&1 | tee results/free.log; then
+            echo "OK: free" >> results/status.txt; else echo "FAIL: free" >> results/status.txt; fi
         continue-on-error: true
 
       - name: Save results to test-results branch

@@ -25,5 +25,17 @@
       "search_en": "kids landing softly on grass, smiling"
     }
   ],
-  "fallback_en": "space"
+  "fallback_en": "space",
+  "hooks": [
+    {
+      "ko": "중력이 5초 동안 사라진다면?",
+      "en": "What if gravity vanished for 5 seconds?",
+      "total": 70
+    }
+  ],
+  "best_hook": "중력이 5초 동안 사라진다면?",
+  "title_candidates": [
+    "중력이 5초 동안 사라진다면? 교실이 둥둥!",
+    "중력이 사라지면 생기는 일"
+  ]
 }

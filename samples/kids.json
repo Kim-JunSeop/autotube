@@ -20,21 +20,24 @@
       "sentences": [
         "기린은 세상에서 가장 키가 큰 동물이에요.",
         "다 자란 기린은 집 두 층만큼 커요."
-      ]
+      ],
+      "chapter": "기린의 키"
     },
     {
       "search_en": "giraffe eating leaves",
       "sentences": [
         "기린은 높은 나무의 잎을 먹어요.",
         "긴 목 덕분에 다른 동물이 닿지 않는 잎도 먹을 수 있어요."
-      ]
+      ],
+      "chapter": "좋아하는 먹이"
     },
     {
       "search_en": "giraffe tongue",
       "sentences": [
         "기린의 혀는 아주 길고 색이 진해요.",
         "혀로 나뭇잎을 쏙 감아서 먹는답니다."
-      ]
+      ],
+      "chapter": "긴 혀"
     },
     {
       "search_en": "giraffe walking",
@@ -42,7 +45,8 @@
         "퀴즈! 기린 목뼈는 몇 개일까요?",
         "잠깐 생각해 볼까요?",
         "정답은 일곱 개! 우리랑 똑같아요."
-      ]
+      ],
+      "chapter": "목뼈 퀴즈"
     }
   ],
   "outro": [
@@ -74,5 +78,22 @@
       }
     ]
   },
-  "subject_en": "giraffe"
+  "subject_en": "giraffe",
+  "hooks": [
+    {
+      "ko": "기린 목뼈는 몇 개일까요?",
+      "en": "How many neck bones does a giraffe have?",
+      "specificity": 70,
+      "address": 60,
+      "stakes": 40,
+      "curiosity": 90,
+      "brevity": 90
+    }
+  ],
+  "best_hook": "기린 목뼈는 몇 개일까요?",
+  "title_candidates": [
+    "기린 목뼈는 사람이랑 똑같다고? 🦒",
+    "기린의 비밀 4가지",
+    "키다리 기린 이야기"
+  ]
 }

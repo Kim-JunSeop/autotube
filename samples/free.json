@@ -1,0 +1,48 @@
+{
+  "format": "short",
+  "topic": "하루 10분 걷기의 효과",
+  "hooks": [
+    {
+      "ko": "하루 10분만 걸어도 뭐가 달라질까?",
+      "en": "What changes with a 10-minute daily walk?",
+      "total": 68
+    }
+  ],
+  "best_hook": "하루 10분만 걸어도 뭐가 달라질까?",
+  "title": "하루 10분 걷기, 생각보다 큰 변화",
+  "title_candidates": [
+    "하루 10분 걷기, 생각보다 큰 변화",
+    "딱 10분 걸었을 뿐인데"
+  ],
+  "thumb_text": "딱 10분이면?",
+  "description": "샘플 — 하루 10분 걷기.",
+  "tags": [
+    "걷기",
+    "건강습관"
+  ],
+  "category_id": "26",
+  "fallback_en": "walking",
+  "scenes": [
+    {
+      "chapter": "훅",
+      "search_en": "people walking park",
+      "sentences": [
+        "하루 10분만 걸어도 뭐가 달라질까?"
+      ]
+    },
+    {
+      "chapter": "기분",
+      "search_en": "sunny city street",
+      "sentences": [
+        "밖에 나가 걷기만 해도 기분이 가벼워져요."
+      ]
+    },
+    {
+      "chapter": "결론",
+      "search_en": "sunset walking",
+      "sentences": [
+        "오늘 딱 10분, 한번 걸어 볼까요?"
+      ]
+    }
+  ]
+}

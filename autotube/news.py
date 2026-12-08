@@ -1,10 +1,10 @@
 """해외 뉴스 채널: 하루 1회 실행으로 롱폼 브리핑 1개 + 쇼츠 1개를 만들어 업로드."""
 import json
 
-from . import graphics, newsviz
+from . import graphics, growth, newsviz
 from .common import log
 from .llm import generate_json
-from .pipeline import (build_video, load_history, make_thumbnail, publish, save_history, today,
+from .pipeline import (TIMINGS, build_video, load_history, make_thumbnail, publish, save_history, today,
                        workdir)
 from .sources import fetch_news
 
@@ -27,12 +27,20 @@ PROMPT = """오늘 날짜: {date}
 
 {items}
 
+{hook_rules}
+(뉴스는 시청자를 겁주거나 과장하지 말고, 오늘 가장 큰 소식의 핵심 사실로 궁금증을 만드세요.)
+
+{package_rules}
+
 이 중 가장 중요한 기사 {n}개를 골라 '롱폼 브리핑'(2~3분)과 '쇼츠'(세로 40초 안팎) 대본을 함께 쓰세요.
 - 롱폼 각 story 의 sentences 는 3~5문장, sources 는 근거로 쓴 기사 번호 목록.
 - 쇼츠는 롱폼 stories 중 3개를 골라 각 2문장으로 압축 (story_index 는 롱폼 stories 의 0부터 시작하는 순번).
 
 {{
   "title": "롱폼 제목 (날짜는 빼고, 핵심 뉴스 1~2개가 드러나게, 45자 이내)",
+  "title_candidates": ["제목1", "제목2", "제목3"],
+  "hooks": [{{"ko": "후보", "en": "english", "specificity": 0, "address": 0, "stakes": 0, "curiosity": 0, "brevity": 0, "total": 0}}],
+  "best_hook": "1위 후보 (intro 첫 문장과 같게)",
   "thumb_text": "썸네일 큰 글씨 (14자 이내)",
   "description": "영상 설명 2~3문장",
   "tags": ["태그", "... 10개"],
@@ -65,10 +73,14 @@ def run(cfg, upload=True):
     date_str = f"{now.month}월 {now.day}일"
     script = generate_json(
         SYSTEM,
-        PROMPT.format(date=now.strftime("%Y-%m-%d"), items=listing, n=sec["stories"]),
+        PROMPT.format(date=now.strftime("%Y-%m-%d"), items=listing, n=sec["stories"],
+                      hook_rules=growth.HOOK_RULES, package_rules=growth.PACKAGE_RULES.format(max_title=40)),
         "news.json",
         required_keys=("title", "intro", "stories", "outro"),
     )
+    script["intro"] = growth.apply_hook(script["intro"], growth.best_hook(script))
+    script["thumb_text"] = growth.check_thumb(script.get("thumb_text"), "오늘의 해외뉴스")
+    script["title"] = growth.choose_title(script, 42, script["thumb_text"])
     log("선정 기사: " + json.dumps([s["headline_ko"] for s in script["stories"]], ensure_ascii=False))
 
     work = workdir("news")
@@ -108,9 +120,13 @@ def run(cfg, upload=True):
                           for s in {s["link"]: s for s in used_sources}.values())
     disclaimer = ("※ 위 기사들을 참고해 채널이 직접 요약·재구성한 내용입니다. 내레이션은 AI 음성입니다.\n"
                   "🎬 그래픽: 채널 자체 제작")
-    description = (f"{script.get('description', '')}\n\n"
-                   + "\n".join(f"{i + 1}. {s['headline_ko']}" for i, s in enumerate(script["stories"]))
-                   + f"\n\n📰 참고한 원문 기사\n{src_lines}\n\n{disclaimer}")
+    labels = ["오늘의 뉴스"] + [s["headline_ko"] for s in script["stories"]] + ["마무리"]
+    description = growth.description(
+        script.get("description", ""),
+        body="\n".join(f"{i + 1}. {s['headline_ko']}" for i, s in enumerate(script["stories"])),
+        chapter_text=growth.chapters(TIMINGS.get("long", []), labels),
+        credits=f"📰 참고한 원문 기사\n{src_lines}", extra=disclaimer,
+        hashtags=["해외뉴스"] + script.get("tags", [])[:2])
     tags = sec["base_tags"] + script.get("tags", [])
     results["long"] = publish(final, thumb, title, description, tags, sec, cfg, upload)
 

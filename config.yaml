@@ -4,7 +4,7 @@
 
 # 채널 연결 (Secrets 이름 → 실제 채널)
 #   KIDS → kids : 키즈 / SHORT → nnewss : 시사 / NEWS → sshort : 만약에 쇼츠
-#   FREE → ffree : (용도 추후) / SHORTFLIX → 드라마 쇼츠 채널 (추후)
+#   FREE → ffree : 사용자가 준 아이디어로 그때그때 제작·즉시 공개 / SHORTFLIX → 드라마 쇼츠 채널 (추후)
 
 common:
   # private | unlisted | public
@@ -99,3 +99,16 @@ whatif:                      # '만약에?' 과학 상상 쇼츠 (하루 1개, �
   category_id: "28"          # Science & Technology
   made_for_kids: true
   base_tags: [만약에, 과학, 어린이과학, 상상, 쇼츠]
+
+free:                        # 아이디어 → 자동 제작 → 바로 공개 (ideas/*.txt 또는 Actions 'free' 실행)
+  channel: free              # → YT_REFRESH_TOKEN_FREE = 'ffree' 채널
+  voice: "supertonic:6"
+  rate: "+3%"
+  bgm_dir: assets/bgm/news
+  style: news
+  badge: ""
+  category_id: "22"          # 기본값. 대본이 주제에 맞게 22/24/25/26/27/28 중 고르면 그걸 씀
+  made_for_kids: false
+  privacy: public
+  publish_time: ""           # 비워 두면 예약 없이 바로 공개 (예: "09:00" 이면 다음 09시 예약)
+  base_tags: []

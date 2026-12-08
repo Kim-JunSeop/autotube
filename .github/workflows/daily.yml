@@ -99,7 +99,7 @@ jobs:
         with:
           name: ${{ steps.kind.outputs.kind }}-video
           path: |
-            output/*/final.mp4
+            output/*/*.mp4
             output/*/thumbnail.jpg
           retention-days: 7
           if-no-files-found: ignore
