@@ -79,7 +79,8 @@ jobs:
             MODES="$(sed -n 1p shortflix-trigger.txt)"; FLAG=""; grep -q no-upload shortflix-trigger.txt && FLAG="--no-upload"
           fi
           for m in $MODES; do
-            if python run.py shortflix --mode "$m" $FLAG 2>&1 | tee "results/$m.log"; then echo "OK: $m" >> results/status.txt
+            case "$m" in classic|cc|auto) ARG="--mode $m";; *) ARG="--work $m";; esac
+            if python run.py shortflix $ARG $FLAG 2>&1 | tee "results/$m.log"; then echo "OK: $m" >> results/status.txt
             else echo "FAIL: $m" >> results/status.txt; fi
             for d in output/shortflix-*/; do [ -f "$d/short.mp4" ] && mv "$d/short.mp4" "results/${m}.mp4"; done
             rm -rf output/shortflix-*

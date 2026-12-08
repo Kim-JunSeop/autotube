@@ -140,8 +140,8 @@ def render_film(clip, info, lines, hook, credit, work, voice, rate, bgm=None, ou
     return str(out), total
 
 
-def make_film(cfg, sec, hist, upload, kind):
-    lib = [e for e in sec["library"] if e["kind"] == kind]
+def make_film(cfg, sec, hist, upload, kind, work_id=None):
+    lib = [e for e in sec["library"] if e["kind"] == kind and (not work_id or e["id"] == work_id)]
     if not lib:
         raise RuntimeError(f"shortflix.library 에 {kind} 작품이 없습니다")
     used_all = [h for h in hist["shortflix"] if h.get("mode") == kind]
@@ -182,15 +182,17 @@ def make_film(cfg, sec, hist, upload, kind):
     return final, title, desc, script.get("tags", []), meta
 
 
-def run(cfg, upload=True, mode="auto"):
+def run(cfg, upload=True, mode="auto", work_id=None):
     sec = cfg["shortflix"]
     hist = load_history()
     hist.setdefault("shortflix", [])
+    if work_id:
+        mode = next(e["kind"] for e in sec["library"] if e["id"] == work_id)
     if mode in (None, "", "auto"):
         rot = sec.get("rotation", ["classic", "cc"])
         mode = rot[len(hist["shortflix"]) % len(rot)]
     log(f"SHORTFLIX 방식: {mode}")
-    final, title, desc, tags, meta = make_film(cfg, sec, hist, upload, mode)
+    final, title, desc, tags, meta = make_film(cfg, sec, hist, upload, mode, work_id)
     log(f"제목: {title}")
     vid = publish(final, None, title, desc, sec.get("base_tags", []) + tags, sec, cfg, upload)
     if not upload:
