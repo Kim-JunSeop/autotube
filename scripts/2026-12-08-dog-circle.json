@@ -1,0 +1,157 @@
+{
+  "format": "long",
+  "topic": "강아지가 눕기 전에 빙글빙글 도는 이유",
+  "best_hook": "강아지가 눕기 전에 꼭 빙글빙글 도는 거, 보신 적 있죠?",
+  "title": "강아지가 눕기 전에 빙글빙글 도는 진짜 이유 3가지",
+  "title_candidates": [
+    "강아지가 눕기 전에 빙글빙글 도는 진짜 이유 3가지",
+    "우리 강아지는 왜 돌다가 누울까? 이유 딱 3가지",
+    "강아지 빙글빙글, 실험해 보니 바닥 따라 달랐다"
+  ],
+  "thumb_text": "왜 돌다 누울까?",
+  "description": "강아지가 눕기 전에 빙글빙글 도는 건 그냥 버릇이 아닙니다. 조상에게서 물려받은 본능과 실제 실험 결과로 이유 3가지를 정리했습니다.\n\n이번 영상에서 다루는 내용\n• 이유 1: 잠자리 만들기 (반려견 62마리 실험)\n• 이유 2: 자기 전 안전 확인\n• 이유 3: 체온 지키기\n• 이럴 땐 동물병원에 가 보세요\n\n우리 강아지는 눕기 전에 몇 바퀴 도나요? 댓글로 알려 주세요.",
+  "tags": [
+    "강아지",
+    "반려견",
+    "강아지행동",
+    "강아지상식",
+    "댕댕이",
+    "반려견행동",
+    "강아지잠",
+    "펫상식",
+    "강아지습관",
+    "반려동물"
+  ],
+  "category_id": "15",
+  "fallback_en": "dog sleeping",
+  "sources": [
+    "Stanley Coren, Psychology Today 'Why Do Dogs Turn in Circles Before Lying Down?' (반려견 62마리 실험)",
+    "VCA Animal Hospitals, 'Why do dogs turn around before lying down?'",
+    "Chewy, 수의 행동 전문가 인터뷰 'Why Do Dogs Circle Before They Lie Down?'",
+    "Whole Dog Journal, 'Why Do Dogs Circle before Lying Down?'",
+    "PetsRadar, 수의사 Diana Hasler 'Why is my dog spinning in circles?'"
+  ],
+  "scenes": [
+    {
+      "chapter": "빙글빙글의 비밀",
+      "search_en": "dog lying down bed",
+      "sentences": [
+        "강아지가 눕기 전에 꼭 빙글빙글 도는 거, 보신 적 있죠?",
+        "한 바퀴, 두 바퀴, 많게는 세 바퀴.",
+        "그냥 귀여운 버릇일까요? 사실 이유가 있습니다.",
+        "오늘은 그 이유 딱 3가지를 알아봅니다."
+      ]
+    },
+    {
+      "chapter": "이유 1. 잠자리",
+      "search_en": "dog lying grass field",
+      "sentences": [
+        "첫 번째, 잠자리를 만드는 겁니다.",
+        "야생에서 살던 조상들에겐 푹신한 침대가 없었죠.",
+        "빙글빙글 돌면서 풀을 눕히고, 바닥을 평평하게 다졌습니다.",
+        "울퉁불퉁한 땅을 침대로 바꾼 거예요."
+      ]
+    },
+    {
+      "chapter": "62마리 실험",
+      "search_en": "dog on carpet home",
+      "sentences": [
+        "이걸 실험으로 확인한 학자가 있습니다.",
+        "심리학자 스탠리 코렌은 반려견 62마리를,",
+        "두 종류의 바닥에 눕게 했는데요.",
+        "매끈한 바닥에선 다섯 마리 중 한 마리꼴, 19퍼센트만 돌았습니다.",
+        "그런데 털이 길고 울퉁불퉁한 카펫에선 55퍼센트가 돌았죠.",
+        "바닥이 불편할수록 더 많이 돈다는 뜻입니다."
+      ]
+    },
+    {
+      "chapter": "이유 2. 안전",
+      "search_en": "wolf forest",
+      "sentences": [
+        "두 번째, 안전 확인입니다.",
+        "늑대 같은 조상들은 자는 동안 공격받을 위험이 있었죠.",
+        "돌면서 주변을 한 번 더 살피고,",
+        "몸을 지키기 좋은 자세로 자리를 잡는 겁니다.",
+        "풀숲에 숨은 벌레를 쫓아내려는 행동이라는 설명도 있습니다."
+      ]
+    },
+    {
+      "chapter": "이유 3. 체온",
+      "search_en": "dog curled up sleeping",
+      "sentences": [
+        "세 번째, 체온을 지키기 위해서입니다.",
+        "추울 땐 몸을 동그랗게 말아야 열이 덜 빠져나가죠.",
+        "빙글빙글 돌며 자리를 다지면, 몸을 말기 딱 좋은 둥지가 생깁니다."
+      ]
+    },
+    {
+      "chapter": "남아 있는 본능",
+      "search_en": "puppy sleeping blanket",
+      "sentences": [
+        "지금은 푹신한 방석에서 자는데도 왜 돌까요?",
+        "조상에게서 물려받은 본능이 그대로 남아 있기 때문입니다.",
+        "그래서 방석 위에서도 습관처럼 빙글빙글 도는 거죠."
+      ]
+    },
+    {
+      "chapter": "이럴 땐 병원",
+      "search_en": "veterinarian examining dog",
+      "sentences": [
+        "다만 알아 둘 점도 있습니다.",
+        "눕기 전에 몇 바퀴 도는 건 아주 정상이에요.",
+        "하지만 평소에도 자꾸 제자리를 돈다면,",
+        "몸이 불편하다는 신호일 수 있습니다.",
+        "그럴 땐 동물병원에서 확인해 보는 게 좋습니다."
+      ]
+    },
+    {
+      "chapter": "정리",
+      "search_en": "dog sleeping cozy",
+      "sentences": [
+        "정리하면 잠자리 만들기, 안전 확인, 체온 지키기.",
+        "오늘 밤 우리 강아지가 몇 바퀴 도는지 세어 보세요.",
+        "몇 바퀴였는지 댓글로 알려 주세요."
+      ]
+    }
+  ],
+  "short": {
+    "hook_title": "왜 돌다 누울까?",
+    "title": "강아지가 눕기 전에 빙글빙글 도는 이유 딱 3가지",
+    "description": "눕기 전 빙글빙글, 그냥 버릇이 아니었습니다.",
+    "scenes": [
+      {
+        "search_en": "dog lying down bed",
+        "sentences": [
+          "강아지는 왜 눕기 전에 빙글빙글 돌까요?"
+        ]
+      },
+      {
+        "search_en": "dog lying grass field",
+        "sentences": [
+          "첫째, 잠자리 만들기.",
+          "야생에선 돌면서 풀을 눕히고 바닥을 다졌거든요."
+        ]
+      },
+      {
+        "search_en": "dog on carpet home",
+        "sentences": [
+          "실제로 울퉁불퉁한 카펫에선 55퍼센트가 돌았지만,",
+          "매끈한 바닥에선 19퍼센트만 돌았습니다."
+        ]
+      },
+      {
+        "search_en": "wolf forest",
+        "sentences": [
+          "둘째, 자기 전에 주변이 안전한지 한 번 더 확인하는 겁니다."
+        ]
+      },
+      {
+        "search_en": "dog curled up sleeping",
+        "sentences": [
+          "셋째, 몸을 동그랗게 말아 체온을 지키려고요.",
+          "우리 강아지는 몇 바퀴 도나요?"
+        ]
+      }
+    ]
+  }
+}
