@@ -1,0 +1,398 @@
+[autotube] FREE 아이디어: 기계에 일자리를 뺏긴다는 공포, 200년 전에도 있었다 — 러다이트의 진실과 AI 시대
+훅 예시: "기계를 부숴서 사형까지 당한 사람들이 있었다 (형식 long)
+[autotube] 대본 JSON 파싱 실패(1/3): Expecting ',' delimiter: line 121 column 6 (char 4296)
+[autotube] 대본 JSON 파싱 실패(2/3): Expecting ',' delimiter: line 169 column 8 (char 5560)
+[autotube] 대본 JSON 파싱 실패(3/3): Expecting ',' delimiter: line 60 column 6 (char 2667)
+Traceback (most recent call last):
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 212, in run
+    results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name, publish_at=when))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 106, in make
+    script = generate_json(SYSTEM, PROMPT.format(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/llm.py", line 46, in generate_json
+    raise RuntimeError(f"Claude 응답을 JSON으로 읽지 못했습니다: {last_err}")
+RuntimeError: Claude 응답을 JSON으로 읽지 못했습니다: Expecting ',' delimiter: line 60 column 6 (char 2667)
+[autotube] 아이디어 실패(2026-12-08-f01-luddite.txt): Claude 응답을 JSON으로 읽지 못했습니다: Expecting ',' delimiter: line 60 column 6 (char 2667)
+[autotube] FREE 아이디어: AI가 내 일자리를 가져갈까? 숫자로 보는 현실 점검
+훅 예시: "2030년까지 사라질 일자리 9천 2백만 개. 그런데 생길 일자리는?" 공포  (형식 long)
+[autotube] 대본 JSON 파싱 실패(1/3): JSON을 찾지 못했습니다
+[autotube] 대본 JSON 파싱 실패(2/3): Expecting ',' delimiter: line 100 column 6 (char 3720)
+[autotube] 후킹 후보: 사라질 일자리 9천 2백만 개, 생길 일자리는요?(74) | AI가 정말 내 일자리를 가져갈까요?(69) | 너도 AI 때문에 불안해 본 적 있지?(66) | 사실 더 큰 변화는 '사라짐'이 아니라 '바뀜'이에요.(61) | 이 숫자를 모르면 AI 시대 준비가 늦어져요.(67)
+[autotube] 형식: 롱폼 / 제목: AI 일자리 9천 2백만 개 사라진다? 숫자로 보는 진짜 전망 / 썸네일: 사라짐보다 바뀜
+[autotube] 대본:
+[훅] 사라질 일자리 9천 2백만 개, 생길 일자리는요? 세계경제포럼이 2030년 전망을 내놨어요. 오늘은 그 숫자를 차근차근 점검해 볼게요. 공포가 아니라 준비의 관점으로요. 끝에는 지금 할 수 있는 일도 정리해 드려요.
+[어떤 보고서?] 근거는 세계경제포럼의 미래 일자리 보고서예요. 2025년 1월에 발표됐어요. 1,000곳이 넘는 글로벌 기업을 조사했어요. 이 기업들이 고용한 사람만 1,400만 명 이상이에요.
+[핵심 숫자] 2030년까지 전체 일자리의 22%가 변화를 겪어요. 새 일자리는 1억 7천만 개가 생기고요. 9천 2백만 개는 대체될 걸로 봤어요. 차이를 빼면 순증가는 7천 8백만 개예요.
+[숫자의 한계] 다만 이건 기업들의 '예상'이에요. 확정된 미래가 아니라 전망이죠. 그래서 숫자 하나에 겁먹을 필요도, 방심할 필요도 없다고 생각해요.
+[늘어나는 직업] 가장 빨리 늘어나는 직업을 볼까요? 빅데이터 전문가, 핀테크 엔지니어, AI·머신러닝 전문가, 소프트웨어 개발자예요. 데이터와 기술을 다루는 직업이 앞서가요.
+[압력 큰 일] 반대로 자동화 압력이 큰 일도 있어요. 단순 반복이나 사무 보조 업무가 대표적이에요. 보고서의 대체적인 방향이 그래요. 그렇다고 특정 직업이 사라진다고 단정할 순 없어요. 일의 내용이 바뀌는 쪽에 더 가깝다고 봐요.
+[재교육 격차] 더 현실적인 숫자는 이거예요. 노동자 100명 중 59명은 2030년까지 재교육이나 역량 향상이 필요하대요. 그중 11명은 그 기회를 못 받을 가능성이 커요.
+[진짜 걸림돌] 기업 63%는 기술 격차를 가장 큰 걸림돌로 꼽았어요. 스킬 갭이라고 부르죠. 제 해석은 이래요. 일자리 수만큼 '필요한 기술'이 중요한 문제예요.
+[남는 역량] 기업이 가장 중요하게 보는 역량은 분석적 사고예요. 10곳 중 7곳이 꼽았어요. 이어서 회복탄력성과 유연성, 리더십, 창의적 사고, 호기심과 평생학습이 나와요.
+[지금 할 일] 그럼 지금 뭘 하면 좋을까요? 첫째, AI를 직접 써 보세요. 써 봐야 내 일과 어떻게 닿는지 보여요. 둘째, 분석과 소통 같은 역량을 키우세요. 사람에게 남는 역량이라는 게 제 생각이에요.
+[요약] 요약할게요. 9천 2백만 개는 대체되고, 1억 7천만 개는 새로 생길 전망이에요. 순증가는 7천 8백만 개예요. 핵심은 없어짐보다 바뀜이에요. 도움이 됐다면 구독하고 다음 영상도 봐 주세요.
+[autotube] 소재: city crowd walking → x3627 (video)
+[autotube] 소재: report document desk → x293084 (video)
+[autotube] 소재: data charts screen → x202987 (video)
+[autotube] 소재: person thinking window → x126558 (video)
+[autotube] 소재: programmer coding screen → x1021 (video)
+[autotube] 소재: office worker paperwork → x4737 (video)
+[autotube] 소재: adult learning laptop → x1028 (video)
+[autotube] 소재: hands puzzle pieces → x132 (video)
+[autotube] 소재: team brainstorming whiteboard → x2303 (video)
+[autotube] 소재: hands typing laptop → x10822 (video)
+[autotube] 소재: sunrise city skyline → x296958 (video)
+[autotube] 장면 1/11 제작 중
+[autotube] 장면 2/11 제작 중
+[autotube] 장면 3/11 제작 중
+[autotube] 장면 4/11 제작 중
+[autotube] 장면 5/11 제작 중
+[autotube] 장면 6/11 제작 중
+[autotube] 장면 7/11 제작 중
+[autotube] 장면 8/11 제작 중
+[autotube] 장면 9/11 제작 중
+[autotube] 장면 10/11 제작 중
+[autotube] 장면 11/11 제작 중
+[autotube] BGM: news_calm_1.mp3
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261208-1555/long.mp4 (186.4초)
+[autotube] 업로드 13%
+[autotube] 업로드 26%
+[autotube] 업로드 40%
+[autotube] 업로드 53%
+[autotube] 업로드 67%
+[autotube] 업로드 80%
+[autotube] 업로드 93%
+[autotube] 업로드 완료: https://youtu.be/8A3t8erzDJE
+[autotube] 썸네일 설정 실패(영상은 정상 업로드됨): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=8A3t8erzDJE&alt=json&uploadType=media returned "The authenticated user doesn't have permissions to upload and set custom video thumbnails.". Details: "[{'message': "The authenticated user doesn't have permissions to upload and set custom video thumbnails.", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]">
+[autotube] 공개 설정: 12월 08일 20:00 공개 예약
+[autotube] 소재: city crowd walking → x1643 (video)
+[autotube] 소재: data charts screen → x349089 (video)
+[autotube] 소재: report document desk → x232538 (video)
+[autotube] 소재: adult learning laptop → x215472 (video)
+[autotube] 소재: team brainstorming whiteboard → x215816 (video)
+[autotube] 소재: hands typing laptop → x1046 (video)
+[autotube] 장면 1/6 제작 중
+[autotube] 장면 2/6 제작 중
+[autotube] 장면 3/6 제작 중
+[autotube] 장면 4/6 제작 중
+[autotube] 장면 5/6 제작 중
+[autotube] 장면 6/6 제작 중
+[autotube] BGM: news_calm_1.mp3
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261208-1555/short.mp4 (36.8초)
+[autotube] 업로드 57%
+[autotube] 업로드 완료: https://youtu.be/-6EHFuY1AzI
+[autotube] 공개 설정: 12월 08일 20:00 공개 예약
+[autotube] FREE 아이디어: 제임스 와트는 증기기관을 발명하지 않았다? — 증기기관 하나가 세상을 바꾼 과정
+훅 예시: "증기기관을 발명한 사람, 와트가 아닙니다." 반전  (형식 long)
+[autotube] 후킹 후보: 증기기관을 발명한 사람, 와트가 아닙니다.(67) | 와트가 증기기관을 발명했다고 알고 있죠? 아니에요.(70) | 와트의 특허보다 50년 넘게 앞서 증기기관이 돌아가고 있었습니다.(62) | 증기기관 하나가 어떻게 세상을 바꿨을까요?(59) | 여러분이 아는 와트 이야기, 반만 맞습니다.(74)
+[autotube] 형식: 롱폼 / 제목: 증기기관 발명자는 와트가 아니다? 진짜 한 일 / 썸네일: 발명 말고 '개선'
+[autotube] 대본:
+[훅] 여러분이 아는 와트 이야기, 반만 맞습니다. 증기기관을 발명한 사람, 와트가 아닙니다. 그럼 와트는 무엇을 했을까요? 오늘은 증기기관 하나가 세상을 바꾼 과정을 봅니다.
+[진짜 시작] 실용적인 증기기관은 1712년 무렵 나왔습니다. 만든 사람은 토머스 뉴커먼입니다. 주로 탄광의 물을 퍼내는 펌프로 쓰였죠. 문제는 석탄을 많이 먹는다는 점이었습니다.
+[고치다 발견] 1764년, 와트는 글래스고 대학에 있었습니다. 뉴커먼 기관 모형을 고치던 중이었죠. 그러다 증기가 낭비되는 문제를 발견합니다. 발명이 아니라 수리에서 시작된 셈입니다.
+[분리 응축기] 1765년, 와트는 아이디어를 떠올립니다. 바로 분리 응축기입니다. 실린더를 식혔다 데웠다 반복할 필요가 없어졌죠. 덕분에 연료 효율이 크게 좋아졌습니다.
+[특허] 1769년, 와트는 특허를 받습니다. 특허 이름이 꽤 솔직합니다. 화력기관의 증기·연료 소비를 줄이는 새 방법. 발명이 아니라 소비를 줄이는 방법이었죠.
+[볼턴과 동업] 1775년, 와트는 사업가 매슈 볼턴과 손잡습니다. 1776년엔 분리 응축기 엔진을 실제로 설치했죠. 둘은 특허가 끝난 1800년까지 약 500대를 팔았습니다. 아이디어가 제품이 된 순간이었습니다.
+[공장의 자유] 볼턴과 와트의 회전 동력이 큰 변화를 만듭니다. 공장을 꼭 강가에 세워 수력을 쓸 필요가 없어졌죠. 이제 강가가 아닌 곳에도 공장을 세울 수 있었습니다. 증기기관은 1차 산업혁명의 상징이 됩니다.
+[남은 이야기] 공장 위치가 자유로워진 건 큰 변화였습니다. 도시와 노동이 어떻게 바뀌었는지는 더 긴 이야기입니다. 오늘은 그 출발점인 공장까지만 짚어 봤어요.
+[와트의 이름] 와트의 이름은 지금도 우리 곁에 있습니다. 일률의 단위 와트(W)가 그와 관련 있죠. 마력이라는 개념도 와트와 관련이 있습니다. 전구에 적힌 W를 떠올려 보세요.
+[정리] 정리하면, 뉴커먼이 만들고 와트가 고쳤습니다. 와트는 발명이 아니라 개선으로 역사를 바꿨죠. 이건 제 의견인데, 지금의 AI도 비슷해 보입니다. 수많은 개선이 쌓여 온 결과라고 생각해요. 재미있으셨다면 구독해 주세요.
+[autotube] 소재: steam locomotive smoke → x63891 (video)
+[autotube] 소재: coal mine entrance → x27151 (video)
+[autotube] 소재: man repairing machine → x83178 (video)
+[autotube] 소재: old gears turning → x10008 (video)
+[autotube] 소재: old documents handwriting → x1196 (video)
+[autotube] 소재: handshake business meeting → x211204 (video)
+[autotube] 소재: factory chimney smoke → x199788 (video)
+[autotube] 소재: industrial city skyline → x3149 (video)
+[autotube] 소재: light bulb glowing → x122 (video)
+[autotube] 소재: laptop circuit board → x47215 (video)
+[autotube] 장면 1/10 제작 중
+[autotube] 장면 2/10 제작 중
+[autotube] 장면 3/10 제작 중
+[autotube] 장면 4/10 제작 중
+[autotube] 장면 5/10 제작 중
+[autotube] 장면 6/10 제작 중
+[autotube] 장면 7/10 제작 중
+[autotube] 장면 8/10 제작 중
+[autotube] 장면 9/10 제작 중
+[autotube] 장면 10/10 제작 중
+[autotube] BGM: news_calm_1.mp3
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261208-1601/long.mp4 (166.8초)
+[autotube] 업로드 10%
+[autotube] 업로드 21%
+[autotube] 업로드 32%
+[autotube] 업로드 43%
+[autotube] 업로드 54%
+[autotube] 업로드 65%
+[autotube] 업로드 76%
+[autotube] 업로드 87%
+[autotube] 업로드 97%
+[autotube] 업로드 완료: https://youtu.be/fwwil4DlZU0
+[autotube] 썸네일 설정 실패(영상은 정상 업로드됨): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=fwwil4DlZU0&alt=json&uploadType=media returned "The authenticated user doesn't have permissions to upload and set custom video thumbnails.". Details: "[{'message': "The authenticated user doesn't have permissions to upload and set custom video thumbnails.", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]">
+[autotube] 공개 설정: 12월 08일 22:00 공개 예약
+[autotube] 소재: steam locomotive smoke → x188828 (video)
+[autotube] 소재: coal mine entrance → x239700 (video)
+[autotube] 소재: old gears turning → x298643 (video)
+[autotube] 소재: factory chimney smoke → x88240 (video)
+[autotube] 소재: old documents handwriting → x2340 (video)
+[autotube] 장면 1/5 제작 중
+[autotube] 장면 2/5 제작 중
+[autotube] 장면 3/5 제작 중
+[autotube] 장면 4/5 제작 중
+[autotube] 장면 5/5 제작 중
+[autotube] BGM: news_calm_1.mp3
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261208-1601/short.mp4 (37.1초)
+[autotube] 업로드 49%
+[autotube] 업로드 98%
+[autotube] 업로드 완료: https://youtu.be/_8Igb9OdD98
+[autotube] 공개 설정: 12월 08일 22:00 공개 예약
+[autotube] FREE 아이디어: "AI 코딩 도구 플러그인 깔았다가 비밀번호 털린다" — 가짜 AI 스킬 악성코드 주의보
+훅 예시: "별점 2,482개 받은 인기 저장소, 알고 (형식 long)
+[autotube] 대본 JSON 파싱 실패(1/3): Expecting ',' delimiter: line 8 column 187 (char 933)
+[autotube] 대본 JSON 파싱 실패(2/3): Expecting ',' delimiter: line 39 column 6 (char 2387)
+[autotube] 대본 JSON 파싱 실패(3/3): Expecting ',' delimiter: line 60 column 6 (char 3043)
+Traceback (most recent call last):
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 212, in run
+    results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name, publish_at=when))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 106, in make
+    script = generate_json(SYSTEM, PROMPT.format(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/llm.py", line 46, in generate_json
+    raise RuntimeError(f"Claude 응답을 JSON으로 읽지 못했습니다: {last_err}")
+RuntimeError: Claude 응답을 JSON으로 읽지 못했습니다: Expecting ',' delimiter: line 60 column 6 (char 3043)
+[autotube] 아이디어 실패(2026-12-08-f04-ai-malware.txt): Claude 응답을 JSON으로 읽지 못했습니다: Expecting ',' delimiter: line 60 column 6 (char 3043)
+[autotube] FREE 아이디어: 1차부터 4차까지, 산업혁명 한 번에 정리 — 그리고 지금은 몇 차?
+훅 예시: "4차 산업혁명이라는 말, 사실 만들어진 지 10년밖에 안 됐습 (형식 long)
+[autotube] 대본 JSON 파싱 실패(1/3): Expecting ',' delimiter: line 171 column 8 (char 5464)
+[autotube] 후킹 후보: 4차 산업혁명이라는 말, 널리 퍼진 건 2016년입니다.(70) | 지금이 몇 차 산업혁명인지 아세요?(69) | 산업혁명 4단계, 핵심 기술 딱 4개로 끝냅니다.(64) | 산업혁명이 4번이라고요? 아직 논쟁 중입니다.(65) | 이걸 모르면 4차 산업혁명 뉴스가 헷갈립니다.(65)
+[autotube] 형식: 롱폼 / 제목: 산업혁명 1차~4차 한 번에 정리, 지금은 몇 차? / 썸네일: 정말 4차일까?
+[autotube] 대본:
+[오프닝] 4차 산업혁명이라는 말, 널리 퍼진 건 2016년입니다. 그런데 1차부터 4차까지, 어떻게 나뉘는지 아세요? 오늘은 단계별로 핵심 기술 하나씩만 짚어봅니다. 그리고 지금이 정말 4차인지도 따져봅니다.
+[1차 산업혁명] 먼저 1차 산업혁명입니다. 18세기 후반, 영국에서 시작됐습니다. 핵심 기술은 증기기관입니다. 손으로 하던 생산이 기계로 넘어갔습니다.
+[2차 산업혁명] 2차는 19세기 후반, 1870년 무렵부터입니다. 20세기 초까지 이어졌습니다. 핵심은 전기, 거기에 석유가 더해졌습니다. 이 시기에 대량생산과 조립 라인이 등장합니다.
+[3차 산업혁명] 3차는 20세기 후반입니다. 핵심 기술은 컴퓨터와 정보기술입니다. 생산이 자동화된 디지털 혁명이라 불립니다. 앨빈 토플러는 1980년 『제3의 물결』에서 정보화 시대를 말했습니다.
+[4차의 등장] 그럼 4차는 어디서 나왔을까요? 2016년 1월, 다보스포럼입니다. 세계경제포럼의 클라우스 슈밥이 제시했습니다. 그해 포럼 주제가 '제4차 산업혁명의 이해'였습니다.
+[4차의 특징] 슈밥이 말한 4차의 특징은 두 가지입니다. 하나는 디지털·물리·생물 기술의 융합입니다. 다른 하나는 훨씬 빠른 '기하급수적' 속도입니다. 핵심 기술로는 AI, 로봇, 사물인터넷 등이 꼽힙니다.
+[알파고 충격] 한국에서 이 말이 퍼진 계기가 있습니다. 2016년 3월, 알파고와 이세돌 9단의 대국입니다. 알파고가 4승 1패로 이겼습니다. 그 뒤 이 말이 한국에서 크게 퍼졌습니다.
+[합의된 구분?] 그런데 이 구분, 모두가 동의할까요? 1차와 2차는 역사학자들이 대체로 동의합니다. 하지만 3차 이후는 아직 정해지지 않았다는 시각이 있습니다. 정답이 하나로 굳어진 건 아니라는 뜻입니다.
+[반론] 반론도 있습니다. 4차는 3차의 연장일 뿐이라는 주장입니다. 경제학자 로버트 고든 등이 이런 시각을 보입니다. 슈밥은 융합과 속도를 근거로 새로운 혁명이라 봅니다. 어느 쪽이 맞는지는 여러분이 판단해 보세요.
+[정리] 정리합니다. 증기기관, 전기, 컴퓨터, 그리고 융합 기술입니다. 이름이 몇 차든 질문은 같습니다. 새 기술이 일과 삶을 어떻게 바꾸는가입니다. 도움이 됐다면 구독 부탁드립니다.
+[autotube] 소재: city skyline timelapse → x8060 (video)
+[autotube] 소재: steam locomotive → x21555 (video)
+[autotube] 소재: assembly line factory → x3372 (video)
+[autotube] 소재: computer keyboard typing → x3188 (video)
+[autotube] 소재: conference stage audience → x1275 (video)
+[autotube] 소재: robot arm factory → x12041 (video)
+[autotube] 소재: go board game → x19600 (video)
+[autotube] 소재: people discussing meeting → x87593 (video)
+[autotube] 소재: business people debate → x38084 (video)
+[autotube] 소재: city skyline sunset → x80724 (video)
+[autotube] 장면 1/10 제작 중
+[autotube] 장면 2/10 제작 중
+[autotube] 장면 3/10 제작 중
+[autotube] 장면 4/10 제작 중
+[autotube] 장면 5/10 제작 중
+[autotube] 장면 6/10 제작 중
+[autotube] 장면 7/10 제작 중
+[autotube] 장면 8/10 제작 중
+[autotube] 장면 9/10 제작 중
+[autotube] 장면 10/10 제작 중
+[autotube] BGM: news_calm_1.mp3
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261208-1611/long.mp4 (170.5초)
+[autotube] 업로드 11%
+[autotube] 업로드 22%
+[autotube] 업로드 33%
+[autotube] 업로드 44%
+[autotube] 업로드 55%
+[autotube] 업로드 66%
+[autotube] 업로드 77%
+[autotube] 업로드 88%
+[autotube] 업로드 99%
+[autotube] 업로드 완료: https://youtu.be/Tr-uyzSeAxc
+[autotube] 썸네일 설정 실패(영상은 정상 업로드됨): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=Tr-uyzSeAxc&alt=json&uploadType=media returned "The authenticated user doesn't have permissions to upload and set custom video thumbnails.". Details: "[{'message': "The authenticated user doesn't have permissions to upload and set custom video thumbnails.", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]">
+[autotube] 공개 설정: 12월 09일 11:00 공개 예약
+[autotube] 소재: city skyline timelapse → x303794 (video)
+[autotube] 소재: steam locomotive → x78875 (video)
+[autotube] 소재: robot arm factory → x166808 (video)
+[autotube] 소재: go board game → x19459 (video)
+[autotube] 소재: business people debate → x253998 (video)
+[autotube] 소재: city skyline sunset → x343478 (video)
+[autotube] 장면 1/6 제작 중
+[autotube] 장면 2/6 제작 중
+[autotube] 장면 3/6 제작 중
+[autotube] 장면 4/6 제작 중
+[autotube] 장면 5/6 제작 중
+[autotube] 장면 6/6 제작 중
+[autotube] BGM: news_calm_1.mp3
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261208-1611/short.mp4 (45.2초)
+[autotube] 업로드 41%
+[autotube] 업로드 82%
+[autotube] 업로드 완료: https://youtu.be/qoQSh_6belE
+[autotube] 공개 설정: 12월 09일 11:00 공개 예약
+[autotube] FREE 아이디어: 산업혁명 시대 아이들의 하루 — 아홉 살도 안 된 아이가 공장에서 일했다
+훅 예시: "법이 생기기 전, 공장에서 하루 12시간 넘게 일한 아이들 (형식 long)
+[autotube] 대본 JSON 파싱 실패(1/3): Expecting ',' delimiter: line 89 column 6 (char 3391)
+[autotube] 대본 JSON 파싱 실패(2/3): Expecting ',' delimiter: line 128 column 6 (char 4359)
+[autotube] 대본 JSON 파싱 실패(3/3): Expecting ',' delimiter: line 70 column 6 (char 3018)
+Traceback (most recent call last):
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 212, in run
+    results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name, publish_at=when))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 106, in make
+    script = generate_json(SYSTEM, PROMPT.format(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/llm.py", line 46, in generate_json
+    raise RuntimeError(f"Claude 응답을 JSON으로 읽지 못했습니다: {last_err}")
+RuntimeError: Claude 응답을 JSON으로 읽지 못했습니다: Expecting ',' delimiter: line 70 column 6 (char 3018)
+[autotube] 아이디어 실패(2026-12-08-f06-child-labor.txt): Claude 응답을 JSON으로 읽지 못했습니다: Expecting ',' delimiter: line 70 column 6 (char 3018)
+[autotube] FREE 아이디어: "엄마, 나야" 그 목소리가 AI라면? — 딥페이크·AI 목소리 사기 구별법
+훅 예시: "몇 초짜리 영상만 있으면 내 목소리가 복제됩니다." 사 (형식 long)
+[autotube] 대본 JSON 파싱 실패(1/3): Expecting ',' delimiter: line 9 column 194 (char 1079)
+[autotube] 대본 JSON 파싱 실패(2/3): Expecting ',' delimiter: line 7 column 209 (char 708)
+[autotube] 대본 JSON 파싱 실패(3/3): Expecting ',' delimiter: line 71 column 6 (char 3045)
+Traceback (most recent call last):
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 212, in run
+    results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name, publish_at=when))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 106, in make
+    script = generate_json(SYSTEM, PROMPT.format(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/llm.py", line 46, in generate_json
+    raise RuntimeError(f"Claude 응답을 JSON으로 읽지 못했습니다: {last_err}")
+RuntimeError: Claude 응답을 JSON으로 읽지 못했습니다: Expecting ',' delimiter: line 71 column 6 (char 3045)
+[autotube] 아이디어 실패(2026-12-08-f07-voice-scam.txt): Claude 응답을 JSON으로 읽지 못했습니다: Expecting ',' delimiter: line 71 column 6 (char 3045)
+[autotube] FREE 아이디어: "AI가 수학 난제를 풀었다?" — 진짜 성과와 아직 검증 안 된 주장 구별하기
+훅 예시: "AI가 수학 올림피아드 금메달? 이건 사실입니다.  (형식 long)
+[autotube] 대본 JSON 파싱 실패(1/3): Expecting ',' delimiter: line 147 column 8 (char 5325)
+[autotube] 후킹 후보: AI가 수학 난제를 풀었다는데, 진짜일까요?(60) | AI가 42점 만점에 35점, 금메달을 땄습니다.(60) | AI가 수학 난제를 풀었다고요? 다 믿으면 안 돼요.(67) | AI 수학 금메달은 사실입니다. 그런데 이건요?(66) | 이 세 가지를 모르면 AI 수학 뉴스에 속기 쉬워요.(71)
+[autotube] 형식: 롱폼 / 제목: AI가 수학 난제를 풀었다? 진짜 성과 vs 미검증 주장 구별법 / 썸네일: 진짜 vs 미검증
+[autotube] 대본:
+[오늘의 질문] 이 세 가지를 모르면 AI 수학 뉴스에 속기 쉬워요. AI가 수학 올림피아드에서 금메달 수준을 받은 건 사실입니다. 그런데 수학 난제를 풀었다는 주장은 얘기가 달라요. 오늘은 진짜 성과와 미검증 주장을 구별하는 법을 알려드릴게요.
+[IMO란?] 먼저 국제수학올림피아드, IMO부터 볼까요? 1959년부터 매년 열리는 고등학생 대상 대회예요. 세계에서 가장 권위 있는 수학 대회로 꼽힙니다. 금메달은 참가자의 약 8~11%만 받아요.
+[확인된 성과] 2025년 7월, 호주에서 IMO가 열렸어요. 구글 딥마인드의 고급 버전 Gemini Deep Think가 나섰습니다. 6문제 중 5문제를 완벽히 풀었어요. 42점 만점에 35점, 금메달 수준 점수예요. 대회 측이 공식적으로 채점하고 인정했습니다.
+[오픈AI도 35점] 같은 대회에서 오픈AI의 실험용 모델도 35점을 받았다고 발표했어요. 다만 이쪽은 대회 공식 참가는 아니었습니다. 구글은 대회 측이 공식 채점했다는 점이 다르죠. 이 차이를 기억해 두세요.
+[어떻게 풀었나] 두 모델 모두 도구나 인터넷을 쓰지 않았어요. 사람처럼 자연어로 풀이를 썼습니다. 시험 시간인 4.5시간 안에 풀었고요. 1년 전인 2024년에는 은메달 수준이었어요.
+[미검증 주장] 이제 반전입니다. 2026년 12월에 논문 하나가 나왔어요. 한 AI 에이전트 시스템이 수학 추측의 증명을 찾았다는 내용이에요. 사전 공개본이었고요. 저자 외에는 아직 아무도 검증하지 않았다는 보도가 있었어요.
+[구별법 1·2] 첫째, 제3자가 확인했나요? 대회나 학회 같은 곳이 직접 확인했는지 보세요. IMO 점수는 대회 측이 공식 인정했어요. 둘째, 증명이 공개됐나요? 다른 수학자들이 검토했는지가 중요합니다.
+[구별법 3] 셋째, 사전 공개, 영어로 preprint인지 보세요. 아직 심사 전이라는 뜻이에요. 틀렸다는 말이 아닙니다. 아직 확인이 안 됐다는 뜻이죠.
+[차원이 다르다] 올림피아드 문제와 아무도 못 푼 연구 난제는 차원이 달라요. 그래서 둘을 같은 무게로 보면 안 됩니다. AI의 수학 실력이 빨리 늘고 있는 건 분명해요. 하지만 풀었다는 말은 검증 뒤에 믿자고요.
+[정리] 정리할게요. IMO 금메달 수준은 대회가 공식 인정한 사실이에요. 난제를 풀었다는 주장은 제3자 확인, 수학자 검토, preprint 여부부터 보세요. 도움이 됐다면 구독하고 다음 영상에서 또 만나요.
+[autotube] 소재: robot hand chalkboard → x9086 (video)
+[autotube] 소재: students exam hall → x43459 (video)
+[autotube] 소재: scoreboard gold medal → x233867 (video)
+[autotube] 소재: laptop code screen → x14214 (video)
+[autotube] 소재: hands writing notebook → x4952 (video)
+[autotube] 소재: question mark paper → x131990 (video)
+[autotube] 소재: magnifying glass document → x3612 (video)
+[autotube] 소재: reading research paper → x212508 (video)
+[autotube] 소재: mountain climbing summit → x33565 (video)
+[autotube] 소재: person watching laptop → x124253 (video)
+[autotube] 장면 1/10 제작 중
+[autotube] 장면 2/10 제작 중
+[autotube] 장면 3/10 제작 중
+[autotube] 장면 4/10 제작 중
+[autotube] 장면 5/10 제작 중
+[autotube] 장면 6/10 제작 중
+[autotube] 장면 7/10 제작 중
+[autotube] 장면 8/10 제작 중
+[autotube] 장면 9/10 제작 중
+[autotube] 장면 10/10 제작 중
+[autotube] BGM: news_calm_1.mp3
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261208-1623/long.mp4 (184.7초)
+Traceback (most recent call last):
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 212, in run
+    results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name, publish_at=when))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 161, in make
+    vid = publish(final, thumb, title, desc, sec.get("base_tags", []) + script.get("tags", []), section, cfg, upload)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/pipeline.py", line 101, in publish
+    vid = uploader.upload(final, thumb, title, description, tags, section_cfg["category_id"],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/uploader.py", line 82, in upload
+    status, response = req.next_chunk()
+                       ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1102, in next_chunk
+    raise ResumableUploadError(resp, content)
+googleapiclient.errors.ResumableUploadError: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]">
+[autotube] 아이디어 실패(2026-12-08-f08-ai-math.txt): <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]">
+[autotube] FREE 아이디어: 조선에 전깃불이 처음 켜진 날 — 사람들은 왜 '건달불'이라 불렀을까
+훅 예시: "1887년 경복궁, 처음 켜진 전등을 보고 숨은 사람들이 있었 (형식 long)
+[autotube] 대본 JSON 파싱 실패(1/3): Expecting ',' delimiter: line 140 column 6 (char 4685)
+[autotube] 대본 JSON 파싱 실패(2/3): JSON을 찾지 못했습니다
+[autotube] 대본 JSON 파싱 실패(3/3): JSON을 찾지 못했습니다
+Traceback (most recent call last):
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 212, in run
+    results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name, publish_at=when))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 106, in make
+    script = generate_json(SYSTEM, PROMPT.format(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/llm.py", line 46, in generate_json
+    raise RuntimeError(f"Claude 응답을 JSON으로 읽지 못했습니다: {last_err}")
+RuntimeError: Claude 응답을 JSON으로 읽지 못했습니다: JSON을 찾지 못했습니다
+[autotube] 아이디어 실패(2026-12-08-f09-electricity.txt): Claude 응답을 JSON으로 읽지 못했습니다: JSON을 찾지 못했습니다
+[autotube] FREE 아이디어: AI는 전기를 얼마나 먹을까? — 2030년엔 일본 한 나라만큼
+훅 예시: "2030년, 데이터센터가 쓰는 전기 = 일본 전체가 쓰는 전기."  (형식 long)
+[autotube] 후킹 후보: AI는 전기를 얼마나 먹을까요?(59) | 2030년, 데이터센터가 쓰는 전기는 일본 한 나라만큼이에요.(67) | 만약 AI가 일본만큼 전기를 쓴다면?(63) | AI가 전기를 다 먹는다고요? 사실은 달라요.(65) | AI 전기, 냉방이나 전기차보다 작다고?(62)
+[autotube] 형식: 롱폼 / 제목: AI 데이터센터 전기, 2030년 일본 전체만큼? 진짜 비중은 / 썸네일: 근데 비중은 3%
+[autotube] 대본:
+[오프닝] 2030년, 데이터센터가 쓰는 전기는 일본 한 나라만큼이에요. 지금 일본 전체가 1년에 쓰는 전기와 비슷한 양이죠. 그런데 이게 정말 겁낼 숫자일까요? 오늘은 숫자와 비율을 같이 볼게요.
+[지금은 얼마?] 먼저 지금부터 볼게요. 국제에너지기구, IEA의 2025년 4월 보고서예요. 2024년 전 세계 데이터센터는 약 415TWh를 썼어요. TWh는 전기 사용량을 재는 단위예요. 세계 전체 전력 소비의 약 1.5%예요.
+[빠른 증가] 문제는 속도예요. 최근 5년간 매년 약 12%씩 늘었어요. 전체 전력 소비가 느는 속도의 4배가 넘어요. 다른 곳보다 훨씬 빠르게 커지고 있는 거죠.
+[2030년 전망] 그럼 2030년엔 어떨까요? IEA는 약 945TWh로 두 배 넘게 늘 거라고 봐요. 지금 일본 전체의 연간 전력 소비와 비슷해요. 그래도 세계 전력의 3%가 조금 안 돼요.
+[어디서 쓸까] 어디서 많이 쓸까요? 2024년 기준 미국이 45%, 중국이 25%, 유럽이 15%예요. 2030년까지 늘어나는 양의 80% 가까이도 미국과 중국에서 나올 걸로 봐요.
+[AI의 몫] 그럼 AI는 얼마나 차지할까요? 2024년 AI용 서버는 데이터센터 에너지 수요의 약 15%였어요. 아직은 AI가 전부는 아니라는 뜻이에요. 앞으로 이 몫이 어떻게 변할지는 지켜봐야 해요.
+[반전] 여기서 반전이에요. 2030년까지 늘어나는 전력 수요 중 데이터센터 몫은 약 10%예요. 산업용 모터, 냉방, 전기차보다 작아요. AI만 전기를 먹는 게 아니라는 거죠.
+[어떤 전기?] 진짜 쟁점은 어떤 전기로 채우느냐예요. 늘어나는 수요는 재생에너지가 절반 가까이 채울 걸로 봤어요. 천연가스와 석탄도 40%가 넘어요. 전기의 출처가 곧 환경 영향을 정해요.
+[탄소 배출] 그래서 탄소 배출도 늘 수 있어요. 데이터센터 관련 배출이 2035년까지 1억 8천만 톤에서 3억 톤으로 늘 수 있다고 해요. 전망치라서 실제로는 달라질 수 있어요.
+[정리] 정리할게요. 2030년 945TWh, 일본 한 나라만큼이에요. 그래도 세계 전력의 3%가 조금 안 돼요. AI 전기는 막을 일이라기보다 숙제예요. 어떤 전기로, 얼마나 효율적으로 채울지가 핵심이에요. 도움이 됐다면 구독 부탁드려요.
+[autotube] 소재: data center servers → x14900 (video)
+[autotube] 소재: server room lights → x3565 (video)
+[autotube] 소재: power lines sunset → x91282 (video)
+[autotube] 소재: city night aerial → x2860 (video)
+[autotube] 소재: world map globe → x29722 (video)
+[autotube] 소재: computer chip closeup → x27593 (video)
+[autotube] 소재: factory machinery → x779 (video)
+[autotube] 소재: wind turbines field → x11051 (video)
+[autotube] 소재: power plant smoke → x29234 (video)
+[autotube] 소재: solar panels field → x277145 (video)
+[autotube] 장면 1/10 제작 중
+[autotube] 장면 2/10 제작 중
+[autotube] 장면 3/10 제작 중
+[autotube] 장면 4/10 제작 중
+[autotube] 장면 5/10 제작 중
+[autotube] 장면 6/10 제작 중
+[autotube] 장면 7/10 제작 중
+[autotube] 장면 8/10 제작 중
+[autotube] 장면 9/10 제작 중
+[autotube] 장면 10/10 제작 중
+[autotube] BGM: news_calm_1.mp3
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261208-1631/long.mp4 (179.0초)
+Traceback (most recent call last):
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 212, in run
+    results.append(make(cfg, text, f if fmt == "auto" else fmt, upload, source_file=p.name, publish_at=when))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/free.py", line 161, in make
+    vid = publish(final, thumb, title, desc, sec.get("base_tags", []) + script.get("tags", []), section, cfg, upload)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/pipeline.py", line 101, in publish
+    vid = uploader.upload(final, thumb, title, description, tags, section_cfg["category_id"],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/autotube/autotube/autotube/uploader.py", line 82, in upload
+    status, response = req.next_chunk()
+                       ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1102, in next_chunk
+    raise ResumableUploadError(resp, content)
+googleapiclient.errors.ResumableUploadError: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]">
+[autotube] 아이디어 실패(2026-12-08-f10-ai-energy.txt): <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]">
+[autotube] 완료: AI 일자리 9천 2백만 개 사라진다? 숫자로 보는 진짜 전망 / 증기기관 발명자는 와트가 아니다? 진짜 한 일 / 산업혁명 1차~4차 한 번에 정리, 지금은 몇 차?
