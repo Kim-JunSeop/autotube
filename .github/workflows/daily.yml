@@ -1,12 +1,11 @@
 name: daily-videos
 
 on:
-  # ⏸ 자동 실행 꺼 둠. 다시 켜려면 아래 schedule 블록의 맨 앞 '#'을 지우세요.
-  # schedule:
-  #   # 제작 시작 시간 (공개는 모두 config.yaml 의 publish_time = 09:00 에 예약)
-  #   - cron: "17 21 * * *"   # 06:17 KST → 시사: 해외 뉴스 롱폼 → 같은 날 09:00 공개
-  #   - cron: "43 7 * * *"    # 16:43 KST → 키즈: 동물 상식 롱폼 → 다음 날 09:00 공개
-  #   - cron: "13 10 * * *"   # 19:13 KST → 만약에: 과학 상상 쇼츠 → 다음 날 09:00 공개
+  schedule:
+    # 제작 시작 시간 (공개는 모두 config.yaml 의 publish_time = 09:00 에 예약)
+    - cron: "17 21 * * *"   # 06:17 KST → 시사(nnewss): 해외 뉴스 롱폼 → 같은 날 09:00 공개
+    - cron: "43 7 * * *"    # 16:43 KST → 키즈(kids): 동물 상식 롱폼 → 다음 날 09:00 공개
+    - cron: "13 10 * * *"   # 19:13 KST → 만약에(sshort): 과학 상상 쇼츠 → 다음 날 09:00 공개
   workflow_dispatch:         # Actions 탭에서 수동 실행
     inputs:
       kind:
