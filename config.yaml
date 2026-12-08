@@ -78,7 +78,7 @@ news:
   rate: "+3%"
   bgm_dir: assets/bgm/news
   stories: 4                 # 롱폼 브리핑에 넣을 기사 수
-  shorts: false              # true 로 바꾸면 그중 3개를 골라 세로 쇼츠 1개도 추가 제작·업로드
+  shorts: true               # 롱폼과 같은 내용으로 세로 쇼츠 1개도 함께 제작·업로드
   category_id: "25"          # News & Politics
   made_for_kids: false
   lookback_hours: 30

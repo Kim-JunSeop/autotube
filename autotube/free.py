@@ -48,8 +48,12 @@ PROMPT = """아이디어: {idea}
   "category_id": "22(인물·블로그) 24(엔터) 15(동물) 27(교육) 28(과학기술) 25(뉴스) 26(노하우) 중 하나",
   "fallback_en": "어느 장면에도 어울리는 일반 검색어 1~2단어",
   "sources": ["아이디어에 출처가 적혀 있으면 '기관/저자, 연도, 제목' 형태로 그대로 옮기기. 없으면 빈 목록"],
-  "scenes": [{{"chapter": "챕터 이름(롱폼만, 12자 이내)", "search_en": "visible scene query", "sentences": ["..."]}}]
-}}"""
+  "scenes": [{{"chapter": "챕터 이름(롱폼만, 12자 이내)", "search_en": "visible scene query", "sentences": ["..."]}}],
+  "short": {{"hook_title": "쇼츠 화면 위 고정 질문 14자 이내", "title": "쇼츠 제목 40자 이내", "description": "1~2문장",
+            "scenes": [{{"search_en": "visible scene query", "sentences": ["..."]}}]}}
+}}
+format 이 long 이면 short 도 반드시 채우세요: 같은 내용을 35~50초 세로 쇼츠로 압축(scenes 4~6개, 각 1~2문장, 첫 문장 = 훅,
+마지막 = 핵심 결론 한 줄 + "자세한 건 채널 롱폼에서"). format 이 short 면 short 는 null."""
 
 FORMAT_RULES = {
     "long": "롱폼 가로 영상, 약 3~5분: scenes 8~12개, 각 3~5문장. 첫 장면 = 훅 + 오늘 볼 내용 예고, 마지막 장면 = 요약 + 구독 한마디.",
@@ -145,11 +149,40 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None):
         section["category_id"] = str(script["category_id"]).strip()
     vid = publish(final, thumb, title, desc, sec.get("base_tags", []) + script.get("tags", []), section, cfg, upload)
 
+    # ── 롱폼이면 같은 내용의 쇼츠도 ──
+    short_vid = None
+    sh = script.get("short") if not is_short else None
+    if sh and sh.get("scenes") and sec.get("shorts", True):
+        try:
+            s_hook = growth.check_thumb(sh.get("hook_title"), script["thumb_text"])
+            s_overlay = graphics.shorts_title_png(s_hook, work / "s_title.png", 1080, 1920, style)
+            s_segments, s_media = [], []
+            for i, sc in enumerate(sh["scenes"]):
+                q = sc.get("search_en") or fallback or "city"
+                try:
+                    m = get_media(q, used, work, 100 + i, portrait=True)
+                except RuntimeError:
+                    m = get_media(fallback or "city", used, work, 100 + i, portrait=True)
+                s_media.append(m)
+                s_segments.append({"sentences": sc["sentences"], "media": m, "overlay": s_overlay})
+            s_final = build_video(s_segments, work, cfg, style, sec["voice"], sec["rate"], sec.get("bgm_dir"),
+                                  fmt="short", name="short")
+            s_title = (sh.get("title") or title)[:45]
+            if "#shorts" not in s_title.lower():
+                s_title += " #Shorts"
+            s_desc = growth.description(sh.get("description", ""), credits=ref_text.strip(),
+                                        hashtags=["Shorts"] + script.get("tags", [])[:2])
+            short_vid = publish(s_final, None, s_title, s_desc, sec.get("base_tags", []) + script.get("tags", []),
+                                section, cfg, upload)
+        except Exception as e:  # noqa: BLE001 — 쇼츠가 실패해도 롱폼은 이미 올라감
+            log(f"쇼츠 제작 실패(롱폼은 정상): {e}")
+
     hist = load_history()  # 여러 개 연속 처리 시 최신 기록 위에 추가
     hist.setdefault("free", [])
     hist["pexels_used"] += [u for u in used if u not in set(hist["pexels_used"])]
     hist["free"].append({"date": now.strftime("%Y-%m-%d %H:%M"), "file": source_file, "idea": idea[:200],
-                         "format": "short" if is_short else "long", "title": title, "video_id": vid})
+                         "format": "short" if is_short else "long", "title": title, "video_id": vid,
+                         "short_id": short_vid})
     save_history(hist)
     return {"video": final, "video_id": vid, "title": title, "ids": {name: vid}}
 

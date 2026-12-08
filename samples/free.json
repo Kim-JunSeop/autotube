@@ -44,5 +44,24 @@
         "오늘 딱 10분, 한번 걸어 볼까요?"
       ]
     }
-  ]
+  ],
+  "short": {
+    "hook_title": "딱 10분이면?",
+    "title": "하루 10분 걷기 쇼츠",
+    "description": "샘플",
+    "scenes": [
+      {
+        "search_en": "walking",
+        "sentences": [
+          "하루 10분, 뭐가 달라질까?"
+        ]
+      },
+      {
+        "search_en": "park",
+        "sentences": [
+          "자세한 건 채널 롱폼에서!"
+        ]
+      }
+    ]
+  }
 }
