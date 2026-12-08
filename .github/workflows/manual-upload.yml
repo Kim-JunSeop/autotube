@@ -31,6 +31,7 @@ jobs:
           YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
           YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
           YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
         run: python tools/check_youtube.py 2>&1 | tee youtube.txt
         continue-on-error: true
       - name: Upload videos (only when uploads/GO exists)
@@ -43,6 +44,7 @@ jobs:
           YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
           YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
           YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
         run: python uploads/run_upload.py 2>&1 | tee upload.log
       - name: Save results
         if: always()

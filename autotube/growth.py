@@ -119,7 +119,7 @@ def description(summary, body="", chapter_text="", credits="", hashtags=(), extr
         parts.append(credits.strip())
     if extra:
         parts.append(extra.strip())
-    tags = [f"#{t.replace(' ', '').lstrip('#')}" for t in hashtags if t][:3]
+    tags = list(dict.fromkeys(f"#{t.replace(' ', '').lstrip('#')}" for t in hashtags if t))[:3]
     if tags:
         parts.append(" ".join(tags))
     return "\n\n".join(p for p in parts if p)
