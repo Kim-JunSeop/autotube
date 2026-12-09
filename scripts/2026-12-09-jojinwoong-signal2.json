@@ -35,7 +35,7 @@
   "scenes": [
     {
       "chapter": "12월 7일 밤",
-      "search_en": "television night living room",
+      "search_en": "television living room night",
       "sentences": [
         "지난 십이월 칠일 밤 열 시, 티비엔 새 월화드라마가 시작됐어요.",
         "제목은 두 번째 시그널.",
@@ -45,22 +45,24 @@
         "첫 방송 시청률은 사 점 팔 퍼센트.",
         "십 년 전 첫 시즌 첫 회보다 낮았죠.",
         "어쩌다 여기까지 왔는지, 처음부터 따라가 볼게요."
-      ]
+      ],
+      "subject": "television"
     },
     {
       "chapter": "정의로운 배우",
-      "search_en": "film set camera",
+      "search_en": "film camera movie set",
       "sentences": [
         "조진웅은 이천사 년, 영화 말죽거리 잔혹사로 데뷔했어요.",
         "이후 범죄와의 전쟁, 명량, 독전에 연달아 나왔고요.",
         "이천십육 년 드라마 시그널에선 형사 이재한을 맡았죠.",
         "형사나 독립운동가처럼, 정의로운 역할을 유독 많이 한 배우예요.",
         "그래서 그다음 일이 더 크게 번졌어요."
-      ]
+      ],
+      "subject": "camera"
     },
     {
       "chapter": "무전기 하나로 시작된 이야기",
-      "search_en": "old walkie talkie radio",
+      "search_en": "old radio",
       "sentences": [
         "시그널을 안 보신 분들을 위해 잠깐 설명할게요.",
         "현재의 프로파일러와 과거의 형사가,",
@@ -69,7 +71,8 @@
         "현재는 이제훈, 과거는 조진웅, 그 사이를 김혜수가 잇고요.",
         "대본은 김은희 작가가 썼어요.",
         "십 년 가까이 시즌 투를 기다린 팬이 많았던 이유죠."
-      ]
+      ],
+      "subject": "radio"
     },
     {
       "chapter": "2025년 12월 5일",
@@ -81,7 +84,8 @@
         "성폭행 등에 연루돼 소년보호처분을 받았다는 내용이었죠.",
         "무명 시절 극단 단원을 때렸다는 의혹,",
         "음주운전 전력이 있다는 의혹도 함께 나왔어요."
-      ]
+      ],
+      "subject": "newspaper"
     },
     {
       "chapter": "소속사의 해명",
@@ -97,14 +101,15 @@
     },
     {
       "chapter": "하루 만의 은퇴",
-      "search_en": "empty stage spotlight",
+      "search_en": "microphone empty stage",
       "sentences": [
         "보도가 나오고 하루 만인 십이월 육일, 조진웅이 직접 입장문을 냈어요.",
         "과거의 불미스러운 일로 실망을 드려, 머리 숙여 사과드린다.",
         "모든 질책을 겸허히 받아들이고, 배우의 길에 마침표를 찍겠다.",
         "이게 지난 잘못에 대해 자신이 져야 할 책임이라고 했죠.",
         "데뷔 이십일 년 만의 은퇴였어요."
-      ]
+      ],
+      "subject": "microphone"
     },
     {
       "chapter": "둘로 갈린 여론",
@@ -135,7 +140,7 @@
     },
     {
       "chapter": "에이아이로 바꿔 보려다",
-      "search_en": "video editing computer",
+      "search_en": "video editing computer screen",
       "sentences": [
         "티비엔은 에이아이로 인물을 바꾸는 테스트까지 해 봤다고 밝혔어요.",
         "그런데 연기와 이야기 흐름을 살리기 어려워서,",
@@ -144,7 +149,8 @@
         "한 사람의 작품이 아니고,",
         "개인에 대한 평가와 작품의 가치는 나눠서 봐야 한다는 이유였어요.",
         "공개가 잘못을 감싸는 뜻은 아니라는 말도 덧붙였고요."
-      ]
+      ],
+      "subject": "computer"
     },
     {
       "chapter": "지워진 흔적",
@@ -158,7 +164,7 @@
     },
     {
       "chapter": "첫 방송 성적표",
-      "search_en": "tv remote control",
+      "search_en": "tv remote control television",
       "sentences": [
         "그리고 십이월 칠일, 일 회와 이 회가 연달아 방송됐어요.",
         "닐슨코리아 기준 시청률은 일 회 사 점 팔 퍼센트,",
@@ -167,18 +173,20 @@
         "같은 시간대 전작, 나의 유죄인간 첫 회의",
         "오 점 육 퍼센트보다도 낮았고요.",
         "논란에다 조용한 홍보까지 겹친 영향이라는 분석이 나왔죠."
-      ]
+      ],
+      "subject": "television"
     },
     {
       "chapter": "작품은 죄가 없다",
-      "search_en": "people watching tv sofa",
+      "search_en": "people watching television sofa",
       "sentences": [
         "시청자 반응은 정확히 둘로 갈렸어요.",
         "한쪽은 작품을 봐야 한다는 쪽이에요.",
         "김혜수랑 이제훈이 무슨 죄냐, 몇 년을 기다린 건데.",
         "역시 김은희 작가 대본이다, 첫 회부터 빠져든다는 호평도 많았어요.",
         "새로 합류한 안재홍도 합격점을 받았다는 평가가 나왔고요."
-      ]
+      ],
+      "subject": "television"
     },
     {
       "chapter": "몰입이 안 된다",
@@ -189,7 +197,8 @@
         "방송에 나오는 것 자체가,",
         "피해자에게 이차 가해가 될 수 있다는 지적도 나왔죠.",
         "이러다 복귀하는 거 아니냐, 무섭다는 반응까지 있었어요."
-      ]
+      ],
+      "subject": "smartphone"
     },
     {
       "chapter": "남은 이야기",
@@ -210,44 +219,50 @@
     "description": "소년보호처분 전력 논란으로 은퇴한 조진웅, 편집 없이 방송된 두 번째 시그널과 갈린 반응을 정리했습니다.",
     "scenes": [
       {
-        "search_en": "television night living room",
+        "search_en": "television screen night",
         "sentences": [
           "은퇴한 배우가, 주인공으로 다시 화면에 나왔어요."
-        ]
+        ],
+        "subject": "television"
       },
       {
         "search_en": "newspaper reading",
         "sentences": [
           "일 년 전 소년보호처분 전력이 알려지면서,",
           "은퇴를 선언한 조진웅 얘기예요."
-        ]
+        ],
+        "subject": "newspaper"
       },
       {
-        "search_en": "video editing computer",
+        "search_en": "computer screen editing",
         "sentences": [
           "다 찍어 둔 두 번째 시그널,",
           "티비엔은 에이아이로 인물을 바꿔 보려다 포기하고 그대로 내보냈죠."
-        ]
+        ],
+        "subject": "computer"
       },
       {
         "search_en": "tv remote control",
         "sentences": [
           "첫 방송 시청률은 사 점 팔 퍼센트.",
           "십 년 전 첫 시즌 첫 회보다 낮았어요."
-        ]
+        ],
+        "subject": "television"
       },
       {
         "search_en": "smartphone scrolling",
         "sentences": [
           "작품이 무슨 죄냐는 쪽과,",
           "도저히 몰입이 안 된다는 쪽으로 반응이 딱 갈렸어요."
-        ]
+        ],
+        "subject": "smartphone"
       },
       {
-        "search_en": "people watching tv sofa",
+        "search_en": "watching television",
         "sentences": [
           "여러분은 보시나요, 안 보시나요?"
-        ]
+        ],
+        "subject": "television"
       }
     ]
   }
