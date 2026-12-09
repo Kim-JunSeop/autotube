@@ -56,6 +56,110 @@ def commons_info(title):
     return {"src": url, "page": ii["descriptionurl"], "license": lic, "artist": artist[:80]}
 
 
+YELLOW = (255, 225, 77)
+
+
+def _hl_lines(d, text, f, maxw, keys):
+    """줄바꿈한 줄들과, 각 줄에서 형광펜 칠할 (시작,끝) 글자 구간."""
+    marks = [False] * len(text)
+    for kw in keys or []:
+        i = text.find(kw)
+        while i >= 0:
+            for j in range(i, i + len(kw)):
+                marks[j] = True
+            i = text.find(kw, i + len(kw))
+    lines, pos = [], 0
+    for ln in wrap(d, text, f, maxw):
+        start = text.find(ln, pos)
+        if start < 0:
+            start = pos
+        lines.append((ln, marks[start:start + len(ln)]))
+        pos = start + len(ln)
+    return lines
+
+
+def _draw_hl(d, x, y, ln, mk, f, color=(20, 20, 24)):
+    i = 0
+    while i < len(ln):
+        if mk[i] if i < len(mk) else False:
+            j = i
+            while j < len(ln) and j < len(mk) and mk[j]:
+                j += 1
+            a = x + d.textlength(ln[:i], font=f)
+            b = x + d.textlength(ln[:j], font=f)
+            d.rectangle([a - 4, y + f.size * 0.08, b + 4, y + f.size * 1.12], fill=YELLOW)
+            i = j
+        else:
+            i += 1
+    d.text((x, y), ln, font=f, fill=color)
+
+
+def _clip(img, spec, x0, y0, x1, y1, k):
+    W, H = img.size
+    vertical = H > W
+    pw = int((x1 - x0) * (1.0 if vertical else 0.9))
+    if vertical:
+        y0 += 110  # 날짜 배지 자리
+    ft, fh, fb, fm = font(int(34 * k)), font(int(50 * k)), font(int(36 * k)), font(int(28 * k))
+    pad = int(48 * k)
+    tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    head = _hl_lines(tmp, spec.get("title", ""), fh, pw - 2 * pad, spec.get("hl"))
+    body = []
+    for para in spec.get("lines", []):
+        body.append(_hl_lines(tmp, para, fb, pw - 2 * pad, spec.get("hl")))
+    ph = pad + ft.size * 1.6 + len(head) * fh.size * 1.35 + 30 + sum(len(b) * fb.size * 1.55 + 22 for b in body) + pad
+    ph = int(min(ph, (y1 - y0) * 1.02))
+    paper = Image.new("RGBA", (pw, ph), (250, 249, 245, 255))
+    pd = ImageDraw.Draw(paper)
+    y = pad
+    pd.text((pad, y), spec.get("site", ""), font=ft, fill=(20, 20, 24))
+    dt = spec.get("date", "")
+    pd.text((pw - pad - pd.textlength(dt, font=ft), y), dt, font=ft, fill=(120, 120, 128))
+    y += ft.size * 1.6
+    pd.line([pad, y - 12, pw - pad, y - 12], fill=(30, 30, 34), width=3)
+    for ln, mk in head:
+        _draw_hl(pd, pad, y, ln, mk, fh)
+        y += fh.size * 1.35
+    y += 30
+    for b in body:
+        for ln, mk in b:
+            if y + fb.size * 1.5 > ph - pad * 0.6:
+                break
+            if y + fb.size * 3.05 > ph - pad * 0.6 and ln != b[-1][0]:
+                ln = ln.rstrip() + "…"
+            _draw_hl(pd, pad, y, ln, mk, fb, (55, 55, 62))
+            y += fb.size * 1.55
+        y += 22
+    ang = spec.get("tilt", -1.2)
+    rot = paper.rotate(ang, expand=True, resample=Image.BICUBIC)
+    sh = Image.new("RGBA", rot.size, (0, 0, 0, 0))
+    sh.paste((0, 0, 0, 150), mask=rot.split()[3])
+    sh = sh.filter(ImageFilter.GaussianBlur(22))
+    px = x0 + ((x1 - x0) - rot.width) // 2
+    py = y0 + max(0, ((y1 - y0) - rot.height) // 2)
+    img.paste(sh, (px + 14, py + 22), sh)
+    img.paste(rot, (px, py), rot)
+    d = ImageDraw.Draw(img)
+    src = f"출처: {spec.get('site', '')} {spec.get('date', '')}"
+    fs = font(int(26 * k))
+    d.text((x1 - d.textlength(src, font=fs), min(H - 40, py + rot.height + 12)), src, font=fs, fill=GREY)
+
+
+def date_badge(path, date, vertical):
+    """장면 왼쪽 위 노란 날짜 배지."""
+    if not date:
+        return
+    im = Image.open(path).convert("RGB")
+    d = ImageDraw.Draw(im)
+    f = font(58 if vertical else 50)
+    x = 60 if vertical else 48
+    y = int(im.height * 0.165) if vertical else 40
+    w = d.textlength(date, font=f)
+    d.rectangle([x, y, x + w + 36, y + f.size * 1.45], fill=YELLOW)
+    d.text((x + 18, y + f.size * 0.18), date, font=f, fill=(10, 10, 12))
+    im.save(path, quality=92) if str(path).endswith(".jpg") else im.save(path)
+
+
 def _gradient(W, H):
     img = Image.new("RGB", (W, H), NAVY2)
     d = ImageDraw.Draw(img)
@@ -125,7 +229,7 @@ def _area(W, H):
     """카드 내용이 들어갈 영역 (자막·쇼츠 제목 피함)."""
     if H > W:
         return 90, int(H * 0.16), W - 90, int(H * 0.56)
-    return 140, 90, W - 140, int(H * 0.76)
+    return 140, 150, W - 140, int(H * 0.78)
 
 
 def card_frame(spec, out_dir, idx, W, H):
@@ -242,6 +346,19 @@ def card_frame(spec, out_dir, idx, W, H):
                 d.text((x0 + 44, yy), w_, font=fl, fill=WHITE)
                 yy += int(fl.size * 1.4)
             yy += 18
+    elif t == "big":  # 검은 화면 큰 글씨 (예: 37일)
+        img.paste((8, 8, 10), [0, 0, W, H])
+        fb = font(int(spec.get("size", 190) * k))
+        fs = font(int(50 * k))
+        big = wrap(d, spec.get("big", ""), fb, cw)
+        small = wrap(d, spec.get("small", ""), fs, cw)
+        total = len(big) * fb.size * 1.15 + (40 + len(small) * fs.size * 1.3 if small else 0)
+        y = y0 + (ch - total) / 2
+        y = center(big, fb, y, WHITE, 1.15)
+        if small:
+            center(small, fs, y + 40, GREY, 1.3)
+    elif t == "clip":  # 기사 발췌 카드 (실제 제목·문장 인용 + 출처·날짜 + 노란 형광펜)
+        _clip(img, spec, x0, y0, x1, y1, k)
     if spec.get("source"):
         fs = font(int(28 * k))
         txt = "출처: " + spec["source"]
@@ -253,8 +370,11 @@ def card_frame(spec, out_dir, idx, W, H):
 
 def scene_visual(sc, out_dir, idx, W, H):
     """scene 에 image/card 가 있으면 그 화면을, 없으면 None."""
+    m = None
     if sc.get("card"):
-        return card_frame(sc["card"], out_dir, idx, W, H)
-    if sc.get("image"):
-        return photo_frame(sc["image"], out_dir, idx, W, H)
-    return None
+        m = card_frame(sc["card"], out_dir, idx, W, H)
+    elif sc.get("image"):
+        m = photo_frame(sc["image"], out_dir, idx, W, H)
+    if m and sc.get("date"):
+        date_badge(m["path"], sc["date"], H > W)
+    return m

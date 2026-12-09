@@ -167,7 +167,7 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, 
                                                        [sc.get("chapter") or "" for sc in script["scenes"]])
     tags_ht = (["Shorts"] if is_short else []) + script.get("tags", [])
     refs = [r for r in script.get("sources", []) if r and "출처가 적혀" not in r]
-    ref_text = ("📚 참고 자료\n" + "\n".join(f"- {r}" for r in refs) + "\n\n") if refs else ""
+    ref_text = ("📰 자료 출처\n" + "\n".join(f"- {r}" for r in refs) + "\n\n") if refs else ""
     desc = growth.description(script.get("description", ""), chapter_text=chapter_text,
                               credits=f"{ref_text}{credits}".strip(),
                               hashtags=tags_ht)
