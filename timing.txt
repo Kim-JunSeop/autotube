@@ -1,0 +1,2 @@
+4_supertonic_current_male	음성 20.0초	생성 4.3초	(1초당 0.2초)
+ref_supertonic	음성 20.0초	생성 4.5초	(1초당 0.2초)
