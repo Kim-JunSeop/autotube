@@ -91,6 +91,8 @@ def photo_frame(spec, out_dir, idx, W, H):
     bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
     bg = bg.filter(ImageFilter.GaussianBlur(40))
     bg = Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.45)
+    if spec.get("logo"):
+        bg = _gradient(W, H)
     # 앞: 원본 비율 유지 (가로 영상은 자막 자리 위까지, 세로 영상은 제목·자막 사이)
     vertical = H > W
     box_h = int(H * (0.42 if vertical else 0.80))
@@ -111,7 +113,7 @@ def photo_frame(spec, out_dir, idx, W, H):
     d = ImageDraw.Draw(bg)
     if spec.get("label"):
         sz = 44 if vertical else 40
-        _label(d, spec["label"], x + 24, y + fg.height - sz * 2.2, sz)
+        _label(d, spec["label"], x + 24, y + 24, sz)
     out = Path(out_dir) / f"photo_{idx:03d}.jpg"
     bg.save(out, quality=92)
     log(f"사진: {spec['commons']} ({info['license']}, {info['artist']})")
@@ -132,7 +134,7 @@ def card_frame(spec, out_dir, idx, W, H):
     x0, y0, x1, y1 = _area(W, H)
     cw, ch = x1 - x0, y1 - y0
     vertical = H > W
-    k = 1.3 if not vertical else 1.0
+    k = 1.3 if not vertical else 1.25
     t = spec.get("type", "text")
 
     def center(lines, f, top, color=WHITE, gap=1.25):
