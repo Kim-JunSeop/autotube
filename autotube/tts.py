@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 from .common import ROOT, is_offline, log, run
+from .numko import speakable
 
 _ST = None
 
@@ -67,6 +68,7 @@ async def _edge_save(text, voice, rate, out_path):
 
 def synthesize(text: str, voice: str, rate: str, out_path) -> str:
     out_path = str(out_path)
+    text = speakable(text)  # 자막은 숫자 그대로, 음성은 한글 읽기
     if is_offline():
         dur = max(1.2, len(text) * 0.11)
         run(["ffmpeg", "-f", "lavfi", "-i", f"sine=frequency=440:duration={dur:.2f}",

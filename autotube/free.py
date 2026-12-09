@@ -6,7 +6,7 @@ python run.py free            # ideas/ 폴더에서 아직 안 만든 아이디�
 import re
 from pathlib import Path
 
-from . import graphics, growth
+from . import graphics, growth, visuals
 from .common import ROOT, log
 from .llm import generate_json
 from .pipeline import (TIMINGS, build_video, load_history, make_thumbnail, publish, save_history, today,
@@ -96,6 +96,22 @@ def pending_ideas(hist):
     return [p for p in sorted(IDEAS_DIR.glob("*.txt")) if p.name not in done and p.read_text(encoding="utf-8").strip()]
 
 
+def _credit_text(media_list):
+    """사진(위키미디어 공용, 라이선스 표기 필수)과 스톡 영상 출처를 나눠 적습니다."""
+    seen, photos, stock = set(), [], []
+    for m in media_list:
+        if not m.get("url") or m["url"] in seen:
+            continue
+        seen.add(m["url"])
+        (photos if m.get("source") == "commons" else stock).append(f"- {m['credit']} {m['url']}")
+    out = ""
+    if photos:
+        out += "📷 사진 (위키미디어 공용)\n" + "\n".join(photos) + "\n\n"
+    if stock:
+        out += "🎬 영상 소재 (Pixabay·Pexels 무료 라이선스)\n" + "\n".join(stock)
+    return out.strip()
+
+
 def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, script=None):
     sec, common = cfg["free"], cfg["common"]
     hist = load_history()
@@ -129,12 +145,14 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, 
     segments, media_list = [], []
     for i, sc in enumerate(script["scenes"]):
         q = sc.get("search_en") or fallback or "city"
-        try:
-            media = get_media(q, used, work, i, portrait=is_short, subject=sc.get("subject"))
-        except RuntimeError:
-            if not fallback:
-                raise
-            media = get_media(fallback, used, work, i, portrait=is_short, subject=sc.get("subject"))
+        media = visuals.scene_visual(sc, work, i, *((1080, 1920) if is_short else (1920, 1080)))
+        if media is None:
+            try:
+                media = get_media(q, used, work, i, portrait=is_short, subject=sc.get("subject"))
+            except RuntimeError:
+                if not fallback:
+                    raise
+                media = get_media(fallback, used, work, i, portrait=is_short, subject=sc.get("subject"))
         media_list.append(media)
         seg = {"sentences": sc["sentences"], "media": media}
         if overlay:
@@ -144,18 +162,18 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, 
     name = "short" if is_short else "long"
     final = build_video(segments, work, cfg, style, sec["voice"], sec["rate"], sec.get("bgm_dir"),
                         fmt="short" if is_short else "long", name=name)
-    credits = "\n".join(f"- {m['credit']} {m['url']}".rstrip() for m in media_list if m.get("url"))
+    credits = _credit_text(media_list)
     chapter_text = "" if is_short else growth.chapters(TIMINGS.get(name, []),
                                                        [sc.get("chapter") or "" for sc in script["scenes"]])
     tags_ht = (["Shorts"] if is_short else []) + script.get("tags", [])
     refs = [r for r in script.get("sources", []) if r and "출처가 적혀" not in r]
     ref_text = ("📚 참고 자료\n" + "\n".join(f"- {r}" for r in refs) + "\n\n") if refs else ""
     desc = growth.description(script.get("description", ""), chapter_text=chapter_text,
-                              credits=f"{ref_text}🎬 영상 소재 (Pixabay·Pexels 무료 라이선스)\n{credits}",
+                              credits=f"{ref_text}{credits}".strip(),
                               hashtags=tags_ht)
     if is_short and "#shorts" not in title.lower():
         title += " #Shorts"
-    thumb = None if is_short else make_thumbnail(media_list[0], script["thumb_text"], sec.get("badge", ""), work, style)
+    thumb = None if is_short else make_thumbnail(media_list[int(script.get("thumb_scene", 0))], script["thumb_text"], sec.get("badge", ""), work, style)
     section = dict(sec)
     if publish_at:
         section["publish_time"] = publish_at
@@ -174,10 +192,13 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, 
             s_segments, s_media = [], []
             for i, sc in enumerate(sh["scenes"]):
                 q = sc.get("search_en") or fallback or "city"
-                try:
-                    m = get_media(q, used, work, 100 + i, portrait=True, subject=sc.get("subject"))
-                except RuntimeError:
-                    m = get_media(fallback or "city", used, work, 100 + i, portrait=True, subject=sc.get("subject"))
+                m = visuals.scene_visual(sc, work, 100 + i, 1080, 1920)
+                if m is None:
+                    try:
+                        m = get_media(q, used, work, 100 + i, portrait=True, subject=sc.get("subject"))
+                    except RuntimeError:
+                        m = get_media(fallback or "city", used, work, 100 + i, portrait=True,
+                                      subject=sc.get("subject"))
                 s_media.append(m)
                 s_segments.append({"sentences": sc["sentences"], "media": m, "overlay": s_overlay})
             s_final = build_video(s_segments, work, cfg, style, sec["voice"], sec["rate"], sec.get("bgm_dir"),
@@ -185,7 +206,7 @@ def make(cfg, idea, fmt="auto", upload=True, source_file=None, publish_at=None, 
             s_title = (sh.get("title") or title)[:45]
             if "#shorts" not in s_title.lower():
                 s_title += " #Shorts"
-            s_desc = growth.description(sh.get("description", ""), credits=ref_text.strip(),
+            s_desc = growth.description(sh.get("description", ""), credits=(ref_text + _credit_text(s_media)).strip(),
                                         hashtags=["Shorts"] + script.get("tags", [])[:2])
             short_vid = publish(s_final, None, s_title, s_desc, sec.get("base_tags", []) + script.get("tags", []),
                                 section, cfg, upload)
