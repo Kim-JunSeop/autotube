@@ -1,0 +1,36 @@
+name: commons
+
+# 자유 라이선스 사진 조사 (읽기 전용). 수동 실행만.
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "검색어 (| 로 구분, Category:이름 가능)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Search
+        env:
+          Q: ${{ inputs.queries }}
+        run: |
+          IFS='|' read -ra ARR <<< "$Q"
+          python tools/commons_search.py "${ARR[@]}"
+      - name: Push results
+        if: always()
+        run: |
+          cd results && git init -q -b commons-results
+          git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"
+          git add -A && git commit -qm "commons" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" commons-results
