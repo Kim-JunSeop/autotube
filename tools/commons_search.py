@@ -4,6 +4,7 @@
 import io
 import json
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -28,10 +29,17 @@ def titles_for(q):
 
 def info(titles):
     out = []
-    for i in range(0, len(titles), 40):
-        r = S.get(API, params={"action": "query", "titles": "|".join(titles[i:i + 40]), "prop": "imageinfo",
-                               "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 400, "format": "json"},
-                  timeout=30).json()
+    for i in range(0, len(titles), 20):
+        resp = S.post(API, data={"action": "query", "titles": "|".join(titles[i:i + 20]), "prop": "imageinfo",
+                                 "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 400, "format": "json"},
+                      timeout=30)
+        try:
+            r = resp.json()
+        except ValueError:
+            print("info fail", resp.status_code, resp.text[:300])
+            time.sleep(5)
+            continue
+        time.sleep(1)
         for p in r.get("query", {}).get("pages", {}).values():
             ii = (p.get("imageinfo") or [{}])[0]
             if not ii.get("mime", "").startswith("image/"):
