@@ -1,0 +1,48 @@
+name: unschedule
+
+# 예약 공개 취소 (수동 실행만)
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "kids / news / short / free / shortflix"
+        required: true
+      ids:
+        description: "영상 ID (공백 구분)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  unschedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unschedule
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
+          CH: ${{ inputs.channel }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          set -o pipefail
+          mkdir -p out && python tools/unschedule.py "$CH" $IDS 2>&1 | tee out/unschedule.log
+      - name: Push log
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b unschedule-log
+          git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"
+          git add -A && git commit -qm "unschedule" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" unschedule-log
