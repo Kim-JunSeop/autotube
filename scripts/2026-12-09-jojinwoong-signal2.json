@@ -101,7 +101,7 @@
     },
     {
       "chapter": "하루 만의 은퇴",
-      "search_en": "microphone empty stage",
+      "search_en": "empty theater seats",
       "sentences": [
         "보도가 나오고 하루 만인 십이월 육일, 조진웅이 직접 입장문을 냈어요.",
         "과거의 불미스러운 일로 실망을 드려, 머리 숙여 사과드린다.",
@@ -109,7 +109,7 @@
         "이게 지난 잘못에 대해 자신이 져야 할 책임이라고 했죠.",
         "데뷔 이십일 년 만의 은퇴였어요."
       ],
-      "subject": "microphone"
+      "subject": "theater"
     },
     {
       "chapter": "둘로 갈린 여론",
@@ -178,7 +178,7 @@
     },
     {
       "chapter": "작품은 죄가 없다",
-      "search_en": "people watching television sofa",
+      "search_en": "living room sofa television",
       "sentences": [
         "시청자 반응은 정확히 둘로 갈렸어요.",
         "한쪽은 작품을 봐야 한다는 쪽이에요.",
@@ -186,7 +186,7 @@
         "역시 김은희 작가 대본이다, 첫 회부터 빠져든다는 호평도 많았어요.",
         "새로 합류한 안재홍도 합격점을 받았다는 평가가 나왔고요."
       ],
-      "subject": "television"
+      "subject": "sofa"
     },
     {
       "chapter": "몰입이 안 된다",
