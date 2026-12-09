@@ -10,6 +10,10 @@ on:
       ids:
         description: "영상 ID (공백 구분)"
         required: true
+      privacy:
+        description: "private(예약 취소) / public(공개로 되돌리기)"
+        required: false
+        default: "private"
 
 permissions:
   contents: write
@@ -33,6 +37,7 @@ jobs:
           YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
           YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
           YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          PRIVACY: ${{ inputs.privacy }}
           YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
           CH: ${{ inputs.channel }}
           IDS: ${{ inputs.ids }}
