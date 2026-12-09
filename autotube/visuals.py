@@ -199,14 +199,14 @@ def photo_frame(spec, out_dir, idx, W, H):
         bg = _gradient(W, H)
     # 앞: 원본 비율 유지 (가로 영상은 자막 자리 위까지, 세로 영상은 제목·자막 사이)
     vertical = H > W
-    box_h = int(H * (0.42 if vertical else 0.80))
+    box_h = int(H * (0.38 if vertical else 0.80))
     box_w = int(W * (0.88 if vertical else 0.80))
     if spec.get("logo"):
         box_h, box_w = int(box_h * 0.45), int(box_w * 0.45)
     s = min(box_w / raw.width, box_h / raw.height)
     fg = raw.resize((max(1, int(raw.width * s)), max(1, int(raw.height * s))), Image.LANCZOS)
     x = (W - fg.width) // 2
-    y = int(H * 0.17) if vertical else int(H * 0.05)
+    y = int(H * 0.23) if vertical else int(H * 0.05)
     if spec.get("logo"):
         y = int(H * (0.25 if vertical else 0.28))
     shadow = Image.new("RGBA", (fg.width + 60, fg.height + 60), (0, 0, 0, 0))
