@@ -25,6 +25,7 @@ SYSTEM = """당신은 한국어 유튜브 채널의 작가 겸 PD입니다. 사�
   (예: "city night traffic", "hands typing laptop", "mountain sunrise"). 추상어(success, idea)는 피하세요.
   실존 인물·브랜드·로고가 주인공인 장면은 피하세요.
 - 반드시 JSON 하나만 출력하세요."""
+SYSTEM += growth.script_guide()
 
 PROMPT = """아이디어: {idea}
 형식: {fmt_rule}

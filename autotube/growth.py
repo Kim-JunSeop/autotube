@@ -173,3 +173,22 @@ def benchmark_block(rows):
         return ""
     return ("[참고: 최근 30일 같은 분야에서 채널 크기보다 많이 본 영상 제목 — 주제·제목 공식만 참고하고 베끼지 마세요]\n"
             + "\n".join(f"- {r}" for r in rows))
+
+
+def script_guide():
+    """prompts/script_guide.md (사용자가 준 숏폼 나레이션 작법)를 대본 프롬프트에 붙일 형태로.
+    출력 형식(8번)은 JSON 지시와 겹치므로 빼고, 채널별 시청자·말투 설정이 우선이라고 밝혀 둡니다."""
+    from .common import ROOT
+
+    p = ROOT / "prompts" / "script_guide.md"
+    if not p.exists():
+        return ""
+    t = p.read_text(encoding="utf-8")
+    a, b = t.find("8. 출력 형식"), t.find("9. 예시")
+    if a >= 0 and b > a:
+        t = t[:a] + t[b:]
+    return ("\n\n[나레이션 작법 가이드 — 모든 문장에 적용]\n"
+            "아래 가이드의 말투·금지 패턴·TTS 읽기·수익 정책·자체 점검을 지키세요. "
+            "단, 시청자 연령·길이·말투·출력 형식은 위 채널 설정과 아래 JSON 지시가 우선입니다. "
+            "자막에도 그대로 쓰이므로 숫자는 읽는 소리대로 한글로 쓰세요(예: 세 개, 이천이십육 년, 칠십 퍼센트). "
+            "채널 주인의 경험담은 지어내지 마세요.\n\n" + t)

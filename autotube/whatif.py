@@ -15,6 +15,7 @@ SYSTEM = """당신은 6~10세 어린이를 위한 '만약에?' 과학 상상 쇼
   (예: "astronaut floating", "ocean waves", "earth from space", "kids jumping"). 추상적인 말(gravity, imagine)은 피하세요.
   실존 인물·브랜드·로고가 주인공인 장면은 피하세요.
 - 반드시 JSON 하나만 출력하세요."""
+SYSTEM += growth.script_guide()
 
 PROMPT = """최근 주제(겹치지 않게): {recent}
 

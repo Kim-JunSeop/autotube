@@ -15,6 +15,7 @@ SYSTEM = """당신은 4~8세 어린이를 위한 한국어 교육 유튜브 채�
 - 모든 search_en 은 subject_en 으로 시작하고, 그 주인공이 실제로 화면에 보이는 장면이어야 합니다 (예: "octopus swimming", "octopus tentacles close up").
   비유나 추상적인 장면(예: "squeeze", "lime", "small gap")은 쓰지 마세요. 사람 얼굴이 주인공인 검색어도 피하세요.
 - 반드시 JSON 하나만 출력하세요."""
+SYSTEM += growth.script_guide()
 
 PROMPT = """오늘의 주제 영역: {theme}
 최근에 이미 다룬 주제(겹치지 않게): {recent}

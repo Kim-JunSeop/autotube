@@ -21,6 +21,7 @@ SYSTEM = """당신은 한국어 해외뉴스 브리핑 채널의 기자입니다
   key_caption: 그 숫자를 설명하는 한 줄 (24자 이내)
   key_figure 와 key_caption 은 기사 목록에 있는 사실만 쓰세요.
 - 반드시 JSON 하나만 출력하세요."""
+SYSTEM += growth.script_guide()
 
 PROMPT = """오늘 날짜: {date}
 아래는 지난 하루 해외 주요 매체의 기사 목록입니다 (번호, 매체, 제목, 요약).
