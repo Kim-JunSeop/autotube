@@ -20,14 +20,62 @@ on:
       only:
         description: "upload 때: 이 파일만 (예: long.mp4). 비우면 전부"
         default: ""
+      voice:
+        description: "목소리: voice3(3번 음색, 서버 여러 대로 변환) / basic(기존 목소리, 빠른 미리보기)"
+        type: choice
+        options: [voice3, basic]
+        default: voice3
 
 permissions:
   contents: write
   actions: read
 
 jobs:
+  voice-prep:
+    if: inputs.mode == 'render' && inputs.voice == 'voice3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      shards: ${{ steps.prep.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with: {path: models/supertonic3, key: supertonic3-v1}
+      - run: python tools/get_supertonic.py
+      - id: prep
+        run: python tools/voice_prep.py "${{ inputs.script }}" prep free 18
+      - uses: actions/upload-artifact@v4
+        with: {name: voice-prep, path: prep, retention-days: 3}
+
+  voice-vc:
+    needs: voice-prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.voice-prep.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install chatterbox-tts soundfile
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: chatterbox-hf-v1}
+      - uses: actions/download-artifact@v4
+        with: {name: voice-prep, path: prep}
+      - run: python tools/voice_convert.py prep ${{ matrix.shard }} vc
+      - uses: actions/upload-artifact@v4
+        with: {name: "vc-${{ matrix.shard }}", path: vc, retention-days: 3}
+
   render:
-    if: inputs.mode == 'render'
+    needs: [voice-prep, voice-vc]
+    if: always() && inputs.mode == 'render' && (inputs.voice != 'voice3' || needs.voice-vc.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -54,8 +102,14 @@ jobs:
       - name: Get offline Korean voice (first run only)
         run: python tools/get_supertonic.py
 
+      - name: Get converted voice (3번 목소리)
+        if: inputs.voice == 'voice3'
+        uses: actions/download-artifact@v4
+        with: {path: voice_cache, pattern: "vc-*", merge-multiple: true}
+
       - name: Render (no upload)
         env:
+          AUTOTUBE_VOICE_CACHE: ${{ inputs.voice == 'voice3' && 'voice_cache' || '' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

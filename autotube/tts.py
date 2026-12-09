@@ -66,9 +66,22 @@ async def _edge_save(text, voice, rate, out_path):
     await edge_tts.Communicate(text, voice, rate=rate).save(out_path)
 
 
+def voice_key(spoken: str, voice: str, rate: str) -> str:
+    """음색 변환 캐시 이름 (읽을 문장 + 목소리 + 속도)."""
+    import hashlib
+    return hashlib.sha1(f"{voice}|{rate}|{spoken}".encode("utf-8")).hexdigest()[:20]
+
+
 def synthesize(text: str, voice: str, rate: str, out_path) -> str:
     out_path = str(out_path)
     text = speakable(text)  # 자막은 숫자 그대로, 음성은 한글 읽기
+    cache = os.environ.get("AUTOTUBE_VOICE_CACHE")
+    if cache:  # 미리 3번 목소리로 바꿔 둔 음성이 있으면 그걸 씀
+        hit = Path(cache) / f"{voice_key(text, voice, rate)}.wav"
+        if hit.exists():
+            run(["ffmpeg", "-i", str(hit), "-af", "volume=1.0", "-ar", "44100", "-ac", "2", "-b:a", "192k", out_path])
+            return out_path
+        log(f"음색 캐시 없음 → 기본 목소리: {text[:30]}")
     if is_offline():
         dur = max(1.2, len(text) * 0.11)
         run(["ffmpeg", "-f", "lavfi", "-i", f"sine=frequency=440:duration={dur:.2f}",
