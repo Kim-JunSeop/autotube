@@ -12,27 +12,37 @@ from PIL import Image, ImageDraw, ImageFont
 
 API = "https://commons.wikimedia.org/w/api.php"
 S = requests.Session()
-S.headers["User-Agent"] = "autotube-research/1.0 (github.com/Kim-JunSeop/autotube)"
+S.headers["User-Agent"] = "autotube-research/1.0 (https://github.com/Kim-JunSeop/autotube; research bot)"
+
+
+def call(method, url, **kw):
+    for k in range(6):
+        r = S.request(method, url, timeout=30, **kw)
+        if r.status_code == 429 or r.status_code >= 500:
+            time.sleep(10 * (k + 1))
+            continue
+        return r
+    return r
 OUT = Path("results")
 OUT.mkdir(exist_ok=True)
 
 
 def titles_for(q):
     if q.startswith("Category:"):
-        r = S.get(API, params={"action": "query", "list": "categorymembers", "cmtitle": q, "cmtype": "file",
-                               "cmlimit": 50, "format": "json"}, timeout=30).json()
+        r = call("GET", API, params={"action": "query", "list": "categorymembers", "cmtitle": q, "cmtype": "file",
+                               "cmlimit": 50, "format": "json"}).json()
         return [m["title"] for m in r.get("query", {}).get("categorymembers", [])]
-    r = S.get(API, params={"action": "query", "list": "search", "srsearch": q, "srnamespace": 6,
-                           "srlimit": 25, "format": "json"}, timeout=30).json()
+    r = call("GET", API, params={"action": "query", "list": "search", "srsearch": q, "srnamespace": 6,
+                           "srlimit": 25, "format": "json"}).json()
     return [m["title"] for m in r.get("query", {}).get("search", [])]
 
 
 def info(titles):
     out = []
     for i in range(0, len(titles), 20):
-        resp = S.post(API, data={"action": "query", "titles": "|".join(titles[i:i + 20]), "prop": "imageinfo",
+        resp = call("POST", API, data={"action": "query", "titles": "|".join(titles[i:i + 20]), "prop": "imageinfo",
                                  "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 400, "format": "json"},
-                      timeout=30)
+                      )
         try:
             r = resp.json()
         except ValueError:
@@ -78,13 +88,14 @@ def main():
         sheet = Image.new("RGB", (5 * 300, 4 * 300), "black")
         for k, m in enumerate(found[s:s + 20]):
             try:
-                im = Image.open(io.BytesIO(S.get(m["thumb"], timeout=30).content)).convert("RGB")
+                im = Image.open(io.BytesIO(call("GET", m["thumb"]).content)).convert("RGB")
                 im.thumbnail((296, 296))
                 x, y = (k % 5) * 300, (k // 5) * 300
                 sheet.paste(im, (x + 2, y + 2))
                 d = ImageDraw.Draw(sheet)
                 d.rectangle([x, y, x + 60, y + 36], fill="red")
                 d.text((x + 6, y + 2), str(m["n"]), font=fnt, fill="white")
+                time.sleep(0.5)
             except Exception as e:  # noqa: BLE001
                 print("thumb fail", m["title"], e)
         sheet.save(OUT / f"sheet_{s // 20}.jpg", quality=85)
