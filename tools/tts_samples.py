@@ -70,7 +70,10 @@ def main():
         import torch
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
         torch.set_num_threads(os.cpu_count() or 4)
-        m = ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+        try:
+            m = ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+        except TypeError:  # 이전 버전 패키지
+            m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
         t0 = time.time()
         w = m.generate(TEXT, language_id="ko")
         save("3_chatterbox_default", w.cpu().numpy(), m.sr, t0, out)

@@ -3,6 +3,10 @@ name: tts-samples
 # 목소리 비교 샘플 (수동 실행만, 업로드 없음)
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "비우면 전부, chatterbox 면 Chatterbox만"
+        default: ""
 
 permissions:
   contents: write
@@ -25,6 +29,7 @@ jobs:
         with: {name: s-supertonic, path: out}
 
   qwen:
+    if: inputs.only != 'chatterbox'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -57,7 +62,8 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: |
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install chatterbox-tts soundfile
+          pip install -U chatterbox-tts soundfile
+          pip show chatterbox-tts | head -3
       - uses: actions/download-artifact@v4
         with: {name: s-supertonic, path: ref}
       - run: REF=ref/ref_supertonic.wav python tools/tts_samples.py chatterbox out 2>&1 | tee out.log
