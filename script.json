@@ -1,0 +1,478 @@
+{
+  "format": "long",
+  "topic": "AI가 쓰는 전기와 물",
+  "best_hook": "AI한테 질문을 하나 하면, 물이 얼마나 들까요?",
+  "title": "AI한테 질문 하나 하면, 물이 얼마나 들까?",
+  "title_candidates": [
+    "AI한테 질문 하나 하면, 물이 얼마나 들까?",
+    "티스푼 vs 생수 한 병, AI가 마시는 물의 진짜 숫자",
+    "AI 데이터센터는 전기와 물을 얼마나 쓸까"
+  ],
+  "thumb_text": "질문 1개에 물 몇 mL?",
+  "thumb_scene": 3,
+  "description": "AI한테 질문 하나 하면 물이 얼마나 들까요? 오픈AI는 티스푼 15분의 1이라 하고, 한 연구는 질문 20~50개에 생수 한 병이라고 합니다. 국제에너지기구 보고서와 기업 환경 보고서로 AI 데이터센터가 쓰는 전기와 물의 진짜 숫자를 정리했습니다.",
+  "tags": [
+    "AI",
+    "데이터센터",
+    "전기",
+    "물",
+    "챗GPT",
+    "AI 물 소비",
+    "AI 전력",
+    "국제에너지기구",
+    "구글",
+    "환경"
+  ],
+  "category_id": "27",
+  "sources": [
+    "IEA 「Energy and AI」 (2025.04) iea.org/reports/energy-and-ai",
+    "IEA 「Key questions on energy and AI」 (2026.04)",
+    "Sam Altman 「The Gentle Singularity」 블로그 (2025.06.10) — 질문당 0.34Wh, 0.000085갤런",
+    "Li, Ren 외 「Making AI Less Thirsty」 (UC Riverside·UT Arlington, 2023) — 질문 20~50개당 500mL",
+    "Axios 「Google's AI boom sends emissions, power use soaring」 (2026.06.30) — 2025년 물 소비 109억 갤런(+34%)",
+    "Google 「water stewardship commitments」 블로그 — 물 냉각 약 10% 에너지 절감",
+    "Engadget 「Google pledges to replenish more water than it uses」 — 중간 규모 데이터센터 하루 30만 갤런",
+    "Google 블로그 — 미국 데이터센터 물 사용은 잔디 관개 물의 1% 미만"
+  ],
+  "scenes": [
+    {
+      "sentences": [
+        "AI한테 질문을 하나 하면, 물이 얼마나 들까요?",
+        "한쪽 계산은 티스푼 15분의 1입니다.",
+        "다른 계산은 생수 한 병을,",
+        "질문 20개에서 50개가 나눠 마신다고 하죠."
+      ],
+      "chapter": "질문 하나에 물 한 잔?",
+      "card": {
+        "type": "big",
+        "big": "질문 1개 = 물 ?mL",
+        "size": 150,
+        "bg": "File:Data center cooling tower.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "같은 질문인데, 많게는 80배 가까이 차이가 납니다.",
+        "오늘은 AI가 쓰는 전기와 물, 그 진짜 숫자 이야기입니다."
+      ],
+      "card": {
+        "type": "versus",
+        "left": [
+          "오픈AI 발표 (2025)",
+          "질문 1개 ≈ 0.32mL",
+          "티스푼 15분의 1"
+        ],
+        "right": [
+          "UC리버사이드 연구 (2023)",
+          "질문 20~50개 ≈ 500mL",
+          "1개당 10~25mL"
+        ],
+        "bg": "File:Data center cooling tower.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "AI의 답은 휴대폰 안에서 만들어지지 않습니다.",
+        "수많은 컴퓨터가 모인 건물, 데이터센터에서 계산되죠."
+      ],
+      "chapter": "AI는 어디서 생각할까",
+      "image": {
+        "commons": "File:BalticServers data center.jpg",
+        "label": "데이터센터 서버실"
+      }
+    },
+    {
+      "sentences": [
+        "이런 건물들은 쉬지 않고 전기를 먹고,",
+        "그 전기는 결국 전부 열로 바뀝니다."
+      ],
+      "image": {
+        "commons": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg",
+        "label": "구글 데이터센터 (미국 오리건)"
+      }
+    },
+    {
+      "sentences": [
+        "열을 식히지 않으면 컴퓨터가 멈춥니다.",
+        "그래서 데이터센터엔 전기와 물, 두 가지가 필요합니다."
+      ],
+      "search_en": "server room data center",
+      "subject": "server"
+    },
+    {
+      "sentences": [
+        "먼저 전기입니다.",
+        "국제에너지기구에 따르면, 2024년 전 세계 데이터센터는",
+        "415테라와트시를 썼습니다. 전체 전기의 1.5%죠."
+      ],
+      "chapter": "전기: 나라 하나만큼",
+      "card": {
+        "type": "bars",
+        "title": "전 세계 데이터센터 전력 사용량",
+        "unit": " TWh",
+        "highlight": 1,
+        "items": [
+          [
+            "2024년",
+            415
+          ],
+          [
+            "2030년 전망",
+            945
+          ]
+        ],
+        "note": "출처: 국제에너지기구(IEA) Energy and AI, 2025",
+        "bg": "File:BalticServers data center.jpg"
+      },
+      "date": "2024"
+    },
+    {
+      "sentences": [
+        "그리고 2030년엔 두 배가 넘는 945테라와트시.",
+        "지금 일본이 한 해 동안 쓰는 전기와 비슷한 양입니다."
+      ],
+      "card": {
+        "type": "big",
+        "big": "945 TWh",
+        "small": "2030년 전망 · 일본 한 해 전력 사용량과 비슷 (IEA)",
+        "bg": "File:Google Mayes County P0004991a.jpg"
+      },
+      "date": "2030"
+    },
+    {
+      "sentences": [
+        "실제로 2025년 한 해에만 데이터센터 전력은 17% 늘었고,",
+        "AI 중심 데이터센터는 50%나 늘었습니다."
+      ],
+      "card": {
+        "type": "list",
+        "title": "2025년 데이터센터 전력 증가",
+        "items": [
+          "데이터센터 전체: +17%",
+          "AI 중심 데이터센터: +50%",
+          "출처: IEA 「Key questions on energy and AI」 (2026)"
+        ],
+        "bg": "File:Google Data Center, The Dalles.jpg"
+      },
+      "date": "2025"
+    },
+    {
+      "sentences": [
+        "지금 짓고 있는 가장 큰 데이터센터 하나는,",
+        "200만 가구만큼 전기를 쓸 수 있다고 합니다."
+      ],
+      "image": {
+        "commons": "File:Google Mayes County P0004991a.jpg",
+        "label": "구글 데이터센터 (미국 오클라호마)"
+      }
+    },
+    {
+      "sentences": [
+        "그럼 질문 하나는 얼마일까요?",
+        "오픈AI는 평균 0.34와트시라고 밝혔습니다.",
+        "오븐을 1초 남짓 켜는 정도죠."
+      ],
+      "chapter": "질문 하나의 전기",
+      "card": {
+        "type": "big",
+        "big": "0.34 Wh",
+        "small": "질문 1개 평균 · 오븐 1초 남짓 (오픈AI, 2025.06)",
+        "bg": "File:NOIRLab HQ Server Racks (6V6A0402-CC).jpg"
+      },
+      "date": "2025.06"
+    },
+    {
+      "sentences": [
+        "국제에너지기구 계산도 비슷합니다.",
+        "세상의 모든 검색을 간단한 AI 질문으로 바꿔도,",
+        "데이터센터 전체 전기의 1%가 안 된다고 하죠."
+      ],
+      "card": {
+        "type": "big",
+        "big": "1% 미만",
+        "small": "모든 검색을 AI 질문으로 바꿔도 · 연 4 TWh 미만 (IEA, 2026)",
+        "size": 170,
+        "bg": "File:BalticServers data center.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "질문 하나는 작습니다.",
+        "문제는 모델을 학습시키고,",
+        "수억 명이 매일 쓰는 규모죠."
+      ],
+      "image": {
+        "commons": "File:NOIRLab HQ Server Racks (6V6A0402-CC).jpg",
+        "label": "서버 랙"
+      }
+    },
+    {
+      "sentences": [
+        "학습도 만만치 않습니다.",
+        "2023년 연구는 초기 챗GPT 모델 하나를 학습시키는 데,",
+        "냉각수만 70만 리터가 쓰였다고 추정했습니다."
+      ],
+      "card": {
+        "type": "big",
+        "big": "70만 리터",
+        "small": "초기 모델(GPT-3) 학습 냉각수 추정 · UC리버사이드 연구 (2023)",
+        "size": 170,
+        "bg": "File:NOIRLab HQ Server Racks (6V6A0402-CC).jpg"
+      },
+      "date": "2023"
+    },
+    {
+      "sentences": [
+        "이제 물입니다.",
+        "데이터센터는 뜨거워진 설비를 식히려고,",
+        "물을 증발시켜 열을 빼는 방식을 많이 씁니다."
+      ],
+      "chapter": "물은 왜 필요할까",
+      "image": {
+        "commons": "File:Data center cooling tower.jpg",
+        "label": "데이터센터 냉각 설비"
+      }
+    },
+    {
+      "sentences": [
+        "증발한 물은 돌아오지 않습니다.",
+        "그래서 이건 빌려 쓰는 게 아니라, 써서 없애는 물이죠."
+      ],
+      "image": {
+        "commons": "File:CONCRETE WATER BASINS NEXT TO COOLING TOWER NO. 1 - NARA - 17498235.jpg",
+        "label": "증발식 냉각탑 (예시)"
+      }
+    },
+    {
+      "sentences": [
+        "대신 물을 쓰면 전기를 아낄 수 있습니다.",
+        "구글은 물 냉각이 공기 냉각보다,",
+        "전기를 10%쯤 아낀다고 설명합니다.",
+        "전기와 물을 서로 맞바꾸는 셈이죠."
+      ],
+      "card": {
+        "type": "big",
+        "big": "전기 약 10% 절약",
+        "small": "물 냉각 vs 공기 냉각 (구글 설명)",
+        "size": 150,
+        "bg": "File:CONCRETE WATER BASINS NEXT TO COOLING TOWER NO. 1 - NARA - 17498235.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "실제 숫자를 볼까요?",
+        "구글이 2025년에 소비한 물은 109억 갤런.",
+        "1년 만에 34% 늘었고, 2021년의 두 배가 넘습니다."
+      ],
+      "chapter": "구글의 물 109억 갤런",
+      "card": {
+        "type": "big",
+        "big": "109억 갤런",
+        "small": "구글 2025년 물 소비 · 전년보다 34% 증가 (Axios, 2026.06)",
+        "size": 170,
+        "bg": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg"
+      },
+      "date": "2025"
+    },
+    {
+      "sentences": [
+        "톤으로 바꾸면 4,100만 톤쯤 됩니다.",
+        "올림픽 수영장 1만 6천 개를 채우는 양이죠."
+      ],
+      "card": {
+        "type": "big",
+        "big": "수영장 1만 6천 개",
+        "small": "109억 갤런 ≈ 4,100만 톤 · 올림픽 수영장 1개 2,500톤 기준 환산",
+        "size": 150,
+        "bg": "File:Data center roof.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "그럼 티스푼과 생수병, 누가 맞을까요?",
+        "UC리버사이드 연구는 냉각수에 더해,",
+        "발전소가 전기를 만들 때 쓰는 물까지 셌습니다.",
+        "장소와 계절에 따라 값도 크게 달랐고요.",
+        "오픈AI는 계산 방법을 공개하지 않았습니다."
+      ],
+      "chapter": "80배 차이의 비밀",
+      "card": {
+        "type": "list",
+        "title": "숫자가 다른 이유",
+        "items": [
+          "무엇을 세나: 냉각수만? 발전소 물까지?",
+          "어디서: 서늘한 곳 vs 덥고 건조한 곳",
+          "언제: 겨울 vs 여름",
+          "어떤 모델: 2023년 초기 모델 vs 최신 모델"
+        ],
+        "bg": "File:Google Data Center, The Dalles.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "결국 무엇을, 어디서, 언제 세느냐에 따라",
+        "같은 질문의 물값이 수십 배 달라집니다."
+      ],
+      "image": {
+        "commons": "File:Data center roof.jpg",
+        "label": "데이터센터 지붕의 냉각 장치"
+      }
+    },
+    {
+      "sentences": [
+        "개인의 질문 하나는 작습니다.",
+        "하지만 물은 지역의 문제입니다.",
+        "중간 규모 데이터센터 하나가 하루에 쓰는 물은,",
+        "미국 1,000가구가 쓰는 양과 비슷하다고 합니다."
+      ],
+      "chapter": "걱정해야 할까",
+      "card": {
+        "type": "big",
+        "big": "하루 30만 갤런",
+        "small": "중간 규모 데이터센터 하루 물 사용 ≈ 미국 1,000가구",
+        "size": 160,
+        "bg": "File:Google Mayes County P0004991a.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "반대 의견도 있습니다.",
+        "구글은 미국 데이터센터 전체가 쓰는 물이,",
+        "미국인이 잔디에 주는 물의 1%도 안 된다고 말합니다."
+      ],
+      "card": {
+        "type": "big",
+        "big": "잔디 물의 1% 미만",
+        "small": "미국 데이터센터 물 사용 · 구글 주장",
+        "size": 150,
+        "bg": "File:Google Data Center, The Dalles.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "가물기 쉬운 곳에 데이터센터가 몰리면,",
+        "주민들과 물을 나눠 써야 하죠.",
+        "그래서 구글 같은 기업들은,",
+        "쓴 만큼 물을 되채우는 사업을 늘리고 있습니다."
+      ],
+      "image": {
+        "commons": "File:Google Data Center, The Dalles.jpg",
+        "label": "데이터센터 옆 전력 설비"
+      }
+    },
+    {
+      "sentences": [
+        "결론.",
+        "티스푼과 생수병, 둘 다 틀린 숫자는 아닙니다.",
+        "중요한 건 그 물이 어디서, 누구 몫에서 나오느냐입니다."
+      ],
+      "chapter": "결론",
+      "card": {
+        "type": "big",
+        "big": "결론",
+        "bg": "File:Data center cooling tower.jpg"
+      }
+    },
+    {
+      "sentences": [
+        "그런데 기술이 물을 먹는다는 걱정은 처음이 아닙니다.",
+        "130년 전 서울에서도 비슷한 소문이 돌았거든요."
+      ],
+      "card": {
+        "type": "big",
+        "big": "다음 이야기",
+        "small": "130년 전, 전차가 하늘의 물기를 빨아먹는다는 소문",
+        "size": 150,
+        "bg": "File:보신각과 전차.jpg"
+      }
+    }
+  ],
+  "short": {
+    "hook_title": "AI가 마시는 물?",
+    "title": "AI한테 질문 하나 하면 물이 얼마나 들까? #shorts",
+    "description": "오픈AI는 티스푼 15분의 1, 한 연구는 질문 20~50개에 생수 한 병. 왜 이렇게 다를까요?",
+    "scenes": [
+      {
+        "sentences": [
+          "AI한테 질문 하나 하면, 물이 얼마나 들까요?"
+        ],
+        "card": {
+          "type": "big",
+          "big": "질문 1개 = 물 ?",
+          "size": 150,
+          "bg": "File:Data center cooling tower.jpg"
+        }
+      },
+      {
+        "sentences": [
+          "오픈AI는 티스푼 15분의 1이라 하고,",
+          "한 연구는 질문 20개에서 50개에 생수 한 병이라 합니다."
+        ],
+        "card": {
+          "type": "versus",
+          "left": [
+            "오픈AI 발표 (2025)",
+            "질문 1개 ≈ 0.32mL",
+            "티스푼 15분의 1"
+          ],
+          "right": [
+            "UC리버사이드 연구 (2023)",
+            "질문 20~50개 ≈ 500mL",
+            "1개당 10~25mL"
+          ],
+          "bg": "File:Data center cooling tower.jpg"
+        }
+      },
+      {
+        "sentences": [
+          "차이는 계산 범위입니다.",
+          "발전소에서 쓰는 물까지 세면 확 늘어나죠."
+        ],
+        "image": {
+          "commons": "File:Data center cooling tower.jpg",
+          "label": "데이터센터 냉각 설비"
+        }
+      },
+      {
+        "sentences": [
+          "구글이 2025년에 소비한 물은 109억 갤런,",
+          "1년 새 34% 늘었습니다."
+        ],
+        "card": {
+          "type": "big",
+          "big": "109억 갤런",
+          "small": "구글 2025년 물 소비 (+34%)",
+          "size": 150,
+          "bg": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg"
+        },
+        "date": "2025"
+      },
+      {
+        "sentences": [
+          "데이터센터 전기는 2030년,",
+          "일본 한 나라만큼 쓸 전망입니다."
+        ],
+        "card": {
+          "type": "big",
+          "big": "945 TWh",
+          "small": "2030년 전망 (IEA)",
+          "size": 150,
+          "bg": "File:Google Mayes County P0004991a.jpg"
+        },
+        "date": "2030"
+      },
+      {
+        "sentences": [
+          "질문 하나보다 중요한 건,",
+          "그 물이 어느 동네에서 나오느냐입니다."
+        ],
+        "card": {
+          "type": "big",
+          "big": "어디서?",
+          "size": 170,
+          "bg": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg"
+        }
+      }
+    ]
+  }
+}

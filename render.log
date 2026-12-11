@@ -1,0 +1,137 @@
+[autotube] FREE 아이디어: AI가 쓰는 전기와 물 (형식 long)
+[autotube] 직접 쓴 대본 사용 (생성 생략)
+[autotube] 형식: 롱폼 / 제목: AI한테 질문 하나 하면, 물이 얼마나 들까? / 썸네일: 질문 1개에 물 몇 mL?
+[autotube] 대본:
+[질문 하나에 물 한 잔?] AI한테 질문을 하나 하면, 물이 얼마나 들까요? 한쪽 계산은 티스푼 15분의 1입니다. 다른 계산은 생수 한 병을, 질문 20개에서 50개가 나눠 마신다고 하죠.
+[2] 같은 질문인데, 많게는 80배 가까이 차이가 납니다. 오늘은 AI가 쓰는 전기와 물, 그 진짜 숫자 이야기입니다.
+[AI는 어디서 생각할까] AI의 답은 휴대폰 안에서 만들어지지 않습니다. 수많은 컴퓨터가 모인 건물, 데이터센터에서 계산되죠.
+[4] 이런 건물들은 쉬지 않고 전기를 먹고, 그 전기는 결국 전부 열로 바뀝니다.
+[5] 열을 식히지 않으면 컴퓨터가 멈춥니다. 그래서 데이터센터엔 전기와 물, 두 가지가 필요합니다.
+[전기: 나라 하나만큼] 먼저 전기입니다. 국제에너지기구에 따르면, 2024년 전 세계 데이터센터는 415테라와트시를 썼습니다. 전체 전기의 1.5%죠.
+[7] 그리고 2030년엔 두 배가 넘는 945테라와트시. 지금 일본이 한 해 동안 쓰는 전기와 비슷한 양입니다.
+[8] 실제로 2025년 한 해에만 데이터센터 전력은 17% 늘었고, AI 중심 데이터센터는 50%나 늘었습니다.
+[9] 지금 짓고 있는 가장 큰 데이터센터 하나는, 200만 가구만큼 전기를 쓸 수 있다고 합니다.
+[질문 하나의 전기] 그럼 질문 하나는 얼마일까요? 오픈AI는 평균 0.34와트시라고 밝혔습니다. 오븐을 1초 남짓 켜는 정도죠.
+[11] 국제에너지기구 계산도 비슷합니다. 세상의 모든 검색을 간단한 AI 질문으로 바꿔도, 데이터센터 전체 전기의 1%가 안 된다고 하죠.
+[12] 질문 하나는 작습니다. 문제는 모델을 학습시키고, 수억 명이 매일 쓰는 규모죠.
+[13] 학습도 만만치 않습니다. 2023년 연구는 초기 챗GPT 모델 하나를 학습시키는 데, 냉각수만 70만 리터가 쓰였다고 추정했습니다.
+[물은 왜 필요할까] 이제 물입니다. 데이터센터는 뜨거워진 설비를 식히려고, 물을 증발시켜 열을 빼는 방식을 많이 씁니다.
+[15] 증발한 물은 돌아오지 않습니다. 그래서 이건 빌려 쓰는 게 아니라, 써서 없애는 물이죠.
+[16] 대신 물을 쓰면 전기를 아낄 수 있습니다. 구글은 물 냉각이 공기 냉각보다, 전기를 10%쯤 아낀다고 설명합니다. 전기와 물을 서로 맞바꾸는 셈이죠.
+[구글의 물 109억 갤런] 실제 숫자를 볼까요? 구글이 2025년에 소비한 물은 109억 갤런. 1년 만에 34% 늘었고, 2021년의 두 배가 넘습니다.
+[18] 톤으로 바꾸면 4,100만 톤쯤 됩니다. 올림픽 수영장 1만 6천 개를 채우는 양이죠.
+[80배 차이의 비밀] 그럼 티스푼과 생수병, 누가 맞을까요? UC리버사이드 연구는 냉각수에 더해, 발전소가 전기를 만들 때 쓰는 물까지 셌습니다. 장소와 계절에 따라 값도 크게 달랐고요. 오픈AI는 계산 방법을 공개하지 않았습니다.
+[20] 결국 무엇을, 어디서, 언제 세느냐에 따라 같은 질문의 물값이 수십 배 달라집니다.
+[걱정해야 할까] 개인의 질문 하나는 작습니다. 하지만 물은 지역의 문제입니다. 중간 규모 데이터센터 하나가 하루에 쓰는 물은, 미국 1,000가구가 쓰는 양과 비슷하다고 합니다.
+[22] 반대 의견도 있습니다. 구글은 미국 데이터센터 전체가 쓰는 물이, 미국인이 잔디에 주는 물의 1%도 안 된다고 말합니다.
+[23] 가물기 쉬운 곳에 데이터센터가 몰리면, 주민들과 물을 나눠 써야 하죠. 그래서 구글 같은 기업들은, 쓴 만큼 물을 되채우는 사업을 늘리고 있습니다.
+[결론] 결론. 티스푼과 생수병, 둘 다 틀린 숫자는 아닙니다. 중요한 건 그 물이 어디서, 누구 몫에서 나오느냐입니다.
+[25] 그런데 기술이 물을 먹는다는 걱정은 처음이 아닙니다. 130년 전 서울에서도 비슷한 소문이 돌았거든요.
+[autotube] 사진: File:BalticServers data center.jpg (CC BY-SA 3.0, BalticServers.com)
+[autotube] 사진: File:Google Datacenter - The Dalles, Oregon (17832143871).jpg (CC BY 2.0, Tony Webster from Minneapolis, Minnesota, United States)
+[autotube] 소재: server room data center → x14900 (video)
+[autotube] 사진: File:Google Mayes County P0004991a.jpg (CC BY-SA 4.0, Xpda)
+[autotube] 사진: File:NOIRLab HQ Server Racks (6V6A0402-CC).jpg (CC BY 4.0, NOIRLab/NSF/AURA/T. Slovinský)
+[autotube] 사진: File:Data center cooling tower.jpg (CC0, Rsparks3)
+[autotube] 사진: File:CONCRETE WATER BASINS NEXT TO COOLING TOWER NO. 1 - NARA - 17498235.jpg (Public domain, Unknown authoror not provided)
+[autotube] 사진: File:Data center roof.jpg (CC0, Rsparks3)
+[autotube] 사진: File:Google Data Center, The Dalles.jpg (CC BY-SA 3.0, Visitor7)
+[autotube] 장면 1/25 제작 중
+[autotube] 장면 2/25 제작 중
+[autotube] 장면 3/25 제작 중
+[autotube] 장면 4/25 제작 중
+[autotube] 장면 5/25 제작 중
+[autotube] 장면 6/25 제작 중
+[autotube] 장면 7/25 제작 중
+[autotube] 장면 8/25 제작 중
+[autotube] 장면 9/25 제작 중
+[autotube] 장면 10/25 제작 중
+[autotube] 장면 11/25 제작 중
+[autotube] 장면 12/25 제작 중
+[autotube] 장면 13/25 제작 중
+[autotube] 장면 14/25 제작 중
+[autotube] 장면 15/25 제작 중
+[autotube] 장면 16/25 제작 중
+[autotube] 장면 17/25 제작 중
+[autotube] 장면 18/25 제작 중
+[autotube] 장면 19/25 제작 중
+[autotube] 장면 20/25 제작 중
+[autotube] 장면 21/25 제작 중
+[autotube] 장면 22/25 제작 중
+[autotube] 장면 23/25 제작 중
+[autotube] 장면 24/25 제작 중
+[autotube] 장면 25/25 제작 중
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261211-1047/long.mp4 (295.9초)
+[autotube] 업로드 생략(--no-upload/오프라인). 결과물: /home/runner/work/autotube/autotube/output/free-20261211-1047/long.mp4
+[autotube] 제목: AI한테 질문 하나 하면, 물이 얼마나 들까?
+----- 설명란 -----
+AI한테 질문 하나 하면 물이 얼마나 들까요? 오픈AI는 티스푼 15분의 1이라 하고, 한 연구는 질문 20~50개에 생수 한 병이라고 합니다. 국제에너지기구 보고서와 기업 환경 보고서로 AI 데이터센터가 쓰는 전기와 물의 진짜 숫자를 정리했습니다.
+
+⏱ 챕터
+00:00 질문 하나에 물 한 잔?
+00:27 AI는 어디서 생각할까
+00:54 전기: 나라 하나만큼
+01:40 질문 하나의 전기
+02:27 물은 왜 필요할까
+03:01 구글의 물 109억 갤런
+03:23 80배 차이의 비밀
+03:52 걱정해야 할까
+04:34 결론
+
+📰 자료 출처
+- IEA 「Energy and AI」 (2025.04) iea.org/reports/energy-and-ai
+- IEA 「Key questions on energy and AI」 (2026.04)
+- Sam Altman 「The Gentle Singularity」 블로그 (2025.06.10) — 질문당 0.34Wh, 0.000085갤런
+- Li, Ren 외 「Making AI Less Thirsty」 (UC Riverside·UT Arlington, 2023) — 질문 20~50개당 500mL
+- Axios 「Google's AI boom sends emissions, power use soaring」 (2026.06.30) — 2025년 물 소비 109억 갤런(+34%)
+- Google 「water stewardship commitments」 블로그 — 물 냉각 약 10% 에너지 절감
+- Engadget 「Google pledges to replenish more water than it uses」 — 중간 규모 데이터센터 하루 30만 갤런
+- Google 블로그 — 미국 데이터센터 물 사용은 잔디 관개 물의 1% 미만
+
+📷 사진 (위키미디어 공용)
+- Rsparks3 / CC0 https://commons.wikimedia.org/wiki/File:Data_center_cooling_tower.jpg
+- BalticServers.com / CC BY-SA 3.0 https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg
+- Tony Webster from Minneapolis, Minnesota, United States / CC BY 2.0 https://commons.wikimedia.org/wiki/File:Google_Datacenter_-_The_Dalles,_Oregon_(17832143871).jpg
+- Xpda / CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Google_Mayes_County_P0004991a.jpg
+- Visitor7 / CC BY-SA 3.0 https://commons.wikimedia.org/wiki/File:Google_Data_Center,_The_Dalles.jpg
+- NOIRLab/NSF/AURA/T. Slovinský / CC BY 4.0 https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0402-CC).jpg
+- Unknown authoror not provided / Public domain https://commons.wikimedia.org/wiki/File:CONCRETE_WATER_BASINS_NEXT_TO_COOLING_TOWER_NO._1_-_NARA_-_17498235.jpg
+- Rsparks3 / CC0 https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg
+- Unknown author / Public domain https://commons.wikimedia.org/wiki/File:%EB%B3%B4%EC%8B%A0%EA%B0%81%EA%B3%BC_%EC%A0%84%EC%B0%A8.jpg
+
+🎬 영상 소재 (Pixabay·Pexels 무료 라이선스)
+- cipnt (Pixabay) https://pixabay.com/videos/id-14900/
+
+#AI #데이터센터 #전기
+------------------
+[autotube] 사진: File:Data center cooling tower.jpg (CC0, Rsparks3)
+[autotube] 장면 1/6 제작 중
+[autotube] 장면 2/6 제작 중
+[autotube] 장면 3/6 제작 중
+[autotube] 장면 4/6 제작 중
+[autotube] 장면 5/6 제작 중
+[autotube] 장면 6/6 제작 중
+[autotube] 완성 영상: /home/runner/work/autotube/autotube/output/free-20261211-1047/short.mp4 (41.4초)
+[autotube] 업로드 생략(--no-upload/오프라인). 결과물: /home/runner/work/autotube/autotube/output/free-20261211-1047/short.mp4
+[autotube] 제목: AI한테 질문 하나 하면 물이 얼마나 들까? #shorts
+----- 설명란 -----
+오픈AI는 티스푼 15분의 1, 한 연구는 질문 20~50개에 생수 한 병. 왜 이렇게 다를까요?
+
+📰 자료 출처
+- IEA 「Energy and AI」 (2025.04) iea.org/reports/energy-and-ai
+- IEA 「Key questions on energy and AI」 (2026.04)
+- Sam Altman 「The Gentle Singularity」 블로그 (2025.06.10) — 질문당 0.34Wh, 0.000085갤런
+- Li, Ren 외 「Making AI Less Thirsty」 (UC Riverside·UT Arlington, 2023) — 질문 20~50개당 500mL
+- Axios 「Google's AI boom sends emissions, power use soaring」 (2026.06.30) — 2025년 물 소비 109억 갤런(+34%)
+- Google 「water stewardship commitments」 블로그 — 물 냉각 약 10% 에너지 절감
+- Engadget 「Google pledges to replenish more water than it uses」 — 중간 규모 데이터센터 하루 30만 갤런
+- Google 블로그 — 미국 데이터센터 물 사용은 잔디 관개 물의 1% 미만
+
+📷 사진 (위키미디어 공용)
+- Rsparks3 / CC0 https://commons.wikimedia.org/wiki/File:Data_center_cooling_tower.jpg
+- Tony Webster from Minneapolis, Minnesota, United States / CC BY 2.0 https://commons.wikimedia.org/wiki/File:Google_Datacenter_-_The_Dalles,_Oregon_(17832143871).jpg
+- Xpda / CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Google_Mayes_County_P0004991a.jpg
+
+#Shorts #AI #데이터센터
+------------------
+[autotube] 완료: AI한테 질문 하나 하면, 물이 얼마나 들까?
