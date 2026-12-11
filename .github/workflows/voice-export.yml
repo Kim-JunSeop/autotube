@@ -1,0 +1,29 @@
+name: voice-export
+# 다른 실행(render)의 3번 목소리 변환 결과(vc-*)를 voice/<run> 브랜치로 꺼내 둡니다.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "vc-* 아티팩트가 있는 실행 번호(run id)"
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vc-*
+          merge-multiple: true
+          path: vc
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+      - name: Push to branch
+        run: |
+          cd vc && ls -la
+          git init -q && git checkout -q -b "voice/${{ inputs.run }}"
+          git config user.name "autotube-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "voice ${{ inputs.run }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/voice/${{ inputs.run }}"
