@@ -57,7 +57,8 @@ def _decimal(s: str) -> str:
 
 # 자막엔 영문 그대로, 음성은 한글 발음
 WORDS = {"tvN": "티비엔", "TVN": "티비엔", "AI": "에이아이", "KBS": "케이비에스", "MBC": "엠비씨", "SBS": "에스비에스",
-         "JTBC": "제이티비씨", "OTT": "오티티", "CEO": "씨이오", "SNS": "에스엔에스", "MZ": "엠지", "PD": "피디"}
+         "JTBC": "제이티비씨", "OTT": "오티티", "CEO": "씨이오", "SNS": "에스엔에스", "MZ": "엠지", "PD": "피디",
+         "GPT": "지피티", "UC": "유씨"}
 
 
 def speakable(text: str) -> str:
@@ -66,6 +67,8 @@ def speakable(text: str) -> str:
         t = re.sub(rf"(?<![A-Za-z]){en}(?![A-Za-z])", ko, t)
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)  # 1,163 → 1163
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
+    # 1만 → 만 (일만이라고 읽지 않음)
+    t = re.sub(r"(?<![\d.])1\s*(?=만)", "", t)
     # 시즌2 / 시즌 2 → 시즌 투
     t = re.sub(r"시즌\s*(\d)(?!\d)", lambda m: "시즌 " + EN[m.group(1)], t)
     # 시그널2 처럼 이름 뒤에 붙은 한 자리 숫자 → 투
