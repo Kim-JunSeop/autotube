@@ -1,0 +1,44 @@
+name: thumbnail
+# 이미 올라간 영상의 썸네일만 바꿉니다. 이미지는 브랜치에 넣어 두고 경로를 지정합니다.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "영상 ID (예: dOUHgL3KL3c)"
+        required: true
+      channel:
+        description: "토큰 채널 (kids / news / short / free / shortflix) — nnewss는 short"
+        required: true
+      branch:
+        description: "이미지가 든 브랜치"
+        required: true
+      image:
+        description: "브랜치 안 이미지 경로 (예: thumbnail.jpg)"
+        default: "thumbnail.jpg"
+permissions:
+  contents: read
+jobs:
+  thumb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          path: img
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Set thumbnail
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
+        run: python tools/set_thumbnail.py "${{ inputs.video_id }}" "img/${{ inputs.image }}" --channel "${{ inputs.channel }}"
