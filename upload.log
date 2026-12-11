@@ -1,0 +1,7 @@
+[autotube] 업로드 40%
+[autotube] 업로드 80%
+[autotube] 업로드 완료: https://youtu.be/i_MfebY2sls
+[autotube] 썸네일 설정 실패(영상은 정상 업로드됨): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=i_MfebY2sls&alt=json&uploadType=media returned "The authenticated user doesn't have permissions to upload and set custom video thumbnails.". Details: "[{'message': "The authenticated user doesn't have permissions to upload and set custom video thumbnails.", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]">
+[autotube] OK long.mp4 https://youtu.be/i_MfebY2sls (public)
+[autotube] 업로드 완료: https://youtu.be/GnnOkPWd7qA
+[autotube] OK short.mp4 https://youtu.be/GnnOkPWd7qA (public)
