@@ -1,0 +1,45 @@
+name: upload-files
+# 직접 만든 영상(예: lemo-opuscar 작품)을 올립니다. 브랜치에 meta.json + 영상 파일을 넣어 두고 그 브랜치 이름을 주면 됩니다.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "meta.json과 영상이 든 브랜치 (예: upload/ai-physical)"
+        required: true
+      publish:
+        description: "공개 시각, 한국 시간 'YYYY-MM-DD HH:MM' (비우면 바로 공개)"
+        default: ""
+      only:
+        description: "이 파일만 (예: long.mp4). 비우면 전부"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          path: reviewed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Upload files
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
+          PUBLISH: ${{ inputs.publish }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          set -o pipefail
+          python tools/upload_reviewed.py reviewed --publish "$PUBLISH" --only "$ONLY" 2>&1 | tee upload.log
