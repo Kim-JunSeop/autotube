@@ -12,7 +12,7 @@ const CLIPS = await (await fetch('out/clips.json')).json();            // 드라
 const SC = {}; for (const c of CUES) { (SC[c.g] ||= { t0: c.t0, t1: c.t1, L: [] }); SC[c.g].t1 = c.t1; SC[c.g].L.push(c); }
 const S = k => SC[k];
 const Ln = (k, m) => SC[k].L[Math.min(m, SC[k].L.length - 1)];
-const DUR = +(CUES[CUES.length - 1].t1 + 2.6).toFixed(3);
+const DUR = +(CUES[CUES.length - 1].t1 + 3.0).toFixed(3);
 const clip = k => OLD[k].card;
 const SCN = Object.keys(SC).map(k => ({ id: k }));
 
@@ -219,16 +219,15 @@ sec('react', t => {
 });
 sec('end', t => {
   footPanel(t, S('end').t0); heading(t, S('end').t0, '다시, 무전기', LX, 230, 60);
-  chip(t, Ln('end', 1).t0, '드라마: 과거를 바꿀 기회', LX, 320, { size: 30 });
-  chip(t, Ln('end', 2).t0, '현실: 과거는 바뀌지 않는다', LX, 420, { size: 30, stroke: C.acc, color: C.acc });
+  chip(t, Ln('end', 1).t0, '「두번째 시그널」 8부작', LX, 320, { size: 30 });
+  chip(t, Ln('end', 1).t0 + .6, '최종회 2026.12.28', LX, 420, { size: 30 });
+  chip(t, Ln('end', 2).t0, '남은 회차 시청률 · 아직 모름', LX, 520, { size: 30, dash: [8, 6] });
 });
 sec('concl', t => {
-  footPanel(t, S('concl').t0);
-  text('결론', LX, 230, `700 40px ${KR}`, C.acc, inA(t, S('concl').t0));
-  heading(t, S('concl').t0 + .4, '과거에서 온 신호로', LX, 330, 50); heading(t, S('concl').t0 + .4, '시작하는 드라마,', LX, 400, 50);
-  heading(t, Ln('concl', 1).t0, '이번엔 주인공의 과거가', LX, 520, 50); heading(t, Ln('concl', 1).t0 + 1.0, '먼저 신호를 보냈다', LX, 590, 50, C.acc);
-  wave(t, Ln('concl', 1).t0 + 1.4, LX, 680, 480, 20, C.acc, 1.6, 11);
-  const a = inA(t, Ln('concl', 2).t0); if (a > .01) text('남은 판단은 시청자의 몫', LX, 790, `500 32px ${KR}`, C.sec, a);
+  footPanel(t, S('concl').t0); heading(t, S('concl').t0, '지금의 반응', LX, 230, 56);
+  chip(t, S('concl').t0 + .3, '작품은 작품으로 봐야 한다', LX, 300, { size: 30 });
+  chip(t, Ln('concl', 1).t0, '몰입하기 어렵다', LX, 400, { size: 30 });
+  heading(t, Ln('concl', 2).t0, '여러분은', LX, 600, 60, C.acc); heading(t, Ln('concl', 2).t0, '어떻게 생각하시나요?', LX, 680, 50, C.acc);
 });
 // ———————— 자막 ————————
 const FS = `700 36px ${KR}`, SUBS = [];

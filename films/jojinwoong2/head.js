@@ -12,7 +12,7 @@ const CLIPS = await (await fetch('out/clips.json')).json();            // 드라
 const SC = {}; for (const c of CUES) { (SC[c.g] ||= { t0: c.t0, t1: c.t1, L: [] }); SC[c.g].t1 = c.t1; SC[c.g].L.push(c); }
 const S = k => SC[k];
 const Ln = (k, m) => SC[k].L[Math.min(m, SC[k].L.length - 1)];
-const DUR = +(CUES[CUES.length - 1].t1 + 2.6).toFixed(3);
+const DUR = +(CUES[CUES.length - 1].t1 + 3.0).toFixed(3);
 const clip = k => OLD[k].card;
 const SCN = Object.keys(SC).map(k => ({ id: k }));
 
