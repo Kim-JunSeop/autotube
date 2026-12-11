@@ -40,8 +40,10 @@ def _get(url, **kw):
     return r
 
 
-def _strip(html):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
+def _strip(text):
+    import html as _h
+    t = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", "", text or ""))).strip()
+    return re.sub(r"(Unknown author\s*)+", "Unknown author", t).strip()
 
 
 def commons_info(title):
