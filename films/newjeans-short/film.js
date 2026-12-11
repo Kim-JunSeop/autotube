@@ -143,7 +143,8 @@ sec('react', t => {
 });
 sec('ask', t => {
   top(t);
-  heading(t, S('ask').t0, '여러분은', MX, 820, 96, C.acc); heading(t, S('ask').t0 + .2, '어떻게', MX, 940, 96, C.acc); heading(t, S('ask').t0 + .4, '생각하시나요?', MX, 1060, 96, C.acc);
+  const a = inA(t, S('ask').t0); if (a > .01) { text('5', MX + 200, 900, `600 260px ${MONO}`, C.sec, a); text('→', MX + 400, 870, `600 110px ${MONO}`, C.sec, a); text('2', MX + 600, 900, `600 260px ${MONO}`, C.acc, a); }
+  const b = inA(t, Ln('ask', 1).t0 + .4); if (b > .01) { text('남은 재판 뒤엔', MX, 1120, `700 64px ${KR}`, C.text, b); text('?', MX + 470, 1130, `600 90px ${MONO}`, C.acc, b); flash(t, Ln('ask', 1).t0 + .4, MX, 1040, 600, 110); }
 });
 // 자막
 const FS = `700 46px ${KR}`, SUBS = [];

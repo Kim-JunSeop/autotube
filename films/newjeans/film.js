@@ -103,7 +103,17 @@ function clipPanel(t) {
   rect(P.x - 1, P.y - 1, P.w + 2, P.h + 2, '#000', C.hair, 1);
   tag(P.x, P.y - 14, c.label + ' · 원음 없음', 1); return true;
 }
-const LX = 60, RX = 640;           // 왼쪽 글 / 오른쪽(장면 없을 때) 글
+const LX = 60, RX = 640;
+const clipEnd = k => Math.max(0, ...CLIPS.filter(c => c.g === k).map(c => c.t0 + c.dur));
+const clipStart = k => Math.min(1e9, ...CLIPS.filter(c => c.g === k).map(c => c.t0));
+// 오른쪽 문서 카드: 제목줄 + 항목 줄(왼쪽 라벨 회색, 오른쪽 값 흰색)
+function docCard(t, t0, x, y, w, head, sub, rows, opt = {}) {
+  const h = 150 + rows.length * 86 + 40; const a = panel(t, t0, x, y, w, h); if (!a) return;
+  text(head, x + 40, y + 74, `700 44px ${KR}`, C.text, a); text(sub, x + 40, y + 118, `500 26px ${MONO}`, C.sec, a);
+  rect(x + 40, y + 140, w - 80, 1, C.hair, null, a);
+  rows.forEach((r, i) => { const yy = y + 210 + i * 86, ai = a * inA(t, t0 + .35 + i * .35);
+    text(r[0], x + 40, yy, `500 28px ${KR}`, C.sec, ai); text(r[1], x + (opt.vx || 300), yy, `600 36px ${KR}`, r[2] ? C.acc : C.text, ai); });
+}           // 왼쪽 글 / 오른쪽(장면 없을 때) 글
 const SEC = k => [S(k).t0, S(k).t1];
 // 날짜 줄: 큰 날짜 + 작은 설명
 function dateRow(t, t0, d, s, x, y, opt = {}) { const a = inA(t, t0, opt.until); if (a <= .01) return; text(d, x, y, `600 ${opt.ds || 44}px ${MONO}`, opt.hot ? C.acc : C.text, a); text(s, x, y + (opt.gap || 44), `500 ${opt.ss || 30}px ${KR}`, opt.hot ? C.acc : C.sec, a); flash(t, t0, x, y - 44, 600, 90); }
@@ -146,23 +156,37 @@ sec('who', t => {
   const b = inA(t, Ln('who', 1).t0); if (b > .01) { rect(LX + 352, 300, 440 * .18, 60, C.sec, null, b); text('민희진 18%', LX, 450, `600 34px ${MONO}`, C.sec, b); }
   tag(LX, 500, '2024년 4월 기준 · 보도', inA(t, S('who').t0 + .3));
   dateRow(t, Ln('who', 2).t0, '2022.07.22', '뉴진스 데뷔', LX, 640);
+  if (!activeClip(t)) { const t0 = clipEnd('who'), a = inA(t, t0); if (a > .01) {
+    const box = (s, x, y, w, col, aa) => { rect(x, y, w, 110, C.panel, col, aa); text(s, x + w / 2, y + 72, `700 46px ${KR}`, col, aa, 'center'); };
+    box('하이브', 700, 180, 380, C.text, a); box('민희진', 1420, 180, 380, C.text, a);
+    line([[890, 290], [1230, 470]], a, C.text, 3, eo(seg(t, t0, t0 + .6))); line([[1610, 290], [1430, 470]], a, C.sec, 3, eo(seg(t, t0 + .2, t0 + .8)));
+    text('80%', 960, 400, `600 44px ${MONO}`, C.text, a); text('18%', 1560, 400, `600 44px ${MONO}`, C.sec, a);
+    box('어도어', 1140, 470, 380, C.text, a);
+    const b = inA(t, Math.max(t0 + .4, Ln('who', 2).t0)); if (b > .01) { line([[1330, 580], [1330, 700]], b, C.acc, 3, eo(seg(t, Ln('who', 2).t0, Ln('who', 2).t0 + .5))); box('뉴진스', 1140, 700, 380, C.acc, b); tag(1140, 850, '2022.07.22 데뷔 · 5명', b); }
+  } }
 });
 sec('audit', t => {
   clipPanel(t);
   dateRow(t, S('audit').t0, '2024.04.22', '하이브 · 어도어 감사 착수', LX, 260);
   chip(t, Ln('audit', 1).t0, '경영권 탈취 시도 의혹', LX, 380, { size: 30 }); tag(LX, 480, '하이브 주장', inA(t, Ln('audit', 1).t0));
+  if (!activeClip(t)) docCard(t, clipEnd('audit'), 700, 220, 1140, '어도어 경영진 감사', '하이브 · 2024.04.22', [['감사 주체', '하이브 (최대주주)'], ['대상', '민희진 대표 등 어도어 경영진'], ['사유', '경영권 탈취 시도 의혹 (하이브 주장)', 1]]);
 });
 sec('presser', t => {
   clipPanel(t);
   dateRow(t, S('presser').t0, '2024.04.25', '민희진 긴급 기자회견', LX, 260);
   chip(t, Ln('presser', 1).t0, '경영권 탈취 의혹 부인', LX, 380, { size: 30 }); tag(LX, 480, '민희진 대표 측', inA(t, Ln('presser', 1).t0));
   chip(t, Ln('presser', 2).t0, '12개 항목 반박 · 4.26', LX, 560, { size: 30 }); tag(LX, 660, '하이브 측', inA(t, Ln('presser', 2).t0));
+  if (!activeClip(t)) { sideCard(t, clipEnd('presser'), 700, 200, 560, 340, '민희진 대표', ['경영권 탈취 의혹 부인'], '기자회견 · 2024.04.25'); sideCard(t, clipEnd('presser') + .3, 1300, 200, 560, 340, '하이브', ['12개 항목으로 반박'], '입장문 · 2024.04.26'); }
 });
 sec('may', t => {
   clipPanel(t);
   dateRow(t, S('may').t0, '2024.05.30', '법원 · 하이브 의결권 행사 금지', LX, 260);
   dateRow(t, Ln('may', 1).t0, '2024.05.31', '임시주총', LX, 420);
   chip(t, Ln('may', 1).t0 + .3, '민희진 대표 유지', LX, 520, { size: 30 }); chip(t, Ln('may', 1).t0 + 1.3, '측근 이사 2명 교체', LX, 610, { size: 30 });
+  if (!activeClip(t)) {
+    if (t < clipStart('may')) docCard(t, S('may').t0 + .3, 700, 220, 1140, '의결권 행사 금지 가처분', '서울중앙지법 · 2024.05.30', [['신청', '민희진 대표'], ['결정', '인용', 1], ['효과', '하이브, 민 대표 해임에 찬성 불가']]);
+    else docCard(t, clipEnd('may'), 700, 220, 1140, '어도어 임시주주총회', '2024.05.31', [['대표이사', '민희진 · 유지'], ['측근 이사 2명', '교체', 1], ['새 이사', '하이브 측 인사']]);
+  }
 });
 sec('aug', t => {
   const on = clipPanel(t);
@@ -238,6 +262,7 @@ sec('put', t => {
   const a = inA(t, Ln('put', 1).t0 + .6); if (a > .01) { text('약 255억 원', LX, 380, `600 64px ${MONO}`, C.text, a); flash(t, Ln('put', 1).t0 + .6, LX, 320, 420, 80); }
   dateRow(t, Ln('put', 2).t0, '2026.02.25', '기자회견 · 대금 포기, 소송 중단 제안', LX, 520, { ss: 26 });
   dateRow(t, Ln('put', 3).t0, '2026.12.09', '하이브 항소 · 항소심 첫 변론', LX, 700, { ss: 28 });
+  if (!on && t >= clipEnd('put') && clipEnd('put') > 0) docCard(t, clipEnd('put'), 700, 200, 1140, '풋옵션 소송 진행', '민희진 vs 하이브', [['2024.11', '민 전 대표 · 대금 청구 소송'], ['2026.02.12', '1심 · 민 전 대표 승소'], ['2026.02', '하이브 항소'], ['2026.12.09', '항소심 첫 변론', 1]]);
   if (!on && t < Ln('put', 2).t0) { const b = inA(t, S('put').t0); if (b > .01) { text('민희진', 1000, 520, `700 72px ${KR}`, C.text, b); text('vs', 1290, 515, `600 40px ${MONO}`, C.sec, b); text('하이브', 1390, 520, `700 72px ${KR}`, C.text, b); } }
 });
 sec('nyt', t => {
@@ -259,12 +284,13 @@ sec('react', t => {
 });
 sec('end', t => {
   const on = clipPanel(t);
-  const a = inA(t, S('end').t0); if (a > .01) { text('5', LX, 420, `600 200px ${MONO}`, C.sec, a); text('→', LX + 150, 400, `600 90px ${MONO}`, C.sec, a); text('2', LX + 300, 420, `600 200px ${MONO}`, C.acc, a); }
+  heading(t, S('end').t0, '2024.04 → 2026.12', LX, 200, 44);
+  if (!on && t < clipStart('end')) docCard(t, S('end').t0 + .2, 700, 220, 1140, '법원의 판단', '2년 8개월', [['전속계약', '유효 · 2025.10.30 확정'], ['풋옵션 1심', '민 전 대표 승소 · 항소심 중'], ['독자 활동', '금지 · 2025.03.21 가처분']]);
+  const a = inA(t, Ln('end', 1).t0); if (a > .01) { text('5', LX, 640, `600 200px ${MONO}`, C.sec, a); text('→', LX + 150, 620, `600 90px ${MONO}`, C.sec, a); text('2', LX + 300, 640, `600 200px ${MONO}`, C.acc, a); }
   if (!on) {
-    chip(t, Ln('end', 1).t0, '다니엘 손해배상 · 2027.01 변론 예정', 980, 260, { size: 30 });
-    chip(t, Ln('end', 1).t0 + .6, '풋옵션 · 항소심 진행 중', 980, 360, { size: 30 });
+    const t2 = Ln('end', 2).t0;
+    docCard(t, Math.max(clipEnd('end'), t2), 700, 220, 1140, '남은 재판', '2026.12 기준', [['다니엘 손해배상', '2027.01 변론 예정'], ['풋옵션', '항소심 진행 중'], ['주주 간 계약 해지 확인', '항소심 진행 중'], ['뉴진스', '? 명', 1]], { vx: 420 });
   }
-  heading(t, Ln('end', 2).t0, '여러분은', LX, 700, 60, C.acc); heading(t, Ln('end', 2).t0, '어떻게 생각하시나요?', LX, 780, 50, C.acc);
 });
 // ———————— 자막 ————————
 const FS = `700 36px ${KR}`, SUBS = [];
