@@ -1,0 +1,22 @@
+AI가 마시는 물 — 사용한 외부 자료와 라이선스
+
+[목소리]
+- 내레이션: autotube "3번 목소리" (Supertonic 3 TTS → Chatterbox 음색 변환, 채널 자체 파이프라인)
+
+[서체] (SIL Open Font License 1.1, npm @fontsource)
+- Noto Sans KR — Google
+- Inter — Rasmus Andersson
+- IBM Plex Mono — IBM
+
+[3D 소재] (CC0, Poly Haven)
+- photo_studio_loft_hall_2k.hdr — https://polyhaven.com/a/photo_studio_loft_hall
+- american_walnut_veneer (walnut_diff/nor/rough) — https://polyhaven.com/a/american_walnut_veneer
+
+[도구]
+- 렌더 도구·라이브러리: lemo-opuscar core (MIT), three.js (MIT)
+- 효과음: numpy/scipy로 직접 합성 (외부 음원 없음), 배경음악 없음
+
+[데이터] — 자세한 내용은 FACTS.md
+- Sam Altman, "The Gentle Singularity" (2025.06.10)
+- Li, Yang, Islam, Ren, "Making AI Less 'Thirsty'" (UC Riverside, 2023)
+- Google Environmental Report 2025 · 2026 (Axios 2026.06.30, RCR Wireless 2025.07.04 보도)
