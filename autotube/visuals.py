@@ -232,8 +232,23 @@ def _area(W, H):
     return 140, 150, W - 140, int(H * 0.78)
 
 
+def _photo_bg(title, W, H):
+    """카드 뒤에 깔 관련 사진 (어둡게, 살짝 흐리게)."""
+    info = commons_info(title)
+    raw = Image.open(io.BytesIO(_get(info["src"]).content)).convert("RGB")
+    s = max(W / raw.width, H / raw.height)
+    raw = raw.resize((int(raw.width * s) + 1, int(raw.height * s) + 1), Image.LANCZOS)
+    raw = raw.crop(((raw.width - W) // 2, (raw.height - H) // 2, (raw.width - W) // 2 + W, (raw.height - H) // 2 + H))
+    raw = raw.filter(ImageFilter.GaussianBlur(5))
+    return Image.blend(raw, Image.new("RGB", (W, H), (6, 8, 14)), 0.62), info
+
+
 def card_frame(spec, out_dir, idx, W, H):
-    img = _gradient(W, H)
+    bg_info = None
+    if spec.get("bg"):
+        img, bg_info = _photo_bg(spec["bg"], W, H)
+    else:
+        img = _gradient(W, H)
     d = ImageDraw.Draw(img)
     x0, y0, x1, y1 = _area(W, H)
     cw, ch = x1 - x0, y1 - y0
@@ -347,7 +362,8 @@ def card_frame(spec, out_dir, idx, W, H):
                 yy += int(fl.size * 1.4)
             yy += 18
     elif t == "big":  # 검은 화면 큰 글씨 (예: 37일)
-        img.paste((8, 8, 10), [0, 0, W, H])
+        if not bg_info:
+            img.paste((8, 8, 10), [0, 0, W, H])
         fb = font(int(spec.get("size", 190) * k))
         fs = font(int(50 * k))
         big = wrap(d, spec.get("big", ""), fb, cw)
@@ -365,7 +381,11 @@ def card_frame(spec, out_dir, idx, W, H):
         d.text((x1 - d.textlength(txt, font=fs), y1 + 14), txt, font=fs, fill=GREY)
     out = Path(out_dir) / f"card_{idx:03d}.png"
     img.save(out)
-    return {"path": str(out), "kind": "image", "zoom": 1.02, "id": f"card{idx}", "query": t, "credit": "", "url": ""}
+    m = {"path": str(out), "kind": "image", "zoom": 1.02, "id": f"card{idx}", "query": t, "credit": "", "url": ""}
+    if bg_info:
+        m.update({"zoom": 1.05, "credit": f"{bg_info['artist']} / {bg_info['license']}", "url": bg_info["page"],
+                  "source": "commons"})
+    return m
 
 
 def scene_visual(sc, out_dir, idx, W, H):

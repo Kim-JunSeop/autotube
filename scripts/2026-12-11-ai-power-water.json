@@ -46,7 +46,8 @@
       "card": {
         "type": "big",
         "big": "질문 1개 = 물 ?mL",
-        "size": 150
+        "size": 150,
+        "bg": "File:Data center cooling tower.jpg"
       }
     },
     {
@@ -65,7 +66,8 @@
           "UC리버사이드 연구 (2023)",
           "질문 20~50개 ≈ 500mL",
           "1개당 10~25mL"
-        ]
+        ],
+        "bg": "File:Data center cooling tower.jpg"
       }
     },
     {
@@ -119,7 +121,8 @@
             945
           ]
         ],
-        "note": "출처: 국제에너지기구(IEA) Energy and AI, 2025"
+        "note": "출처: 국제에너지기구(IEA) Energy and AI, 2025",
+        "bg": "File:BalticServers data center.jpg"
       },
       "date": "2024"
     },
@@ -131,7 +134,8 @@
       "card": {
         "type": "big",
         "big": "945 TWh",
-        "small": "2030년 전망 · 일본 한 해 전력 사용량과 비슷 (IEA)"
+        "small": "2030년 전망 · 일본 한 해 전력 사용량과 비슷 (IEA)",
+        "bg": "File:Google Mayes County P0004991a.jpg"
       },
       "date": "2030"
     },
@@ -147,7 +151,8 @@
           "데이터센터 전체: +17%",
           "AI 중심 데이터센터: +50%",
           "출처: IEA 「Key questions on energy and AI」 (2026)"
-        ]
+        ],
+        "bg": "File:Google Data Center, The Dalles.jpg"
       },
       "date": "2025"
     },
@@ -171,7 +176,8 @@
       "card": {
         "type": "big",
         "big": "0.34 Wh",
-        "small": "질문 1개 평균 · 오븐 1초 남짓 (오픈AI, 2025.06)"
+        "small": "질문 1개 평균 · 오븐 1초 남짓 (오픈AI, 2025.06)",
+        "bg": "File:NOIRLab HQ Server Racks (6V6A0402-CC).jpg"
       },
       "date": "2025.06"
     },
@@ -185,7 +191,8 @@
         "type": "big",
         "big": "1% 미만",
         "small": "모든 검색을 AI 질문으로 바꿔도 · 연 4 TWh 미만 (IEA, 2026)",
-        "size": 170
+        "size": 170,
+        "bg": "File:BalticServers data center.jpg"
       }
     },
     {
@@ -209,7 +216,8 @@
         "type": "big",
         "big": "70만 리터",
         "small": "초기 모델(GPT-3) 학습 냉각수 추정 · UC리버사이드 연구 (2023)",
-        "size": 170
+        "size": 170,
+        "bg": "File:NOIRLab HQ Server Racks (6V6A0402-CC).jpg"
       },
       "date": "2023"
     },
@@ -246,7 +254,8 @@
         "type": "big",
         "big": "전기 약 10% 절약",
         "small": "물 냉각 vs 공기 냉각 (구글 설명)",
-        "size": 150
+        "size": 150,
+        "bg": "File:CONCRETE WATER BASINS NEXT TO COOLING TOWER NO. 1 - NARA - 17498235.jpg"
       }
     },
     {
@@ -260,7 +269,8 @@
         "type": "big",
         "big": "109억 갤런",
         "small": "구글 2025년 물 소비 · 전년보다 34% 증가 (Axios, 2026.06)",
-        "size": 170
+        "size": 170,
+        "bg": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg"
       },
       "date": "2025"
     },
@@ -273,7 +283,8 @@
         "type": "big",
         "big": "수영장 1만 6천 개",
         "small": "109억 갤런 ≈ 4,100만 톤 · 올림픽 수영장 1개 2,500톤 기준 환산",
-        "size": 150
+        "size": 150,
+        "bg": "File:Data center roof.jpg"
       }
     },
     {
@@ -293,7 +304,8 @@
           "어디서: 서늘한 곳 vs 덥고 건조한 곳",
           "언제: 겨울 vs 여름",
           "어떤 모델: 2023년 초기 모델 vs 최신 모델"
-        ]
+        ],
+        "bg": "File:Google Data Center, The Dalles.jpg"
       }
     },
     {
@@ -318,7 +330,8 @@
         "type": "big",
         "big": "하루 30만 갤런",
         "small": "중간 규모 데이터센터 하루 물 사용 ≈ 미국 1,000가구",
-        "size": 160
+        "size": 160,
+        "bg": "File:Google Mayes County P0004991a.jpg"
       }
     },
     {
@@ -331,7 +344,8 @@
         "type": "big",
         "big": "잔디 물의 1% 미만",
         "small": "미국 데이터센터 물 사용 · 구글 주장",
-        "size": 150
+        "size": 150,
+        "bg": "File:Google Data Center, The Dalles.jpg"
       }
     },
     {
@@ -355,7 +369,8 @@
       "chapter": "결론",
       "card": {
         "type": "big",
-        "big": "결론"
+        "big": "결론",
+        "bg": "File:Data center cooling tower.jpg"
       }
     },
     {
@@ -367,7 +382,8 @@
         "type": "big",
         "big": "다음 이야기",
         "small": "130년 전, 전차가 하늘의 물기를 빨아먹는다는 소문",
-        "size": 150
+        "size": 150,
+        "bg": "File:보신각과 전차.jpg"
       }
     }
   ],
@@ -383,7 +399,8 @@
         "card": {
           "type": "big",
           "big": "질문 1개 = 물 ?",
-          "size": 150
+          "size": 150,
+          "bg": "File:Data center cooling tower.jpg"
         }
       },
       {
@@ -402,7 +419,8 @@
             "UC리버사이드 연구 (2023)",
             "질문 20~50개 ≈ 500mL",
             "1개당 10~25mL"
-          ]
+          ],
+          "bg": "File:Data center cooling tower.jpg"
         }
       },
       {
@@ -424,7 +442,8 @@
           "type": "big",
           "big": "109억 갤런",
           "small": "구글 2025년 물 소비 (+34%)",
-          "size": 150
+          "size": 150,
+          "bg": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg"
         },
         "date": "2025"
       },
@@ -437,7 +456,8 @@
           "type": "big",
           "big": "945 TWh",
           "small": "2030년 전망 (IEA)",
-          "size": 150
+          "size": 150,
+          "bg": "File:Google Mayes County P0004991a.jpg"
         },
         "date": "2030"
       },
@@ -449,7 +469,8 @@
         "card": {
           "type": "big",
           "big": "어디서?",
-          "size": 170
+          "size": 170,
+          "bg": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg"
         }
       }
     ]

@@ -154,6 +154,7 @@ jobs:
           git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"
           git add -A && git commit -qm "render ${{ github.run_id }}" --allow-empty
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" produce-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/results/${{ github.run_id }}
 
   upload:
     if: inputs.mode == 'upload'
