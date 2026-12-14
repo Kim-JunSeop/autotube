@@ -1,0 +1,27 @@
+{
+  "channel": {
+    "description": "Welcome to Weird Rule Town, where every town has one strange rule and someone always finds the loophole.\n\nShort animated stories with weird rules, funny twists and surprise endings. New shorts all the time.\n\nSubscribe so you never miss a new rule!",
+    "keywords": ["weird rule town", "in this town", "weird rules", "story shorts", "animated story", "animated shorts",
+                 "funny animation", "funny shorts", "short stories", "storytime", "plot twist", "loophole",
+                 "3d animation", "cartoon shorts", "funny cartoon", "comedy shorts", "town stories",
+                 "what if", "twist ending", "story animation", "christmas story", "santa"],
+    "defaultLanguage": "en"
+  },
+  "popular_uploads_first": true,
+  "videos": {
+    "gVUfw4geeFg": {
+      "categoryId": "24",
+      "defaultLanguage": "en",
+      "tags": ["christmas", "santa", "naughty list", "in this town", "christmas story", "animation", "shorts",
+               "weird rule town", "santa naughty list", "christmas shorts", "christmas animation", "funny christmas",
+               "christmas cookies", "north pole", "christmas elf", "santa's workshop", "loophole", "plot twist",
+               "story shorts", "animated story", "funny animation", "weird rules", "christmas eve", "naughty or nice"],
+      "localizations": {
+        "ko": {
+          "title": "산타의 나쁜 아이 명단에 오르면 바닥으로 빠지는 마을 🎄 #shorts",
+          "description": "이 마을에서는 산타의 나쁜 아이 명단에 오르면 바닥으로 가라앉아요. 여동생 쿠키 12개를 다 먹은 레오, 과연 빠져나갈 구멍을 찾을 수 있을까요? 🎅\n\n#shorts #christmas #santa #inthistown"
+        }
+      }
+    }
+  }
+}

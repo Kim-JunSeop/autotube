@@ -1,0 +1,44 @@
+name: channel-tune
+# 채널 설명·키워드·홈 섹션, 영상 태그·다국어 제목을 tools/channel_configs/<config>.json대로 맞춥니다.
+# mode=inspect 는 지금 상태만 출력(아무것도 안 바꿈), mode=apply 는 실제로 바꿈.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "토큰 채널 (kids / news / short / free / shortflix)"
+        required: true
+      config:
+        description: "tools/channel_configs/ 안 파일 이름 (예: kids.json)"
+        required: true
+      mode:
+        description: "inspect 또는 apply"
+        default: "inspect"
+permissions:
+  contents: read
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tune
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
+          CHANNEL: ${{ inputs.channel }}
+          CONFIG: ${{ inputs.config }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$CONFIG" in *[!A-Za-z0-9._-]*|"") echo "bad config name"; exit 1;; esac
+          if [ "$MODE" = "apply" ]; then A=--apply; else A=; fi
+          python tools/channel_tune.py "tools/channel_configs/$CONFIG" --channel "$CHANNEL" $A
