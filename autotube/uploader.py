@@ -50,7 +50,7 @@ def _fit_tags(tags, limit=450):
 
 
 def upload(video_path, thumb_path, title, description, tags, category_id, made_for_kids, privacy, channel=None,
-           publish_at=None):
+           publish_at=None, language="ko"):
     """publish_at(UTC, 예: 2026-12-08T00:00:00Z)이 있으면 비공개로 올린 뒤 그 시각에 유튜브가 자동 공개합니다."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
@@ -62,8 +62,8 @@ def upload(video_path, thumb_path, title, description, tags, category_id, made_f
             "description": re.sub(r"[<>]", "", description)[:4900],
             "tags": _fit_tags(tags),
             "categoryId": category_id,
-            "defaultLanguage": "ko",
-            "defaultAudioLanguage": "ko",
+            "defaultLanguage": language or "ko",          # 영어 채널(Weird Rule Town)은 meta.json에 "language": "en"
+            "defaultAudioLanguage": language or "ko",
         },
         "status": {
             "privacyStatus": "private" if publish_at else privacy,

@@ -29,7 +29,8 @@ for m in json.loads((d / "meta.json").read_text(encoding="utf-8")):
         desc = html.unescape(m["description"])
         desc = re.sub(r"(Unknown author\s*)+", "Unknown author ", desc)
         vid = uploader.upload(str(d / m["file"]), thumb, m["title"], desc, m["tags"], m["category"],
-                              m["made_for_kids"], privacy, m["channel"], publish_at=publish_at)
+                              m["made_for_kids"], privacy, m["channel"], publish_at=publish_at,
+                              language=m.get("language", "ko"))
         log(f"OK {m['file']} https://youtu.be/{vid} ({local:%m월 %d일 %H:%M} 공개 예약)" if local else
             f"OK {m['file']} https://youtu.be/{vid} ({privacy})")
     except Exception as e:  # noqa: BLE001
