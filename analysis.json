@@ -1,0 +1,56 @@
+{
+  "gVUfw4geeFg": {
+    "video": {
+      "title": "Santa's Naughty List Makes Kids Sink Into the Floor 🎄 #shorts",
+      "description": "In this town, if your name is on Santa's naughty list, you sink into the floor. Leo ate all twelve of his sister's cookies… but he found the loophole. 🎅\n\n#shorts #christmas #santa #inthistown",
+      "tags": [
+        "animation",
+        "christmas",
+        "christmas story",
+        "in this town",
+        "naughty list",
+        "santa",
+        "shorts"
+      ],
+      "publishedAt": "2026-12-14T12:06:13Z",
+      "categoryId": "24",
+      "defaultAudioLanguage": "ko",
+      "channelTitle": "kids",
+      "duration": "PT48S",
+      "stats": {
+        "viewCount": "0",
+        "likeCount": "0",
+        "dislikeCount": "0",
+        "favoriteCount": "0",
+        "commentCount": "0"
+      },
+      "madeForKids": false,
+      "containsSyntheticMedia": null
+    },
+    "captions": [
+      "<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/captions?part=snippet&videoId=gVUfw4geeFg&alt=json returned \"Request had insufficient authentication scopes.\". Details: \"[{'mes"
+    ],
+    "channel": {
+      "title": "kids",
+      "description": "",
+      "publishedAt": "2026-12-07T06:25:15.501003Z",
+      "stats": {
+        "viewCount": "1",
+        "subscriberCount": "0",
+        "hiddenSubscriberCount": false,
+        "videoCount": "1"
+      },
+      "keywords": null
+    },
+    "recent": [
+      {
+        "title": "Santa's Naughty List Makes Kids Sink Into the Floor 🎄 #shorts",
+        "publishedAt": "2026-12-14T12:06:13Z",
+        "duration": "PT48S",
+        "views": "0",
+        "likes": "0",
+        "comments": "0"
+      }
+    ]
+  }
+}
