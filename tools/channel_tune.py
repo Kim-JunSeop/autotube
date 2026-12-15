@@ -98,8 +98,18 @@ def main():
             print("FAIL channel update:", str(e)[:400])
 
     if cfg.get("popular_uploads_first") and secs is not None:
-        if any(s["snippet"]["type"] == "popularUploads" for s in secs):
+        # the API reports the type in lower case ("popularuploads"), so compare without case
+        pops = sorted((s for s in secs if s["snippet"]["type"].lower() == "popularuploads"),
+                      key=lambda s: s["snippet"].get("position", 0))
+        if pops:
             print("OK popularUploads section already there")
+            for extra in pops[1:]:  # an earlier run added a second one: keep the top one only
+                try:
+                    yt.channelSections().delete(id=extra["id"]).execute()
+                    print("OK removed duplicate popularUploads section at position",
+                          extra["snippet"].get("position"))
+                except Exception as e:  # noqa: BLE001
+                    print("FAIL removing duplicate section:", str(e)[:400])
         else:
             try:
                 yt.channelSections().insert(part="snippet", body={"snippet": {
