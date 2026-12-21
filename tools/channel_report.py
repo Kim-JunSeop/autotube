@@ -22,6 +22,19 @@ def analytics(channel):
     return build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
 
 
+def _err(e):
+    """HttpError면 이유(권한 범위 부족·API 꺼짐 등)까지 남긴다."""
+    c = getattr(e, "content", None)
+    if c:
+        try:
+            j = json.loads(c)["error"]
+            return {"code": j.get("code"), "message": j.get("message", "")[:500],
+                    "reason": [x.get("reason") for x in j.get("errors", [])]}
+        except Exception:  # noqa: BLE001
+            return str(c)[:800]
+    return str(e)[:800]
+
+
 def one(channel):
     yt = _client(channel)
     ch = yt.channels().list(part="snippet,statistics,contentDetails,status", mine=True).execute()["items"][0]
@@ -49,23 +62,41 @@ def one(channel):
                        "handle": ch["snippet"].get("customUrl"), "stats": ch["statistics"],
                        "madeForKids": ch.get("status", {}).get("madeForKids")},
            "videos": vids}
+    def q_(name, **kw):
+        try:
+            out[name] = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end, **kw).execute()
+        except Exception as e:  # noqa: BLE001
+            out.setdefault("analytics_errors", {})[name] = _err(e)
     try:
         ya = analytics(channel)
         end = dt.date.today().isoformat()
         start = (dt.date.today() - dt.timedelta(days=120)).isoformat()
-        q = dict(ids="channel==MINE", startDate=start, endDate=end)
-        out["analytics_videos"] = ya.reports().query(
-            **q, dimensions="video", sort="-views", maxResults=200,
-            metrics="views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,likes"
-        ).execute()
-        out["analytics_traffic"] = ya.reports().query(
-            **q, dimensions="insightTrafficSourceType", metrics="views,estimatedMinutesWatched").execute()
-        out["analytics_country"] = ya.reports().query(
-            **q, dimensions="country", metrics="views", sort="-views", maxResults=10).execute()
-        out["analytics_shorts_vs_long"] = ya.reports().query(
-            **q, dimensions="creatorContentType", metrics="views,averageViewPercentage").execute()
+        q_("analytics_videos", dimensions="video", sort="-views", maxResults=200,
+           metrics="views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,"
+                   "subscribersGained,likes,shares")
+        q_("analytics_traffic", dimensions="insightTrafficSourceType", metrics="views,estimatedMinutesWatched")
+        q_("analytics_country", dimensions="country", metrics="views", sort="-views", maxResults=10)
+        q_("analytics_age_gender", dimensions="ageGroup,gender", metrics="viewerPercentage")
+        q_("analytics_device", dimensions="deviceType", metrics="views")
+        q_("analytics_shorts_vs_long", dimensions="creatorContentType", metrics="views,averageViewPercentage")
+        q_("analytics_daily", dimensions="day,video", metrics="views", sort="day", maxResults=200)
+        # 영상별: 유입 경로와 시청 지속 곡선(쇼츠 피드에 떴는지, 어디서 넘기는지)
+        per = {}
+        for v in sorted(vids, key=lambda v: v["published"])[-15:]:
+            f = f"video=={v['id']}"
+            d = {}
+            for name, kw in [("traffic", dict(dimensions="insightTrafficSourceType", metrics="views")),
+                             ("retention", dict(dimensions="elapsedVideoTimeRatio",
+                                                metrics="audienceWatchRatio,relativeRetentionPerformance"))]:
+                try:
+                    d[name] = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end,
+                                                 filters=f, **kw).execute().get("rows")
+                except Exception as e:  # noqa: BLE001
+                    d[name + "_error"] = _err(e)
+            per[v["id"]] = d
+        out["analytics_per_video"] = per
     except Exception as e:  # noqa: BLE001
-        out["analytics_error"] = str(e)[:300]
+        out["analytics_error"] = _err(e)
     return out
 
 
