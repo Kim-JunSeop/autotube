@@ -74,6 +74,9 @@ def one(channel):
         q_("analytics_videos", dimensions="video", sort="-views", maxResults=200,
            metrics="views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,"
                    "subscribersGained,likes,shares")
+        if "analytics_videos" not in out:   # engagedViews·shares를 못 받는 경우 기본 지표로 다시
+            q_("analytics_videos", dimensions="video", sort="-views", maxResults=200,
+               metrics="views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,likes")
         q_("analytics_traffic", dimensions="insightTrafficSourceType", metrics="views,estimatedMinutesWatched")
         q_("analytics_country", dimensions="country", metrics="views", sort="-views", maxResults=10)
         q_("analytics_age_gender", dimensions="ageGroup,gender", metrics="viewerPercentage")
