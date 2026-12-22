@@ -57,7 +57,11 @@ def one(channel):
                          "lang": s.get("defaultLanguage"), "audio": s.get("defaultAudioLanguage"),
                          "cat": s.get("categoryId"), "kids": v["status"].get("madeForKids"),
                          "privacy": v["status"].get("privacyStatus"), "tags": len(s.get("tags", [])),
-                         "desc_len": len(s.get("description", ""))})
+                         "desc_len": len(s.get("description", "")),
+                         "region": v["contentDetails"].get("regionRestriction"),
+                         "rating": v["contentDetails"].get("contentRating"),
+                         "upload": v["status"].get("uploadStatus"), "reject": v["status"].get("rejectionReason"),
+                         "embeddable": v["status"].get("embeddable")})
     out = {"channel": {"id": ch["id"], "title": ch["snippet"]["title"], "created": ch["snippet"]["publishedAt"],
                        "handle": ch["snippet"].get("customUrl"), "stats": ch["statistics"],
                        "madeForKids": ch.get("status", {}).get("madeForKids")},
