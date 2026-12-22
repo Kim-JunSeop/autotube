@@ -14,6 +14,10 @@ on:
         description: "private(예약 취소) / public(공개로 되돌리기)"
         required: false
         default: "private"
+      publish:
+        description: "공개 예약(한국 시각, ids 순서대로 공백 구분, 예: 2026-12-23T18:45 2026-12-24T18:45). 비우면 예약 안 함"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -38,6 +42,7 @@ jobs:
           YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
           YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
           PRIVACY: ${{ inputs.privacy }}
+          PUBLISH: ${{ inputs.publish }}
           YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
           CH: ${{ inputs.channel }}
           IDS: ${{ inputs.ids }}
