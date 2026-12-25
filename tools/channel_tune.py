@@ -75,6 +75,7 @@ def main():
         s = v[0]["snippet"]
         print("== video", vid, "|", s["title"], "| cat", s.get("categoryId"), "| lang", s.get("defaultLanguage"),
               "| tags", len(s.get("tags", [])), "| madeForKids", v[0]["status"].get("madeForKids"),
+              "| privacy", v[0]["status"].get("privacyStatus"), "| publishAt", v[0]["status"].get("publishAt"),
               "| localizations", list((v[0].get("localizations") or {}).keys()))
 
     if not a.apply:
