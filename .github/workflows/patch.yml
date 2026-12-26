@@ -1,9 +1,10 @@
-name: wrt-render
+name: wrt-patch
 on:
   push:
-    branches: ["wrt/render"]
+    branches: ["wrt/patch"]
 permissions:
   contents: write
+  actions: read
 env:
   PYTHONHASHSEED: "0"
   ENG: 709befbdfc002d8065014fffa1e86fe174f5b930
@@ -22,7 +23,7 @@ jobs:
           mkdir -p bounce/clips && cp -r ../job/clips/* bounce/clips/
           rm -rf .git && tar cf ../eng.tar .
       - id: p
-        run: cd eng && python ../job/job.py plan | grep ^matrix= >> $GITHUB_OUTPUT
+        run: cat job/matrix.txt >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
         with: {name: eng, path: eng.tar, retention-days: 3}
   render:
@@ -64,12 +65,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - uses: actions/download-artifact@v4
+        with: {path: parts, pattern: "part-*", run-id: 51907040479, github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
         with: {path: parts}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           mkdir -p eng out && tar xf parts/eng/eng.tar -C eng && pip install -q numpy scipy pillow opencv-python-headless soundfile
           for f in parts/part-*/part.tar; do tar xf $f -C eng/bounce/clips; done
           cd eng && bash ../job/finish.sh ../out
-          cd ../out && git init -q -b wrt-render-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          cd ../out && git init -q -b wrt-patch-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
           git add -A && git commit -qm "wrt render" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-render-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-patch-out
