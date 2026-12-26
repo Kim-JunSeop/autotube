@@ -229,8 +229,8 @@
      "do": "pose",
      "at": "w2",
      "pose": {
-      "rarm.swing": 116,
-      "rarm.twist": 36,
+      "rarm.swing": 108,
+      "rarm.twist": 10,
       "head.nod": -10
      },
      "keep": true
@@ -240,8 +240,8 @@
      "do": "pose",
      "at": "w5",
      "pose": {
-      "rarm.swing": 128,
-      "rarm.twist": 36,
+      "rarm.swing": 122,
+      "rarm.twist": 14,
       "head.nod": -20
      },
      "keep": true
@@ -251,8 +251,8 @@
      "do": "pose",
      "at": "w7",
      "pose": {
-      "rarm.swing": 116,
-      "rarm.twist": 36,
+      "rarm.swing": 108,
+      "rarm.twist": 10,
       "head.nod": -10
      },
      "keep": true
@@ -1528,8 +1528,8 @@
      "do": "pose",
      "at": "w5",
      "pose": {
-      "rarm.swing": 116,
-      "rarm.twist": 36,
+      "rarm.swing": 108,
+      "rarm.twist": 10,
       "head.nod": -10
      },
      "keep": true
@@ -1539,8 +1539,8 @@
      "do": "pose",
      "at": "w7",
      "pose": {
-      "rarm.swing": 128,
-      "rarm.twist": 36,
+      "rarm.swing": 122,
+      "rarm.twist": 14,
       "head.nod": -20
      },
      "keep": true

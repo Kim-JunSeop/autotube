@@ -589,7 +589,8 @@
      "name": "breakfast",
      "on": "dining_table",
      "x": 1.5,
-     "y": -4.4
+     "y": -4.2,
+     "scale": 1.5
     }
    ],
    "do": [
@@ -619,14 +620,8 @@
      "size": "medium",
      "height": "chest",
      "az": 0,
-     "at": 0
-    },
-    {
-     "on": "prop:breakfast",
-     "size": "medium",
-     "height": "chest",
-     "az": 0,
-     "at": "w2"
+     "at": 0,
+     "punch": "w2"
     }
    ],
    "text": "Never skip breakfast.",
