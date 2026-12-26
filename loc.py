@@ -1,0 +1,10 @@
+import json,sys; sys.path.insert(0,'/home/claude/wrt'); from up import *
+u=json.load(open('/home/claude/wrt/up.json'))
+os.chdir('/home/claude/autotube'); print(sh('git checkout -q -B wrt/tune && git config user.name Claude && git config user.email noreply@anthropic.com; pwd'))
+json.dump({"videos":{u[n]['id']:{"localizations":{"ko":{"title":kt,"description":kd}}} for b,n,at,ti,de,tg,kt,kd in V}},open('tools/channel_configs/kids-2026-12-26.json','w'),ensure_ascii=False,indent=2)
+json.dump({"videos":{"X7UsLMSckcw":{},"CaQHsdXvR1I":{}}},open('tools/channel_configs/check-fc.json','w'))
+print(sh('git add tools/channel_configs && git commit -qm "WRT 3 shorts: Korean titles" && git push -qf origin wrt/tune 2>&1 | tail -1'))
+def show(l): print('\n'.join(x[29:] for x in l.split('\n') if '== video' in x or 'nothing changed' in x or 'rror' in x or ' ok' in x.lower()))
+i,c,l=run('channel-tune.yml',dict(channel='kids',config='kids-2026-12-26.json',mode='apply'),'wrt/tune'); print(i,c); show(l)
+i,c,l=run('channel-tune.yml',dict(channel='kids',config='kids-2026-12-26.json',mode='inspect'),'wrt/tune'); print(i,c); show(l)
+i,c,l=run('channel-tune.yml',dict(channel='news',config='check-fc.json',mode='inspect'),'wrt/tune'); print(i,c); show(l)

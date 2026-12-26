@@ -1,0 +1,3 @@
+cd /home/claude/town-story-engine && git add -N . && git diff --binary -- . ':!bounce/clips' > /home/claude/wrt/patch/engine.patch
+cd /home/claude/wrtgit && git checkout -q -B wrt/render && rm -rf clips patch .github job.* finish.sh && mkdir -p .github/workflows && cp /home/claude/wrt/render.yml .github/workflows/ && cp -r /home/claude/wrt/{clips,patch,job.py,finish.sh,job.json} . && git add -A && git commit -qm "$1" && git push -qf origin wrt/render 2>&1 | grep -i error
+sleep 12; gh api "repos/Kim-JunSeop/autotube/actions/runs?branch=wrt/render&per_page=1" -q '.workflow_runs[0]|"\(.id) \(.status)"'

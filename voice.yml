@@ -1,0 +1,61 @@
+name: wrt-voice
+on:
+  push:
+    branches: ["wrt/voice"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: job}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          git clone -q https://github.com/CocajolaOffical/town-story-engine eng
+          cd eng && git checkout -q 709befbdfc002d8065014fffa1e86fe174f5b930 && git apply ../job/patch/engine.patch
+          pip install -q -r requirements.txt
+          echo '{"voice":{"provider":"edge","speed":1.0,"edge_voice":"en-US-AndrewNeural"}}' > settings.json
+          mkdir -p bounce/clips ../out
+          for n in growl slushy next_year; do
+            cp -r ../job/clips/$n bounce/clips/$n
+            python make_video.py voice $n --target 999 2>&1 | tee ../out/$n.log
+            mkdir -p ../out/$n/audio && cp bounce/clips/$n/timings.json ../out/$n/ && cp bounce/clips/$n/audio/vo.wav bounce/clips/$n/audio/vo_raw.* ../out/$n/audio/
+          done
+      - run: |
+          cd out && git init -q -b wrt-voice-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          git add -A && git commit -qm voice
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-voice-out
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: job}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          nproc; free -g
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg xvfb libegl1 libgl1 libglx-mesa0 libgl1-mesa-dri libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1
+          curl -sL https://download.blender.org/release/ | grep -o 'Blender5[^/"]*' | sort -uV | tail -3
+          V=$(curl -sL https://download.blender.org/release/Blender5.3/ | grep -o 'blender-5.3[.0-9]*-linux-x64.tar.xz' | sort -uV | tail -1); echo $V
+          curl -sL https://download.blender.org/release/Blender5.3/$V | tar xJ && mv blender-5.3* blender
+      - run: |
+          export PYTHONHASHSEED=0 BLENDER=$PWD/blender/blender
+          git clone -q https://github.com/CocajolaOffical/town-story-engine eng
+          cd eng && git checkout -q 709befbdfc002d8065014fffa1e86fe174f5b930 && git apply ../job/patch/engine.patch
+          pip install -q -r requirements.txt
+          mkdir -p bounce/clips/demo && cp examples/demo/* bounce/clips/demo/
+          python make_video.py new demo
+          cd bounce/clips/demo
+          for q in "540x960 8 preview" "1080x1920 24 final"; do set -- $q
+            time SEG=0 xvfb-run -a python ../../run.py story.py --fps 24 --res $1 --samples $2 --quality $3 --sheet-only --frames 20-22 --out /tmp/$3 || true
+          done
+          mkdir -p ../../../../out && cp /tmp/*/frames/*.png ../../../../out/ 2>/dev/null; cd ../../../../out
+          for d in preview final; do mkdir -p $d; cp /tmp/$d/frames/*.png $d/ || true; done; rm -f *.png
+          git init -q -b wrt-bench-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          git add -A && git commit -qm bench --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-bench-out

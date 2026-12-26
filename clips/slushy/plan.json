@@ -1,0 +1,2239 @@
+{
+ "cast": {
+  "mia": "mia",
+  "jax": "jax",
+  "tess": "tess",
+  "ben": "ben",
+  "kai": "kai",
+  "rosa": "rosa",
+  "leo": "red",
+  "doc": "doctor",
+  "dad": "dad",
+  "milo": "milo"
+ },
+ "beats": [
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -9.5,
+     -1.8,
+     -90
+    ],
+    "mia": [
+     0.2,
+     1.6,
+     0
+    ],
+    "tess": [
+     5.4,
+     1.0,
+     10
+    ],
+    "ben": [
+     -5.2,
+     1.8,
+     -15
+    ],
+    "kai": [
+     9.6,
+     -4.6,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "jax",
+     "do": "slide",
+     "at": 0,
+     "dist": 12.2,
+     "dur": 1.5
+    },
+    {
+     "who": "mia",
+     "do": "shock",
+     "at": 0.15
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": "w4",
+     "turn": 35
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": "w5",
+     "turn": -35
+    }
+   ],
+   "sfx": [
+    [
+     "freeze",
+     0,
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "move": "hold"
+    },
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": "w4"
+    }
+   ],
+   "text": "Only one kid here is still moving.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     1.5,
+     0
+    ],
+    "rosa": [
+     4.4,
+     0,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "rarm.swing": 108,
+      "rarm.twist": 10,
+      "head.nod": -10
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "rarm.swing": 122,
+      "rarm.twist": 14,
+      "head.nod": -20
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "rarm.swing": 108,
+      "rarm.twist": 10,
+      "head.nod": -10
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w8",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "freeze",
+     "at": "w10"
+    },
+    {
+     "who": "rosa",
+     "do": "shock",
+     "at": "w10+0.15"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 12,
+     "at": 0
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "at": "w5"
+    },
+    {
+     "on": [
+      "leo",
+      "rosa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 5,
+     "at": "w9",
+     "punch": "w10"
+    }
+   ],
+   "text": "In this town, drink a slushy too fast, and you freeze solid.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -9.2,
+     0.5,
+     -90
+    ],
+    "tess": [
+     -4.4,
+     0.5,
+     -90
+    ],
+    "ben": [
+     0.4,
+     0.5,
+     -90
+    ],
+    "kai": [
+     5.2,
+     0.5,
+     -90
+    ],
+    "milo": [
+     10,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "jax",
+     "do": "topple",
+     "at": "w1",
+     "side": 1,
+     "dur": 0.55
+    },
+    {
+     "who": "tess",
+     "do": "topple",
+     "at": "w4",
+     "side": 1,
+     "dur": 0.42
+    },
+    {
+     "who": "ben",
+     "do": "topple",
+     "at": "w5+0.15",
+     "side": 1,
+     "dur": 0.42
+    },
+    {
+     "who": "kai",
+     "do": "topple",
+     "at": "w6+0.2",
+     "side": 1,
+     "dur": 0.42
+    },
+    {
+     "who": "milo",
+     "do": "topple",
+     "at": "w7+0.25",
+     "side": 1,
+     "dur": 0.42
+    }
+   ],
+   "contacts": [
+    [
+     "jax",
+     "tess",
+     0,
+     "end"
+    ],
+    [
+     "tess",
+     "ben",
+     0,
+     "end"
+    ],
+    [
+     "ben",
+     "kai",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "milo",
+     0,
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "on": "jax",
+     "size": "wide",
+     "height": "chest",
+     "az": -62,
+     "at": 0,
+     "world_az": false
+    },
+    {
+     "on": "ben",
+     "size": "wide",
+     "height": "chest",
+     "az": -50,
+     "at": "w4",
+     "move": "hold"
+    }
+   ],
+   "text": "Then Jax tipped over. And everybody else went with him.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "doctor_office",
+   "place": {
+    "leo": [
+     -2.2,
+     0,
+     0
+    ],
+    "doc": [
+     2.4,
+     0.4,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true,
+     "until": "w6"
+    },
+    {
+     "who": "doc",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      -2.2,
+      0
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w6+0.2"
+    },
+    {
+     "who": "doc",
+     "do": "face",
+     "at": "w6",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "doc"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 8,
+     "at": "w5",
+     "punch": "w6"
+    }
+   ],
+   "text": "The cure is simple. You have to laugh.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -4.3,
+     -0.5,
+     -10
+    ],
+    "tess": [
+     4.3,
+     -0.5,
+     10
+    ],
+    "ben": [
+     -10.2,
+     -2,
+     -15
+    ],
+    "kai": [
+     10.2,
+     -2,
+     15
+    ],
+    "mia": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "at": "w6",
+     "xy": [
+      0,
+      9
+     ],
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "jax",
+      "tess"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.5
+    }
+   ],
+   "text": "But the only one left was Mia.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -4.3,
+     -0.5,
+     -10
+    ],
+    "tess": [
+     4.3,
+     -0.5,
+     10
+    ],
+    "ben": [
+     -10.2,
+     -2,
+     -15
+    ],
+    "kai": [
+     10.2,
+     -2,
+     15
+    ],
+    "mia": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w3",
+     "pose": "shrug",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "at": 0
+    }
+   ],
+   "text": "And Mia was never funny.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -4.3,
+     -0.5,
+     -10
+    ],
+    "tess": [
+     4.3,
+     -0.5,
+     10
+    ],
+    "ben": [
+     -10.2,
+     -2,
+     -15
+    ],
+    "kai": [
+     10.2,
+     -2,
+     15
+    ],
+    "mia": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": 0,
+     "pose": "flex_r"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w2",
+     "pose": "flex_l"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w4+0.1",
+     "pose": "shrug",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "jax",
+      "tess"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "at": 0
+    },
+    {
+     "on": [
+      "jax",
+      "tess"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w4"
+    }
+   ],
+   "text": "She tried a dance. Nothing.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -4.3,
+     -0.5,
+     -10
+    ],
+    "tess": [
+     4.3,
+     -0.5,
+     10
+    ],
+    "ben": [
+     -10.2,
+     -2,
+     -15
+    ],
+    "kai": [
+     10.2,
+     -2,
+     15
+    ],
+    "mia": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": 0,
+     "pose": "shrug",
+     "face": "talk"
+    },
+    {
+     "who": "mia",
+     "do": "wave",
+     "at": "w2",
+     "face": "grin"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w4+0.1",
+     "pose": "facepalm",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "at": 0
+    },
+    {
+     "on": [
+      "jax",
+      "mia",
+      "tess"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w4"
+    }
+   ],
+   "text": "She tried a joke. Nothing.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -4.3,
+     -0.5,
+     -10
+    ],
+    "tess": [
+     4.3,
+     -0.5,
+     10
+    ],
+    "ben": [
+     -10.2,
+     -2,
+     -15
+    ],
+    "kai": [
+     10.2,
+     -2,
+     15
+    ],
+    "mia": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mia",
+     "do": "hold",
+     "at": "w2",
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "rarm.swing": 108,
+      "rarm.twist": 10,
+      "head.nod": -10
+     },
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "rarm.swing": 122,
+      "rarm.twist": 14,
+      "head.nod": -20
+     },
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w8",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "at": 0
+    },
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "at": "w5",
+     "punch": "w8"
+    }
+   ],
+   "text": "She got so nervous, she drank a slushy. Fast.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -4.3,
+     -0.5,
+     -10
+    ],
+    "tess": [
+     4.3,
+     -0.5,
+     10
+    ],
+    "ben": [
+     -10.2,
+     -2,
+     -15
+    ],
+    "kai": [
+     10.2,
+     -2,
+     15
+    ],
+    "mia": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "larm.swing": 175,
+      "larm.raise": -30,
+      "rarm.raise": 85,
+      "rarm.swing": 20,
+      "head.tilt": 24,
+      "torso.roll": 10,
+      "lleg.raise": 28,
+      "lleg.swing": 20
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "freeze",
+     "at": "w2+0.25"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "punch": "w2"
+    },
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 14,
+     "at": "w6"
+    }
+   ],
+   "text": "And she froze in the silliest pose ever.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -4.3,
+     -0.5,
+     -10
+    ],
+    "tess": [
+     4.3,
+     -0.5,
+     10
+    ],
+    "ben": [
+     -10.2,
+     -2,
+     -15
+    ],
+    "kai": [
+     10.2,
+     -2,
+     15
+    ],
+    "mia": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true,
+     "until": "w3"
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95,
+      "larm.swing": 120,
+      "larm.raise": 25,
+      "head.nod": -8,
+      "torso.pitch": -5
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true,
+     "until": "w5"
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 110,
+      "larm.raise": 60,
+      "head.tilt": 14,
+      "torso.roll": 6
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true,
+     "until": "w6"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "slushy",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6,
+      "head.nod": -14,
+      "larm.swing": 20
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true,
+     "until": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 175,
+      "larm.raise": -30,
+      "rarm.raise": 85,
+      "rarm.swing": 20,
+      "head.tilt": 24,
+      "torso.roll": 10,
+      "lleg.raise": 28,
+      "lleg.swing": 20
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "jax",
+     "do": "hop",
+     "at": "w3+0.1"
+    },
+    {
+     "who": "tess",
+     "do": "hop",
+     "at": "w5+0.1"
+    },
+    {
+     "who": "ben",
+     "do": "hop",
+     "at": "w6+0.1"
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": "w6+0.15"
+    }
+   ],
+   "shots": [
+    {
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": 5,
+     "at": 0,
+     "punch": "w3"
+    },
+    {
+     "on": [
+      "mia",
+      "jax",
+      "tess"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w4"
+    }
+   ],
+   "text": "One frozen kid giggled. Then everybody laughed.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "jax": [
+     -4.3,
+     -0.5,
+     -10
+    ],
+    "tess": [
+     4.3,
+     -0.5,
+     10
+    ],
+    "ben": [
+     -10.2,
+     -2,
+     -15
+    ],
+    "kai": [
+     10.2,
+     -2,
+     15
+    ],
+    "mia": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 175,
+      "larm.raise": -30,
+      "rarm.raise": 85,
+      "rarm.swing": 20,
+      "head.tilt": 24,
+      "torso.roll": 10,
+      "lleg.raise": 28,
+      "lleg.swing": 20
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "jax",
+     "do": "hop",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "tess",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": "w3",
+     "turn": -40
+    },
+    {
+     "who": "tess",
+     "do": "look",
+     "at": "w3",
+     "turn": 40
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "jax",
+      "tess"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "at": 0
+    },
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "at": "w3",
+     "punch": "w4"
+    }
+   ],
+   "text": "Everyone was free. Except Mia.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "mia": [
+     0,
+     2.5,
+     0
+    ],
+    "dad": [
+     -4.6,
+     1.2,
+     -15
+    ],
+    "doc": [
+     4.6,
+     1.2,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 175,
+      "larm.raise": -30,
+      "rarm.raise": 85,
+      "rarm.swing": 20,
+      "head.tilt": 24,
+      "torso.roll": 10,
+      "lleg.raise": 28,
+      "lleg.swing": 20
+     },
+     "face": "dizzy",
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "freeze",
+     "at": 0,
+     "quiet": true
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "doc",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": "flex_r"
+    },
+    {
+     "who": "dad",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w3",
+     "pose": "flex_l"
+    },
+    {
+     "who": "doc",
+     "do": "pose",
+     "at": "w1",
+     "pose": "both_arms_up"
+    },
+    {
+     "who": "doc",
+     "do": "hop",
+     "at": "w4"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w6",
+     "pose": "shrug",
+     "face": "sad"
+    },
+    {
+     "who": "doc",
+     "do": "pose",
+     "at": "w7",
+     "pose": "facepalm",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "dad",
+      "doc"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 6,
+     "at": "w6"
+    }
+   ],
+   "text": "Because nobody in this town is funnier than Mia.",
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}
