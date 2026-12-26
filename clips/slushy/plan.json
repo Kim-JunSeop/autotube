@@ -6,7 +6,7 @@
   "ben": "ben",
   "kai": "kai",
   "rosa": "rosa",
-  "theo": "theo",
+  "leo": "red",
   "doc": "doctor",
   "dad": "dad",
   "milo": "milo"
@@ -205,7 +205,7 @@
   {
    "set": "school_front",
    "place": {
-    "theo": [
+    "leo": [
      0,
      1.5,
      0
@@ -218,33 +218,59 @@
    },
    "do": [
     {
-     "who": "theo",
+     "who": "leo",
      "do": "hold",
      "at": 0,
      "item": "slushy",
-     "until": "w3",
      "arm": "down"
     },
     {
-     "who": "theo",
-     "do": "eat",
-     "at": "w3",
-     "item": "slushy"
+     "who": "leo",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "rarm.swing": 116,
+      "rarm.twist": 36,
+      "head.nod": -10
+     },
+     "keep": true
     },
     {
-     "who": "theo",
+     "who": "leo",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "rarm.swing": 128,
+      "rarm.twist": 36,
+      "head.nod": -20
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "rarm.swing": 116,
+      "rarm.twist": 36,
+      "head.nod": -10
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
      "do": "face",
      "at": "w3",
      "face": "joy"
     },
     {
-     "who": "theo",
+     "who": "leo",
      "do": "face",
      "at": "w8",
      "face": "shock"
     },
     {
-     "who": "theo",
+     "who": "leo",
      "do": "freeze",
      "at": "w10"
     },
@@ -256,14 +282,14 @@
    ],
    "shots": [
     {
-     "on": "theo",
+     "on": "leo",
      "size": "medium",
      "height": "chest",
      "az": 12,
      "at": 0
     },
     {
-     "on": "theo",
+     "on": "leo",
      "size": "close",
      "height": "chest",
      "az": -8,
@@ -271,7 +297,7 @@
     },
     {
      "on": [
-      "theo",
+      "leo",
       "rosa"
      ],
      "size": "medium",
@@ -521,14 +547,10 @@
      "world_az": false
     },
     {
-     "on": [
-      "tess",
-      "ben",
-      "kai"
-     ],
+     "on": "ben",
      "size": "wide",
      "height": "chest",
-     "az": 52,
+     "az": -50,
      "at": "w4",
      "move": "hold"
     }
@@ -542,7 +564,7 @@
   {
    "set": "doctor_office",
    "place": {
-    "theo": [
+    "leo": [
      -2.2,
      0,
      0
@@ -555,14 +577,14 @@
    },
    "do": [
     {
-     "who": "theo",
+     "who": "leo",
      "do": "hold",
      "at": 0,
      "item": "slushy",
      "arm": "down"
     },
     {
-     "who": "theo",
+     "who": "leo",
      "do": "pose",
      "at": 0,
      "pose": {
@@ -575,7 +597,7 @@
      "keep": true
     },
     {
-     "who": "theo",
+     "who": "leo",
      "do": "freeze",
      "at": 0,
      "quiet": true,
@@ -592,13 +614,13 @@
      "face": "happy"
     },
     {
-     "who": "theo",
+     "who": "leo",
      "do": "face",
      "at": "w5",
      "face": "joy"
     },
     {
-     "who": "theo",
+     "who": "leo",
      "do": "hop",
      "at": "w6+0.2"
     },
@@ -612,7 +634,7 @@
    "shots": [
     {
      "on": [
-      "theo",
+      "leo",
       "doc"
      ],
      "size": "medium",
@@ -621,7 +643,7 @@
      "at": 0
     },
     {
-     "on": "theo",
+     "on": "leo",
      "size": "close",
      "height": "chest",
      "az": 8,
@@ -639,12 +661,12 @@
    "set": "park",
    "place": {
     "jax": [
-     -4.9,
+     -4.3,
      -0.5,
      -10
     ],
     "tess": [
-     4.9,
+     4.3,
      -0.5,
      10
     ],
@@ -794,7 +816,7 @@
       "jax",
       "tess"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "at": 0,
@@ -811,12 +833,12 @@
    "set": "park",
    "place": {
     "jax": [
-     -4.9,
+     -4.3,
      -0.5,
      -10
     ],
     "tess": [
-     4.9,
+     4.3,
      -0.5,
      10
     ],
@@ -975,12 +997,12 @@
    "set": "park",
    "place": {
     "jax": [
-     -4.9,
+     -4.3,
      -0.5,
      -10
     ],
     "tess": [
-     4.9,
+     4.3,
      -0.5,
      10
     ],
@@ -1120,10 +1142,8 @@
     },
     {
      "who": "mia",
-     "do": "jump",
-     "at": "w1",
-     "dx": 0,
-     "dy": 0
+     "do": "hop",
+     "at": "w1"
     },
     {
      "who": "mia",
@@ -1151,7 +1171,7 @@
       "jax",
       "tess"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 8,
      "at": 0
@@ -1177,12 +1197,12 @@
    "set": "park",
    "place": {
     "jax": [
-     -4.9,
+     -4.3,
      -0.5,
      -10
     ],
     "tess": [
-     4.9,
+     4.3,
      -0.5,
      10
     ],
@@ -1343,9 +1363,9 @@
       "mia",
       "tess"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
-     "az": -8,
+     "az": 0,
      "at": "w4"
     }
    ],
@@ -1359,12 +1379,12 @@
    "set": "park",
    "place": {
     "jax": [
-     -4.9,
+     -4.3,
      -0.5,
      -10
     ],
     "tess": [
-     4.9,
+     4.3,
      -0.5,
      10
     ],
@@ -1499,16 +1519,31 @@
     {
      "who": "mia",
      "do": "hold",
-     "at": "w3",
+     "at": "w2",
      "item": "slushy",
-     "until": "w5",
      "arm": "down"
     },
     {
      "who": "mia",
-     "do": "eat",
+     "do": "pose",
      "at": "w5",
-     "item": "slushy"
+     "pose": {
+      "rarm.swing": 116,
+      "rarm.twist": 36,
+      "head.nod": -10
+     },
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "rarm.swing": 128,
+      "rarm.twist": 36,
+      "head.nod": -20
+     },
+     "keep": true
     },
     {
      "who": "mia",
@@ -1544,12 +1579,12 @@
    "set": "park",
    "place": {
     "jax": [
-     -4.9,
+     -4.3,
      -0.5,
      -10
     ],
     "tess": [
-     4.9,
+     4.3,
      -0.5,
      10
     ],
@@ -1730,12 +1765,12 @@
    "set": "park",
    "place": {
     "jax": [
-     -4.9,
+     -4.3,
      -0.5,
      -10
     ],
     "tess": [
-     4.9,
+     4.3,
      -0.5,
      10
     ],
@@ -1924,7 +1959,7 @@
       "jax",
       "tess"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "at": "w4"
@@ -1940,12 +1975,12 @@
    "set": "park",
    "place": {
     "jax": [
-     -4.9,
+     -4.3,
      -0.5,
      -10
     ],
     "tess": [
-     4.9,
+     4.3,
      -0.5,
      10
     ],
@@ -1991,13 +2026,13 @@
     },
     {
      "who": "jax",
-     "do": "jump",
+     "do": "hop",
      "at": 0,
      "face": "joy"
     },
     {
      "who": "tess",
-     "do": "jump",
+     "do": "hop",
      "at": "w1"
     },
     {
@@ -2056,7 +2091,7 @@
       "jax",
       "tess"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 8,
      "at": 0
@@ -2085,13 +2120,13 @@
      0
     ],
     "dad": [
-     -5,
-     1.5,
+     -4.6,
+     1.2,
      -15
     ],
     "doc": [
-     5,
-     1.5,
+     4.6,
+     1.2,
      15
     ]
    },
@@ -2139,7 +2174,7 @@
     },
     {
      "who": "dad",
-     "do": "jump",
+     "do": "hop",
      "at": "w2"
     },
     {
@@ -2181,7 +2216,7 @@
       "dad",
       "doc"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "at": 0

@@ -24,12 +24,12 @@
      0
     ],
     "mia": [
-     -4.6,
+     -4.2,
      0,
      -6
     ],
     "ben": [
-     4.6,
+     4.2,
      0,
      6
     ],
@@ -109,9 +109,13 @@
    ],
    "shots": [
     {
-     "on": "leo",
-     "size": "wide",
-     "height": "ground",
+     "on": [
+      "leo",
+      "mia",
+      "ben"
+     ],
+     "size": "medium",
+     "height": "chest",
      "az": 0,
      "at": 0,
      "kick": 0.45,
@@ -216,8 +220,8 @@
       "gran",
       "mayor"
      ],
-     "size": "wide",
-     "height": "ground",
+     "size": "medium",
+     "height": "chest",
      "az": 0,
      "at": "w7",
      "kick": "w10"
@@ -247,12 +251,12 @@
      -2.2,
      0
     ],
-    "theo": [
+    "lily": [
      9,
      -2.2,
      0
     ],
-    "lily": [
+    "kai": [
      14.2,
      -2.2,
      0
@@ -296,25 +300,25 @@
     {
      "who": "nora",
      "do": "fall",
-     "at": "w3",
+     "at": "w5+0.00",
      "face": "scream"
     },
     {
      "who": "zoe",
      "do": "fall",
-     "at": "w4",
-     "face": "scream"
-    },
-    {
-     "who": "theo",
-     "do": "fall",
-     "at": "w5",
+     "at": "w5+0.14",
      "face": "scream"
     },
     {
      "who": "lily",
      "do": "fall",
-     "at": "w6",
+     "at": "w5+0.28",
+     "face": "scream"
+    },
+    {
+     "who": "kai",
+     "do": "fall",
+     "at": "w5+0.42",
      "face": "scream"
     }
    ],
@@ -336,14 +340,13 @@
     {
      "on": [
       "zoe",
-      "theo",
       "lily"
      ],
-     "size": "wide",
-     "height": "ground",
+     "size": "medium",
+     "height": "chest",
      "az": 20,
-     "at": "w3+0.25",
-     "kick": "w5"
+     "at": "w3+0.1",
+     "kick": "w5+0.2"
     }
    ],
    "text": "One small growl took out the whole hallway.",
@@ -450,8 +453,8 @@
       "lunch",
       "teach"
      ],
-     "size": "wide",
-     "height": "ground",
+     "size": "medium",
+     "height": "chest",
      "az": 0,
      "at": 0,
      "kick": "w3"
@@ -547,7 +550,7 @@
       "mia",
       "teach"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "at": 0
@@ -570,12 +573,12 @@
    "set": "dining_room",
    "place": {
     "mom": [
-     4.2,
+     4.6,
      1,
      20
     ],
     "leo": [
-     -0.5,
+     -1.6,
      1,
      -30
     ]
@@ -595,7 +598,7 @@
      "do": "point",
      "at": 0,
      "xy": [
-      -0.5,
+      -1.6,
       1
      ],
      "face": "angry"
@@ -616,8 +619,14 @@
      "size": "medium",
      "height": "chest",
      "az": 0,
-     "at": 0,
-     "punch": "w2"
+     "at": 0
+    },
+    {
+     "on": "prop:breakfast",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w2"
     }
    ],
    "text": "Never skip breakfast.",
@@ -657,8 +666,8 @@
      "do": "run",
      "at": 0,
      "to": [
-      -1,
-      5
+      -5,
+      7
      ],
      "stop": false
     },
@@ -709,23 +718,23 @@
      0
     ],
     "mia": [
-     -4.9,
+     -4.3,
      0.4,
      0
     ],
     "ben": [
-     4.9,
+     4.3,
      0.4,
      0
     ],
     "zoe": [
-     -10.2,
-     -0.6,
+     -9.6,
+     -0.8,
      0
     ],
-    "theo": [
-     10.2,
-     -0.6,
+    "lily": [
+     9.6,
+     -0.8,
      0
     ],
     "teach": [
@@ -761,7 +770,7 @@
      "face": "happy"
     },
     {
-     "who": "theo",
+     "who": "lily",
      "do": "face",
      "at": 0,
      "face": "happy"
@@ -785,7 +794,7 @@
       "mia",
       "ben"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": -8,
      "at": 0
@@ -849,23 +858,23 @@
      0
     ],
     "mia": [
-     -4.9,
+     -4.3,
      0.4,
      0
     ],
     "ben": [
-     4.9,
+     4.3,
      0.4,
      0
     ],
     "zoe": [
-     -10.2,
-     -0.6,
+     -9.6,
+     -0.8,
      0
     ],
-    "theo": [
-     10.2,
-     -0.6,
+    "lily": [
+     9.6,
+     -0.8,
      0
     ]
    },
@@ -934,23 +943,23 @@
      0
     ],
     "mia": [
-     -4.9,
+     -4.3,
      0.4,
      0
     ],
     "ben": [
-     4.9,
+     4.3,
      0.4,
      0
     ],
     "zoe": [
-     -10.2,
-     -0.6,
+     -9.6,
+     -0.8,
      0
     ],
-    "theo": [
-     10.2,
-     -0.6,
+    "lily": [
+     9.6,
+     -0.8,
      0
     ]
    },
@@ -977,25 +986,25 @@
     {
      "who": "mia",
      "do": "fall",
-     "at": 0.4,
+     "at": 0.17,
      "face": "scream"
     },
     {
      "who": "ben",
      "do": "fall",
-     "at": 0.46,
+     "at": 0.22000000000000003,
      "face": "scream"
     },
     {
      "who": "zoe",
      "do": "fall",
-     "at": 0.52,
+     "at": 0.27,
      "face": "scream"
     },
     {
-     "who": "theo",
+     "who": "lily",
      "do": "fall",
-     "at": 0.5800000000000001,
+     "at": 0.32000000000000006,
      "face": "scream"
     }
    ],
@@ -1006,11 +1015,11 @@
       "mia",
       "ben"
      ],
-     "size": "wide",
-     "height": "ground",
+     "size": "medium",
+     "height": "chest",
      "az": 8,
      "at": 0,
-     "kick": 0.45
+     "kick": 0.2
     }
    ],
    "text": "Down they went.",
@@ -1028,23 +1037,23 @@
      0
     ],
     "mia": [
-     -4.9,
+     -4.3,
      0.4,
      0
     ],
     "ben": [
-     4.9,
+     4.3,
      0.4,
      0
     ],
     "zoe": [
-     -10.2,
-     -0.6,
+     -9.6,
+     -0.8,
      0
     ],
-    "theo": [
-     10.2,
-     -0.6,
+    "lily": [
+     9.6,
+     -0.8,
      0
     ]
    },
@@ -1107,7 +1116,7 @@
      "face": "scream"
     },
     {
-     "who": "theo",
+     "who": "lily",
      "do": "fall",
      "at": "w4+0.18",
      "face": "scream"
@@ -1141,11 +1150,10 @@
      "on": [
       "leo",
       "mia",
-      "ben",
-      "theo"
+      "ben"
      ],
-     "size": "wide",
-     "height": "ground",
+     "size": "medium",
+     "height": "chest",
      "az": -25,
      "at": "w3",
      "kick": "w4"
@@ -1195,18 +1203,15 @@
    ],
    "shots": [
     {
-     "on": "mia",
+     "on": [
+      "mia",
+      "leo"
+     ],
      "size": "medium",
      "height": "chest",
-     "az": 50,
-     "at": 0
-    },
-    {
-     "on": "leo",
-     "size": "medium",
-     "height": "chest",
-     "az": -35,
-     "at": "w3"
+     "az": 0,
+     "at": 0,
+     "world_az": true
     }
    ],
    "text": "So Mia gave him her pizza.",
@@ -1248,9 +1253,9 @@
    "shots": [
     {
      "on": "leo",
-     "size": "close",
+     "size": "medium",
      "height": "chest",
-     "az": 10,
+     "az": -10,
      "at": 0
     }
    ],
@@ -1269,23 +1274,23 @@
      0
     ],
     "mia": [
-     -4.9,
+     -4.3,
      0.4,
      0
     ],
     "ben": [
-     4.9,
+     4.3,
      0.4,
      0
     ],
     "zoe": [
-     -10.2,
-     -0.6,
+     -9.6,
+     -0.8,
      0
     ],
-    "theo": [
-     10.2,
-     -0.6,
+    "lily": [
+     9.6,
+     -0.8,
      0
     ]
    },
@@ -1293,22 +1298,26 @@
     {
      "who": "mia",
      "do": "get_up",
-     "at": 0.0
+     "at": 0.12,
+     "lying": true
     },
     {
      "who": "ben",
      "do": "get_up",
-     "at": 0.05
+     "at": 0.16999999999999998,
+     "lying": true
     },
     {
      "who": "zoe",
      "do": "get_up",
-     "at": 0.1
+     "at": 0.22,
+     "lying": true
     },
     {
-     "who": "theo",
+     "who": "lily",
      "do": "get_up",
-     "at": 0.15000000000000002
+     "at": 0.27,
+     "lying": true
     },
     {
      "who": "leo",
@@ -1335,7 +1344,7 @@
      "face": "happy"
     },
     {
-     "who": "theo",
+     "who": "lily",
      "do": "face",
      "at": "w3",
      "face": "happy"
@@ -1353,8 +1362,8 @@
       "mia",
       "ben"
      ],
-     "size": "wide",
-     "height": "ground",
+     "size": "medium",
+     "height": "chest",
      "az": 10,
      "at": 0
     },
@@ -1385,23 +1394,23 @@
      0
     ],
     "mia": [
-     -4.9,
+     -4.3,
      0.4,
      0
     ],
     "ben": [
-     4.9,
+     4.3,
      0.4,
      0
     ],
     "zoe": [
-     -10.2,
-     -0.6,
+     -9.6,
+     -0.8,
      0
     ],
-    "theo": [
-     10.2,
-     -0.6,
+    "lily": [
+     9.6,
+     -0.8,
      0
     ],
     "teach": [
@@ -1442,7 +1451,7 @@
      "face": "joy"
     },
     {
-     "who": "theo",
+     "who": "lily",
      "do": "face",
      "at": 0,
      "face": "joy"
@@ -1461,7 +1470,7 @@
       "mia",
       "ben"
      ],
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
      "az": -12,
      "at": 0
@@ -1482,23 +1491,23 @@
      0
     ],
     "mia": [
-     -4.9,
+     -4.3,
      0.4,
      0
     ],
     "ben": [
-     4.9,
+     4.3,
      0.4,
      0
     ],
     "zoe": [
-     -10.2,
-     -0.6,
+     -9.6,
+     -0.8,
      0
     ],
-    "theo": [
-     10.2,
-     -0.6,
+    "lily": [
+     9.6,
+     -0.8,
      0
     ]
    },
@@ -1541,7 +1550,7 @@
      "face": "worried"
     },
     {
-     "who": "theo",
+     "who": "lily",
      "do": "face",
      "at": "w1",
      "face": "worried"
@@ -1565,7 +1574,7 @@
      "face": "scream"
     },
     {
-     "who": "theo",
+     "who": "lily",
      "do": "fall",
      "at": "w3+0.57",
      "face": "scream"
@@ -1593,8 +1602,8 @@
       "mia",
       "ben"
      ],
-     "size": "wide",
-     "height": "ground",
+     "size": "medium",
+     "height": "chest",
      "az": -8,
      "at": "w3",
      "kick": "w3+0.45"
