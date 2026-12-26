@@ -4331,10 +4331,20 @@ index c747333..52cf83d 100644
                      g = 0.0
                      for (t0, val, dur) in sorted(a.bug_keys):
 diff --git a/bounce/core/picture_words.json b/bounce/core/picture_words.json
-index 960043f..97ef01c 100644
+index 960043f..9d2fa64 100644
 --- a/bounce/core/picture_words.json
 +++ b/bounce/core/picture_words.json
-@@ -995,6 +995,36 @@
+@@ -62,7 +62,8 @@
+    ],
+    "need": [
+     "held:soda",
+-    "prop:soda"
++    "prop:soda",
++    "held:slushy"
+    ]
+   },
+   {
+@@ -995,6 +996,36 @@
      "verb:run",
      "prop:finish_ribbon"
     ]
@@ -4385,10 +4395,18 @@ index 505fd48..dd90548 100644
      "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
      "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..a296693 100644
+index 22d0662..5184798 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
-@@ -183,6 +183,74 @@ for aname, rig in rigs.items():
+@@ -65,6 +65,7 @@ scene.frame_start, scene.frame_end = 1, len(frames)
+ if FR:
+     a, b = FR.split("-")
+     scene.frame_start, scene.frame_end = int(a), int(b)
++scene.frame_step = int(opt("--step", 1))
+ ee = scene.eevee
+ ee.taa_render_samples = SAMPLES
+ final = QUALITY == "final"
+@@ -183,6 +184,74 @@ for aname, rig in rigs.items():
          BELLY[aname] = shell
          rig["collection"].objects.link(shell) if shell.name not in rig["collection"].objects else None
  
@@ -4463,7 +4481,7 @@ index 22d0662..a296693 100644
  # cooties bug kit (baked "bug" 0..3): green spots climb the body (0-1), antennae pop out (2), wings flap (3)
  BUGS = {}
  
-@@ -588,6 +656,8 @@ def _apply_frame(scn, *_):
+@@ -588,6 +657,8 @@ def _apply_frame(scn, *_):
                  rad = 1.35 + 0.25 * min(1.0, depth / 2.0) + 0.25 * st.get("girth", 0.0)
                  root.location = (st["loc"][0], st["loc"][1], HOLE_Z.get((name, scn.frame_current), 0.0))
                  root.scale = (rad, rad, 1.0)
@@ -4501,9 +4519,18 @@ index 87e808e..0e365de 100644
      "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
      "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..96d22bf 100644
+index 5d795e3..023c126 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
+@@ -622,7 +622,7 @@ def build_beat(plan, i):
+             if on == "floor":
+                 st_ = dict(h=0.0)
+             else:
+-                st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
++                st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props + [q for q in b.get("props", []) if q.get("pos")])
+             st_["box"] = False
+             done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
+             if on.startswith("swing"):
 @@ -753,6 +753,34 @@ def build_beat(plan, i):
              a.show(t, False)
              S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=6, area=1.6)

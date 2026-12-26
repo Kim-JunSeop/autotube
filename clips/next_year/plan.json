@@ -1,0 +1,1146 @@
+{
+ "cast": {
+  "leo": "red",
+  "kai": "kai",
+  "mia": "mia",
+  "tess": "tess",
+  "teach": "teacher",
+  "ben": "ben",
+  "zoe": "zoe",
+  "theo": "theo",
+  "mayor": "mayor",
+  "gran": "grandma",
+  "mom": "mom",
+  "lunch": "lunchlady"
+ },
+ "beats": [
+  {
+   "set": "school_front",
+   "place": {
+    "kai": [
+     -8,
+     1.8,
+     -90
+    ],
+    "leo": [
+     4.6,
+     -1.2,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -0.6,
+      1.5
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "wave",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "vanish",
+     "at": "w5+0.25"
+    },
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w8",
+     "turn": 35
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w10",
+     "pose": "shrug",
+     "face": "worried"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": -55,
+     "at": 0,
+     "follow": true
+    },
+    {
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "at": "w3",
+     "punch": "w5+0.25"
+    },
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": "w7"
+    }
+   ],
+   "text": "He said, see you next year. So he's gone until next year.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_hall",
+   "place": {
+    "tess": [
+     -2,
+     0.6,
+     -20
+    ],
+    "theo": [
+     2.4,
+     0.6,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "wave",
+     "at": "w3",
+     "face": "talk"
+    },
+    {
+     "who": "tess",
+     "do": "vanish",
+     "at": "w7"
+    },
+    {
+     "who": "theo",
+     "do": "shock",
+     "at": "w7+0.15"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "on": "tess",
+     "size": "medium",
+     "height": "chest",
+     "az": 5,
+     "at": 0
+    },
+    {
+     "on": [
+      "tess",
+      "theo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "w4",
+     "punch": "w7"
+    }
+   ],
+   "text": "In this town, say it, and you disappear."
+  },
+  {
+   "set": "school_hall",
+   "place": {
+    "mia": [
+     -2.2,
+     1.5,
+     0
+    ],
+    "ben": [
+     2.2,
+     1.5,
+     0
+    ],
+    "zoe": [
+     -5.8,
+     0.5,
+     0
+    ],
+    "theo": [
+     5.8,
+     0.5,
+     0
+    ],
+    "leo": [
+     11.4,
+     1.0,
+     20
+    ],
+    "teach": [
+     0,
+     -2.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "teach",
+     "do": "wave",
+     "at": "w2",
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "teach",
+      "mia",
+      "ben"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "text": "The teacher said it to the whole class.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_hall",
+   "place": {
+    "mia": [
+     -2.2,
+     1.5,
+     0
+    ],
+    "ben": [
+     2.2,
+     1.5,
+     0
+    ],
+    "zoe": [
+     -5.8,
+     0.5,
+     0
+    ],
+    "theo": [
+     5.8,
+     0.5,
+     0
+    ],
+    "leo": [
+     11.4,
+     1.0,
+     20
+    ],
+    "teach": [
+     0,
+     -2.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "wave",
+     "at": 0.0,
+     "face": "joy"
+    },
+    {
+     "who": "ben",
+     "do": "wave",
+     "at": 0.08,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "wave",
+     "at": 0.16,
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "wave",
+     "at": 0.24,
+     "face": "joy"
+    },
+    {
+     "who": "teach",
+     "do": "vanish",
+     "at": "w3+0.1"
+    },
+    {
+     "who": "mia",
+     "do": "vanish",
+     "at": "w3+0.2"
+    },
+    {
+     "who": "ben",
+     "do": "vanish",
+     "at": "w4"
+    },
+    {
+     "who": "zoe",
+     "do": "vanish",
+     "at": "w4+0.15"
+    },
+    {
+     "who": "theo",
+     "do": "vanish",
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w4+0.2"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "ben",
+      "teach"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "punch": "w4"
+    },
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "at": "w5"
+    }
+   ],
+   "text": "The whole class said it back.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "cafeteria",
+   "place": {
+    "leo": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "tray"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w2",
+     "turn": 45
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w4",
+     "turn": -45
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "wide",
+     "height": "high",
+     "az": 15,
+     "at": 0
+    }
+   ],
+   "text": "By lunch, the school was empty.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "look": "dusk",
+   "place": {
+    "leo": [
+     3.4,
+     1,
+     25
+    ],
+    "mayor": [
+     -1.4,
+     1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "vanish",
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w3+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mayor",
+      "leo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "punch": "w3"
+    }
+   ],
+   "text": "By dinner, so was the street.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "driveway",
+   "place": {
+    "leo": [
+     0,
+     3,
+     0
+    ],
+    "mom": [
+     4.4,
+     0.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_face",
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w1",
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "vanish",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "at": "w3"
+    }
+   ],
+   "text": "Only Leo kept his mouth shut.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "leo": [
+     -2.2,
+     3,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "swing_set",
+     "name": "swing",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "sit",
+     "at": 0,
+     "on": "swing1",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 12,
+     "at": 0
+    }
+   ],
+   "text": "He had every swing.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     0,
+     1,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "pizza_box",
+     "name": "pizza",
+     "on": "dining_table",
+     "x": -3.4,
+     "y": -4.6
+    },
+    {
+     "prop": "pizza_box",
+     "name": "pizza",
+     "on": "dining_table",
+     "x": 3.4,
+     "y": -4.6
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "pizza_box",
+     "until": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "eat",
+     "at": "w2",
+     "item": "pizza_slice"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "at": 0
+    }
+   ],
+   "text": "He had all the pizza.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_hall",
+   "place": {
+    "leo": [
+     7,
+     0.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -6,
+      0.5
+     ],
+     "stop": false
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -55,
+     "at": 0,
+     "follow": true
+    }
+   ],
+   "text": "It was great for one day.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_hall_night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "sit",
+     "at": 0,
+     "on": "floor",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "wide",
+     "height": "high",
+     "az": 10,
+     "at": 0
+    }
+   ],
+   "text": "Then it was just quiet.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "sit",
+     "at": 0,
+     "on": "floor",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w5",
+     "nod": -18
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "at": 0
+    }
+   ],
+   "text": "So he sat down and waited for midnight.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w0"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w2",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "pos": [
+      0,
+      1.5,
+      7.6
+     ],
+     "show": 0,
+     "hide": "w1",
+     "size": 1.5
+    },
+    {
+     "text": "2",
+     "pos": [
+      0,
+      1.5,
+      7.6
+     ],
+     "show": "w1",
+     "hide": "w2",
+     "size": 1.5
+    },
+    {
+     "text": "1",
+     "pos": [
+      0,
+      1.5,
+      7.6
+     ],
+     "show": "w2",
+     "size": 1.5
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "move": "hold"
+    }
+   ],
+   "text": "Three. Two. One.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     3,
+     0
+    ],
+    "mia": [
+     -4.6,
+     0.5,
+     0
+    ],
+    "teach": [
+     4.6,
+     0.5,
+     0
+    ],
+    "kai": [
+     -9,
+     -0.5,
+     0
+    ],
+    "mayor": [
+     9,
+     -0.5,
+     0
+    ],
+    "mom": [
+     0,
+     -2.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "show",
+     "at": "w3"
+    },
+    {
+     "who": "teach",
+     "do": "show",
+     "at": "w4"
+    },
+    {
+     "who": "kai",
+     "do": "show",
+     "at": "w4+0.2"
+    },
+    {
+     "who": "mayor",
+     "do": "show",
+     "at": "w5"
+    },
+    {
+     "who": "mom",
+     "do": "show",
+     "at": "w5+0.2"
+    },
+    {
+     "who": "mia",
+     "do": "drop",
+     "at": "w5",
+     "height": 15,
+     "time": 0.6,
+     "face": "joy"
+    },
+    {
+     "who": "teach",
+     "do": "drop",
+     "at": "w6",
+     "height": 15,
+     "time": 0.6,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "drop",
+     "at": "w6+0.25",
+     "height": 15,
+     "time": 0.6,
+     "face": "joy"
+    },
+    {
+     "who": "mayor",
+     "do": "drop",
+     "at": "w7",
+     "height": 15,
+     "time": 0.6,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "drop",
+     "at": "w7+0.3",
+     "height": 15,
+     "time": 0.6,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w5+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": [
+      "leo",
+      "mia",
+      "teach"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "at": "w3",
+     "kick": "w5",
+     "move": "hold"
+    }
+   ],
+   "text": "Happy new year! And everybody fell out of the sky.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "look": "night",
+   "place": {
+    "leo": [
+     1.3,
+     2,
+     50
+    ],
+    "mia": [
+     -1.3,
+     2,
+     -50
+    ],
+    "teach": [
+     7,
+     -0.5,
+     15
+    ],
+    "kai": [
+     -7,
+     -0.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "hug",
+     "at": "w5",
+     "to": "mia",
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "teach",
+     "do": "wave",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 40,
+     "at": 0
+    },
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "at": "w3"
+    }
+   ],
+   "text": "Leo was so happy, he hugged Mia.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     2.5,
+     0
+    ],
+    "mia": [
+     -4.2,
+     0.5,
+     -20
+    ],
+    "teach": [
+     4.4,
+     0.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "vanish",
+     "at": "w6+0.35"
+    },
+    {
+     "who": "mia",
+     "do": "shock",
+     "at": "w6+0.45"
+    },
+    {
+     "who": "teach",
+     "do": "face",
+     "at": "w6+0.45",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "at": 0
+    },
+    {
+     "on": [
+      "leo",
+      "mia",
+      "teach"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": "w4",
+     "punch": "w6+0.35"
+    }
+   ],
+   "text": "And then he said, see you tomorrow.",
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}
