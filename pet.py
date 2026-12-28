@@ -177,7 +177,7 @@ class Dog:
             for c in o.children: rec(c)
         rec(s.root)
 
-    def pose(s, x=0, y=0, z=0, yaw=0, bend=0, lie=0, sit=0, gait=None, turn=0, radius=.0, head=(0, 0, 0), blink=0, half=0, brow=0, wag=0, smile=.5, tongue=0, ear=0, bob=0, squash=0):
+    def pose(s, x=0, y=0, z=0, yaw=0, bend=0, lie=0, sit=0, gait=None, turn=0, radius=.0, head=(0, 0, 0), blink=0, half=0, brow=0, wag=0, smile=.5, tongue=0, ear=0, bob=0, squash=0, feet=None, pivot=0):
         """yaw: heading (rad). bend>0 curls the body to its left. gait: phase in cycles or None. turn: rad per cycle (signed). radius: circle centre is this far to the left."""
         c, sn = math.cos(yaw), math.sin(yaw)
         # circle centre stays at (x, y); body origin sits `radius` to the right of it
@@ -200,6 +200,8 @@ class Dog:
         # head
         hp, ht = bodyp(0, .37, .17); hy, hpi, hr = head
         hp = hp + Vector((0, .05 * lie, .07 * lie)); s.head.location = hp; s.head.rotation_euler = Euler((hpi - .06 * lie, hr, ht * 1.0 + hy), "ZXY") if False else Euler((hpi, hr, ht + hy))
+        if pivot:
+            c_ = Vector((0, .08, .22)); s.head.location = hp + (Euler((hpi, 0, ht + hy)).to_matrix() @ c_ - s.head.rotation_euler.to_matrix() @ c_) * pivot
         cpn, ct = bodyp(0, .36, .165); s.collar.location = cpn + Vector((0, -.05 * lie, .03 - .05 * lie)); s.collar.rotation_euler = Euler((math.radians(-38) + pitch * .6 + hpi * .4, 0, ct + hy * .5))
         # legs
         for kx, (hx, hy0) in s.HIP.items():
@@ -220,10 +222,12 @@ class Dog:
                 tgt = Vector((hip.x * (1.15 if front else 1.6) , hip.y + (.33 if front else .16), 0)); rest = rest.lerp(tgt, down)
             if sit:
                 tgt = Vector((hx * (1.0 if front else 1.9), (.27 if front else -.02), 0)); rest = rest.lerp(tgt, sit)
+            ppit = -.6 * lift / .13 * .6
+            if feet and kx in feet: o_ = feet[kx]; rest = rest + Vector((o_[0], o_[1], 0)); lift += o_[2]; ppit = o_[3] if len(o_) > 3 else -.25 * min(1, o_[2] / .1)
             foot = rest + Vector((0, 0, lift)); top = hip + Vector((0, 0, .03)); an = foot + Vector((0, -.0, .06))
             d = an - top; ln = max(d.length, .08)
             L.location = top; L.rotation_mode = "QUATERNION"; L.rotation_quaternion = (-d).to_track_quat("Z", "Y"); L.scale = (1, 1, ln / .47)
-            P.location = foot; P.rotation_euler = (-.6 * lift / .13 * .6, 0, pyaw)
+            P.location = foot; P.rotation_euler = (ppit, 0, pyaw)
         tp, tt = bodyp(0, -.47, .1); s.tail.location = tp; s.tail.rotation_euler = Euler((.35 + pitch * .3 + .5 * lie, wag, tt))
         # face
         for e in s.eyes: e.scale = (1, 1, 1)

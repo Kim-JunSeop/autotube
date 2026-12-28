@@ -1,16 +1,13 @@
-import sys, json, subprocess
-i, n = int(sys.argv[1]), int(sys.argv[2]); j = json.load(open("job.json"))
-import importlib.util as u
-src = open(j["script"]).read(); ns = {}
-import re
-cuts = eval(re.search(r"^CUTS = (\[.*?\])$", src, re.M).group(1)); W = {k: 1.6 if k in ("B", "B2", "C", "D") else 1. for k, _, _ in cuts}
-fr = [f for f in range(round(cuts[-1][2] * 24))]
-def w(f):
-    for k, a, b in cuts:
-        if f / 24 < b - 1e-6: return W[k]
+import sys, json, subprocess, re
+i, n = int(sys.argv[1]), int(sys.argv[2]); j = json.load(open("job.json")); HEAVY = {"B", "B2", "C", "D"}; items = []
+for ep in j["eps"]:
+    cuts = eval(re.search(r"^CUTS = (\[.*?\])$", open(ep["script"]).read(), re.M).group(1))
+    for f in range(round(cuts[-1][2] * 24)):
+        k = next((c[0] for c in cuts if f / 24 < c[2] - 1e-6), cuts[-1][0])
+        if ep.get("only") and not any(a <= f < b for a, b in ep["only"]): continue
+        items.append((ep, f, ep.get("w", {}).get(k, 1.)))
 c = [0]
-for f in fr: c.append(c[-1] + w(f))
-part = [f for f in fr if int(c[f] / c[-1] * n) == i]
-if j.get("only"): part = [f for f in part if any(a <= f < b for a, b in j["only"])]
-print(part)
-if part: subprocess.run([sys.executable, j["script"], str(part), "out", str(j["pct"]), str(j["samples"])], check=True)
+for x in items: c.append(c[-1] + x[2])
+for ep in j["eps"]:
+    p = [f for q, (e, f, _) in enumerate(items) if e is ep and int(c[q] / c[-1] * n) == i]
+    if p: print(ep["name"], p, flush=True); subprocess.run([sys.executable, ep["script"], str(p), "out", str(j["pct"]), str(j["samples"]), ep["name"] + "_"], check=True)

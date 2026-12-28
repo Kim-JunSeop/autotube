@@ -7,7 +7,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -35,7 +35,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           ls fr | wc -l; mkdir -p res; ls fr > res/frames.txt
           CRF=$(python3 -c "import json;print(json.load(open('job.json'))['crf'])")
-          ffmpeg -loglevel error -framerate 24 -pattern_type glob -i 'fr/*.png' -c:v libx264 -preset slow -crf $CRF -pix_fmt yuv420p res/base.mp4; ls -la res
+          for n in $(ls fr | sed 's/_.*//' | sort -u); do ffmpeg -loglevel error -framerate 24 -pattern_type glob -i "fr/${n}_*.png" -c:v libx264 -preset slow -crf $CRF -pix_fmt yuv420p res/$n.mp4; done; ls -la res
           cd res && git init -q -b pets3d-render-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
           git add -A && git commit -qm render
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pets3d-render-out
