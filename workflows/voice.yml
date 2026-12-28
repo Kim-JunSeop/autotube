@@ -1,0 +1,19 @@
+name: pets3d-voice
+on:
+  push:
+    branches: ["pets3d/voice"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q edge-tts && python voice_job.py
+      - run: |
+          cd out && git init -q -b pets3d-voice-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          git add -A && git commit -qm voice
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pets3d-voice-out

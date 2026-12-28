@@ -1,0 +1,41 @@
+name: pets3d-render
+on:
+  push:
+    branches: ["pets3d/render"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 fonts-dejavu-core
+          pip install -q bpy==5.3.1 numpy
+      - run: python run_part.py ${{ matrix.i }} 20
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.i }}", path: out, retention-days: 5}
+  finish:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: fr, pattern: "part-*", merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls fr | wc -l; mkdir -p res; ls fr > res/frames.txt
+          CRF=$(python3 -c "import json;print(json.load(open('job.json'))['crf'])")
+          ffmpeg -loglevel error -framerate 24 -pattern_type glob -i 'fr/*.png' -c:v libx264 -preset slow -crf $CRF -pix_fmt yuv420p res/base.mp4; ls -la res
+          cd res && git init -q -b pets3d-render-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          git add -A && git commit -qm render
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pets3d-render-out
