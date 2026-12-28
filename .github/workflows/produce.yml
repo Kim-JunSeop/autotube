@@ -139,7 +139,7 @@ jobs:
           ffmpeg -loglevel error -i results/long.mp4 -vf scale=-2:480 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k results/preview_long.mp4 || true
           ffmpeg -loglevel error -i results/short.mp4 -vf scale=360:-2 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k results/preview_short.mp4 || true
           cp "${{ inputs.script }}" results/script.json
-          mkdir -p produced && cp results/long.mp4 results/short.mp4 results/meta.json produced/ 2>/dev/null; cp results/thumbnail.jpg produced/ 2>/dev/null || true
+          mkdir -p produced; for f in long.mp4 short.mp4 meta.json; do [ -f results/$f ] && cp results/$f produced/; done; cp results/thumbnail.jpg produced/ 2>/dev/null || true
           rm -f results/long.mp4 results/short.mp4
       - name: Keep produced files (for upload)
         uses: actions/upload-artifact@v4

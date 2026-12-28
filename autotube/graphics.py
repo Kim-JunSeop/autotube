@@ -77,11 +77,18 @@ def subtitle_png(text, out_path, W, H, style="kids"):
         size -= 4
         fnt = font(size)
         lines = wrap(d, text, fnt, max_w)
+    if vertical and len(lines) > 1:  # 마지막 줄에 한 단어만 남지 않게 줄 길이를 고르게
+        for mw in range(max_w, int(max_w * 0.45), -12):
+            t = wrap(d, text, fnt, mw)
+            if len(t) > len(lines):
+                break
+            best = t
+        lines = best
     lh = int(size * 1.35)
     box_w = max(d.textlength(l, font=fnt) for l in lines) + size * 1.6
     box_h = lh * len(lines) + size * 0.9
     x0 = (W - box_w) / 2
-    y0 = (H * 0.66 - box_h / 2) if vertical else (H - box_h - H * 0.06)
+    y0 = (H * 0.71 - box_h / 2) if vertical else (H - box_h - H * 0.06)
     d.rounded_rectangle([x0, y0, x0 + box_w, y0 + box_h], radius=int(size * 0.5), fill=s["box"])
     if style == "kids":
         d.rounded_rectangle([x0, y0, x0 + box_w, y0 + box_h], radius=int(size * 0.5),
