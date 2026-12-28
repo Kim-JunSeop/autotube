@@ -1,0 +1,13 @@
+[
+ {
+  "name": "spin_andrew",
+  "voice": "en-US-AndrewNeural",
+  "text": "Why do dogs spin before they lie down? Their ancestors probably did it to flatten tall grass into a bed. And in one test, on a smooth floor, only nineteen percent of dogs spun. On shaggy carpet? Fifty-five percent! So, the lumpier the bed, the more they spin. Which means, if your dog spins ten times... he's judging your housekeeping."
+ },
+ {
+  "name": "spin_andrew_fast",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "text": "Why do dogs spin before they lie down? Their ancestors probably did it to flatten tall grass into a bed. And in one test, on a smooth floor, only nineteen percent of dogs spun. On shaggy carpet? Fifty-five percent! So, the lumpier the bed, the more they spin. Which means, if your dog spins ten times... he's judging your housekeeping."
+ }
+]
