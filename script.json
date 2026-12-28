@@ -1,0 +1,138 @@
+{
+  "format": "short",
+  "topic": "고양이가 새벽에 뛰어다니는 이유",
+  "title": "새벽마다 고양이가 우다다 뛰는 이유",
+  "thumb_text": "새벽 우다다, 왜?",
+  "description": "고양이는 원래 해 뜰 때와 해 질 때 가장 활발한 동물입니다. 새벽 우다다의 이유와, 자기 전에 해 볼 수 있는 방법을 담았습니다.",
+  "tags": [
+    "고양이",
+    "고양이우다다",
+    "우다다",
+    "고양이새벽",
+    "고양이행동",
+    "고양이습성",
+    "반려묘",
+    "집사",
+    "고양이상식",
+    "동물상식"
+  ],
+  "fallback_en": "cat",
+  "sources": [
+    "PetMD, 'Why Do Cats Get the Zoomies?'",
+    "PetMD, 'Are Cats Nocturnal?'",
+    "San Francisco SPCA, 'Nocturnal Behavior (Cats)'"
+  ],
+  "scenes": [
+    {
+      "clip": {
+        "id": "9208508",
+        "url": "https://videos.pexels.com/video-files/9208508/9208508-hd_922_2048_30fps.mp4",
+        "page": "https://www.pexels.com/video/video-of-a-cat-playing-9208508/",
+        "by": "Maria Gomes"
+      },
+      "sentences": [
+        "새벽 3시, 고양이가 갑자기 온 집 안을 뛰어다녀요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "37290991",
+        "url": "https://videos.pexels.com/video-files/37290991/15796520_1080_1920_25fps.mp4",
+        "page": "https://www.pexels.com/video/mysterious-cat-sitting-at-night-37290991/",
+        "by": "liathyrax"
+      },
+      "sentences": [
+        "고양이는 원래, 해 뜰 때랑 해 질 때 제일 활발하거든요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "37860479",
+        "url": "https://videos.pexels.com/video-files/37860479/16061798_1080_1920_120fps.mp4",
+        "page": "https://www.pexels.com/video/playful-cat-walking-through-green-grass-outdoors-37860479/",
+        "by": "Ninety Seven Years"
+      },
+      "sentences": [
+        "들고양이 시절부터, 그 시간에 사냥을 했어요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "5247150",
+        "url": "https://videos.pexels.com/video-files/5247150/5247150-hd_1080_1920_30fps.mp4",
+        "page": "https://www.pexels.com/video/cat-sleeping-on-the-bed-5247150/",
+        "by": "Anete Lusina"
+      },
+      "sentences": [
+        "근데 집고양이는, 낮에 사냥할 일이 없잖아요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "35510144",
+        "url": "https://videos.pexels.com/video-files/35510144/15043788_1080_1920_60fps.mp4",
+        "page": "https://www.pexels.com/video/adorable-cat-lounging-on-a-sunlit-couch-35510144/",
+        "by": "mohcen cherifi"
+      },
+      "sentences": [
+        "종일 자면서 아껴 둔 힘이, 새벽에 한꺼번에 터지는 거예요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "35822884",
+        "url": "https://videos.pexels.com/video-files/35822884/15189414_1080_1920_24fps.mp4",
+        "page": "https://www.pexels.com/video/playful-kitten-enjoying-a-colorful-toy-indoors-35822884/",
+        "by": "celal keser"
+      },
+      "sentences": [
+        "달리다가 휙 꺾는 것도, 사냥할 때 움직임이랑 닮았대요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "6864989",
+        "url": "https://videos.pexels.com/video-files/6864989/6864989-hd_1080_2048_25fps.mp4",
+        "page": "https://www.pexels.com/video/playing-bait-with-a-cat-6864989/",
+        "by": "cottonbro studio"
+      },
+      "sentences": [
+        "새벽에 푹 주무시려면, 자기 전에 사냥 놀이를 해 주세요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "34427672",
+        "url": "https://videos.pexels.com/video-files/34427672/14584985_1080_1920_60fps.mp4",
+        "page": "https://www.pexels.com/video/gray-tabby-cat-eating-from-bowl-outdoors-34427672/",
+        "by": "Münasib Hüseynov"
+      },
+      "sentences": [
+        "놀고 나서 밥까지 주면, 사냥하고 먹고 자는 순서랑 똑같거든요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "30818992",
+        "url": "https://videos.pexels.com/video-files/30818992/13180504_1080_1920_25fps.mp4",
+        "page": "https://www.pexels.com/video/close-up-calico-cat-portrait-with-whiskers-30818992/",
+        "by": "Bade Saba"
+      },
+      "sentences": [
+        "나이 든 고양이가 갑자기 밤에 안 자고 울면, 병원에서 확인해 보세요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "37290990",
+        "url": "https://videos.pexels.com/video-files/37290990/15796516_1080_1920_25fps.mp4",
+        "page": "https://www.pexels.com/video/close-up-of-cat-with-soft-blue-lighting-37290990/",
+        "by": "liathyrax"
+      },
+      "sentences": [
+        "여러분 집은, 몇 시에 시작하나요?"
+      ]
+    }
+  ],
+  "category_id": "15"
+}
