@@ -72,8 +72,8 @@ def build(sc):
                 hit = 5.95; w = math.exp(-max(0, t - hit) * 9) * (t > hit) * (i == 0); tw = .10 * (snap(t, [(0, 0), (6.75, 1), (7.25, 0)]) if i == 3 else 0)
                 d.pose(x=x, y=y, yaw=-x * .1, sit=1, smile=-.05, half=.32, brow=.0, tongue=.7 if i in (0, 2) else 0, head=(0, .02 + .12 * w, tw), pivot=1, blink=blinkat(u, .5 + .31 * i, 1.7 + .23 * i), ear=.25 * w)
             a = (t - 5.45) / .5
-            if a < 1: bl.location = (lerp(2.2, .0, a), lerp(2.4, .95, a), lerp(.9, 1.12, a) + .5 * math.sin(math.pi * max(0, a)))
-            else: b = min(1.6, t - 5.95); bl.location = (-.62 * b, .95 + .5 * min(b, .8), max(.15, 1.12 + 1.1 * b - 4.9 * b * b) if b < .6 else .15 + .18 * abs(math.sin((b - .6) * 9)) * math.exp(-(b - .6) * 4))
+            if a < 1: bl.location = (lerp(2.2, .0, a), lerp(2.4, 1.2, a), lerp(.9, 1.12, a) + .5 * math.sin(math.pi * max(0, a)))
+            else: b = min(1.6, t - 5.95); bl.location = (-.62 * b, 1.2 + .5 * min(b, .8), max(.15, 1.12 + 1.1 * b - 4.9 * b * b) if b < .6 else .15 + .18 * abs(math.sin((b - .6) * 9)) * math.exp(-(b - .6) * 4))
             bl.rotation_euler = (t * 6, t * 3, 0); camera((0, 5.0 - .08 * u, 2.1), (0, -.35, .62), 40)
         return f
     if sc == "D":
