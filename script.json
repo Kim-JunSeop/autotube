@@ -1,0 +1,134 @@
+{
+  "format": "short",
+  "topic": "강아지가 고개를 갸웃하는 이유",
+  "title": "강아지가 고개를 갸웃하는 이유, 40마리를 실험했더니",
+  "thumb_text": "왜 갸웃할까?",
+  "description": "장난감 이름을 외우는 강아지는 고개를 훨씬 자주 갸웃했습니다. 강아지 40마리를 지켜본 헝가리 연구 이야기와, 병원에 가 봐야 하는 갸웃도 함께 담았습니다.",
+  "tags": [
+    "강아지",
+    "강아지갸웃",
+    "강아지행동",
+    "강아지상식",
+    "반려견",
+    "댕댕이",
+    "반려견행동",
+    "보더콜리",
+    "동물상식",
+    "펫상식"
+  ],
+  "fallback_en": "dog",
+  "sources": [
+    "Sommese 외, 2021, Animal Cognition 'An exploratory analysis of head-tilting in dogs' (외트뵈시 로란드 대학교)",
+    "PDSA, 'Head tilt in dogs'"
+  ],
+  "scenes": [
+    {
+      "image": {
+        "commons": "File:Mittelspitz LOF Malo, 2,5 months.jpg",
+        "full": true,
+        "focus": [
+          0.45,
+          0.3
+        ]
+      },
+      "sentences": [
+        "장난감 이름을 외우는 강아지는, 고개를 훨씬 자주 갸웃해요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "34759846",
+        "url": "https://videos.pexels.com/video-files/34759846/14736408_1080_1920_30fps.mp4",
+        "page": "https://www.pexels.com/video/charming-border-collie-outdoors-in-nature-34759846/",
+        "by": "Michal Petráš"
+      },
+      "sentences": [
+        "헝가리 연구팀이 강아지 40마리로 실험했거든요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "19775375",
+        "url": "https://videos.pexels.com/video-files/19775375/19775375-hd_1080_1920_30fps.mp4",
+        "page": "https://www.pexels.com/video/a-small-black-dog-laying-on-a-rug-with-a-stuffed-animal-19775375/",
+        "by": "Tammy G"
+      },
+      "sentences": [
+        "주인이 장난감 이름을 말하면, 찾아서 물어 오는 거였어요."
+      ]
+    },
+    {
+      "card": {
+        "type": "bars",
+        "title": "고개를 갸웃한 비율",
+        "unit": "%",
+        "items": [
+          [
+            "이름을 외우는 강아지",
+            43
+          ],
+          [
+            "보통 강아지",
+            2
+          ]
+        ],
+        "highlight": 0,
+        "bg": "File:Black dog head tilt.jpg"
+      },
+      "sentences": [
+        "이름을 외우는 강아지는 100번 중 43번을 갸웃했어요.",
+        "보통 강아지는 2번뿐이었고요."
+      ]
+    },
+    {
+      "image": {
+        "commons": "File:WyattPuppySept2010.jpg",
+        "full": true,
+        "focus": [
+          0.5,
+          0.3
+        ]
+      },
+      "sentences": [
+        "아는 말을 듣고, 머릿속으로 떠올리는 중일 수 있대요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "39995023",
+        "url": "https://videos.pexels.com/video-files/39995023/17065906_1080_1920_30fps.mp4",
+        "page": "https://www.pexels.com/video/cute-puppy-playing-with-toy-on-rug-39995023/",
+        "by": "SOO CHUL PARK"
+      },
+      "sentences": [
+        "갸웃 안 한다고 서운해하진 마세요.",
+        "이름을 외운 강아지는, 40마리 중 7마리였거든요."
+      ]
+    },
+    {
+      "clip": {
+        "id": "6235747",
+        "url": "https://videos.pexels.com/video-files/6235747/6235747-hd_1080_1920_25fps.mp4",
+        "page": "https://www.pexels.com/video/doctor-checking-the-dog-6235747/",
+        "by": "Tima Miroshnichenko"
+      },
+      "sentences": [
+        "고개가 계속 기울어 있으면, 귀가 아픈 걸 수도 있으니 병원에 가 보세요."
+      ]
+    },
+    {
+      "image": {
+        "commons": "File:A cute bichon shih tzu dog.jpg",
+        "full": true,
+        "focus": [
+          0.45,
+          0.5
+        ]
+      },
+      "sentences": [
+        "산책 가자고 하면, 여러분 강아지도 갸웃하나요?"
+      ]
+    }
+  ],
+  "category_id": "15"
+}
