@@ -68,9 +68,9 @@ def subtitle_png(text, out_path, W, H, style="kids"):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     vertical = H > W
-    size = int(W * 0.066) if vertical else int(H * 0.052)
+    size = int(W * 0.076) if vertical else int(H * 0.052)
     max_w = int(W * (0.86 if vertical else 0.80))
-    min_size = int(W * 0.05) if vertical else int(H * 0.036)
+    min_size = int(W * 0.06) if vertical else int(H * 0.036)
     fnt = font(size)
     lines = wrap(d, text, fnt, max_w)
     while len(lines) > (3 if vertical else 2) and size > min_size:  # 줄이 많으면 글자 줄이기

@@ -190,6 +190,17 @@ def photo_frame(spec, out_dir, idx, W, H):
     if spec.get("crop"):  # [x0,y0,x1,y1] 비율
         x0, y0, x1, y1 = spec["crop"]
         raw = raw.crop((int(x0 * raw.width), int(y0 * raw.height), int(x1 * raw.width), int(y1 * raw.height)))
+    if spec.get("full"):  # 사진으로 화면을 꽉 채움 (가운데 기준, focus 로 좌우·상하 위치 0~1)
+        fx, fy = spec.get("focus", [0.5, 0.5])
+        s = max(W / raw.width, H / raw.height)
+        cw, ch = W / s, H / s
+        x0, y0 = (raw.width - cw) * fx, (raw.height - ch) * fy
+        im = raw.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.LANCZOS)
+        out = Path(out_dir) / f"photo_{idx:03d}.jpg"
+        im.save(out, quality=92)
+        log(f"사진(꽉 채움): {spec['commons']} ({info['license']}, {info['artist']})")
+        return {"path": str(out), "kind": "image", "zoom": 1.08, "id": spec["commons"], "query": spec["commons"],
+                "credit": f"{info['artist']} / {info['license']}", "url": info["page"], "source": "commons"}
     # 배경: 같은 사진을 꽉 채워 흐리게
     bg = raw.copy()
     s = max(W / bg.width, H / bg.height)
@@ -390,9 +401,31 @@ def card_frame(spec, out_dir, idx, W, H):
     return m
 
 
+def clip_media(spec, out_dir, idx):
+    """미리 고른 무료 스톡 영상(Pexels)을 그대로 씀. spec: {"id", "url", "by", "page", "ss"(시작 초)}"""
+    from .common import run
+
+    raw = Path(out_dir) / f"clip_{idx:03d}_raw.mp4"
+    with requests.get(spec["url"], headers={"User-Agent": "Mozilla/5.0"}, stream=True, timeout=120) as r:
+        r.raise_for_status()
+        with open(raw, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    out = raw
+    if spec.get("ss"):
+        out = Path(out_dir) / f"clip_{idx:03d}.mp4"
+        run(["ffmpeg", "-ss", str(spec["ss"]), "-i", str(raw), "-an", "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "18", str(out)])
+    log(f"고른 영상: {spec['id']} ({spec['by']})")
+    return {"path": str(out), "kind": "video", "id": f"v{spec['id']}", "query": "clip",
+            "credit": f"{spec['by']} (Pexels)", "url": spec["page"]}
+
+
 def scene_visual(sc, out_dir, idx, W, H):
-    """scene 에 image/card 가 있으면 그 화면을, 없으면 None."""
+    """scene 에 clip/image/card 가 있으면 그 화면을, 없으면 None."""
     m = None
+    if sc.get("clip"):
+        return clip_media(sc["clip"], out_dir, idx)
     if sc.get("card"):
         m = card_frame(sc["card"], out_dir, idx, W, H)
     elif sc.get("image"):
