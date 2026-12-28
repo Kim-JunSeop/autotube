@@ -38,7 +38,7 @@ def save_history(h):
 
 
 TIMINGS = {}  # name → 장면별 길이(초)
-SHORTS = {"width": 1080, "height": 1920, "lead": 0.12, "gap": 0.18, "tail": 0.35}
+SHORTS = {"width": 1080, "height": 1920, "lead": 0.12, "gap": 0.28, "tail": 0.3}
 
 
 def build_video(segments, work: Path, cfg: dict, style: str, voice: str, rate: str, bgm_dir=None,
@@ -50,7 +50,7 @@ def build_video(segments, work: Path, cfg: dict, style: str, voice: str, rate: s
     scene_files, durations = [], []
     for i, seg in enumerate(segments):
         log(f"장면 {i + 1}/{len(segments)} 제작 중")
-        lines = editor.narrate(seg["sentences"], voice, rate, work, f"{name}_seg{i:02d}")
+        lines = editor.narrate(seg["sentences"], voice, rate, work, f"{name}_seg{i:02d}", trim=fmt == "short")
         out, dur = editor.render_scene(seg["media"], lines, work / f"{name}_scene_{i:02d}.mp4", work, common,
                                        style, overlay_png=seg.get("overlay"), dim=seg.get("dim", 0.0))
         scene_files.append(out)

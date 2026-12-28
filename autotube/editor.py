@@ -14,12 +14,24 @@ ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv4
        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2"]
 
 
-def narrate(sentences, voice, rate, work: Path, prefix: str):
+def trim_silence(path, keep=0.06):
+    """음성 파일 앞뒤의 빈 소리를 잘라 냅니다 (문장 사이 쉼은 GAP 으로만 조절). 말 중간 쉼표는 그대로."""
+    path = Path(path)
+    tmp = path.with_name(path.stem + "_t" + path.suffix)
+    one = f"silenceremove=start_periods=1:start_threshold=-42dB:start_silence={keep}"
+    run(["ffmpeg", "-i", str(path), "-af", f"{one},areverse,{one},areverse", "-b:a", "192k", str(tmp)])
+    if probe_duration(tmp) > 0.3:
+        tmp.replace(path)
+
+
+def narrate(sentences, voice, rate, work: Path, prefix: str, trim=False):
     """문장마다 음성 파일을 만들고 (문장, 음성경로, 길이) 리스트 반환."""
     out = []
     for i, text in enumerate(sentences):
         p = work / f"{prefix}_s{i:02d}.mp3"
         synthesize(text, voice, rate, p)
+        if trim:
+            trim_silence(p)
         out.append((text, str(p), probe_duration(p)))
     return out
 

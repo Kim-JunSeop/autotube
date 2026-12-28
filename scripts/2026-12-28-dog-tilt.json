@@ -94,6 +94,19 @@
       ]
     },
     {
+      "image": {
+        "commons": "File:Mittelspitz LOF Malo, 2,5 months (2).jpg",
+        "full": true,
+        "focus": [
+          0.5,
+          0.3
+        ]
+      },
+      "sentences": [
+        "기울이는 방향도, 강아지마다 거의 정해져 있었어요."
+      ]
+    },
+    {
       "clip": {
         "id": "39995023",
         "url": "https://videos.pexels.com/video-files/39995023/17065906_1080_1920_30fps.mp4",
