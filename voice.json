@@ -1,13 +1,12 @@
 [
  {
-  "name": "spin_andrew",
+  "name": "knead",
   "voice": "en-US-AndrewNeural",
-  "text": "Why do dogs spin before they lie down? Their ancestors probably did it to flatten tall grass into a bed. And in one test, on a smooth floor, only nineteen percent of dogs spun. On shaggy carpet? Fifty-five percent! So, the lumpier the bed, the more they spin. Which means, if your dog spins ten times... he's judging your housekeeping."
+  "text": "Why do cats knead you like dough? It probably starts with milk. Kittens push on mom's belly to keep it flowing. Grown-up cats still do it when they feel safe. But their paws also have scent glands. So every squish leaves a tiny note: mine! Blanket? Mine! Sofa? Mine! Which means, if your cat kneads all night... that's not your house anymore."
  },
  {
-  "name": "spin_andrew_fast",
+  "name": "tilt",
   "voice": "en-US-AndrewNeural",
-  "rate": "+8%",
-  "text": "Why do dogs spin before they lie down? Their ancestors probably did it to flatten tall grass into a bed. And in one test, on a smooth floor, only nineteen percent of dogs spun. On shaggy carpet? Fifty-five percent! So, the lumpier the bed, the more they spin. Which means, if your dog spins ten times... he's judging your housekeeping."
+  "text": "Why do dogs tilt their heads at you? Scientists asked forty dogs to fetch toys by name. Regular dogs tilted two percent of the time. But the ones who actually learned the names? Forty-three percent! So a tilt may mean: I know that word! Which means, if your dog tilts all the way upside down... he's fluent in French."
  }
 ]

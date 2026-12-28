@@ -1,12 +1,13 @@
 """More critters for the kit: Cat (posed like Dog), Chick, Hamster, props."""
+import os, sys
 from pet import *
 from mathutils.bvhtree import BVHTree
-FONT = "/home/claude/pets/font/baloo-2-latin-800-normal.ttf"
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "font", "baloo-2-latin-800-normal.ttf")
 CP = {"tux": ("#3A3B47", "#FFFFFF", "#23242D", "#8BD450"), "ginger": ("#F4A64B", "#FFF3DE", "#D97A26", "#5FBF6A"), "grey": ("#9AA3B5", "#F5F7FA", "#6B7488", "#F5C542"), "siam": ("#F1E2CB", "#FFF9EE", "#6B4A3A", "#58B7F0")}
 class Cat(Dog):
     HIP = {"FL": (-.12, .23), "FR": (.12, .23), "BL": (-.13, -.25), "BR": (.13, -.25)}
     def __init__(s, pal="tux", collar="#F25F5C", name="cat"):
-        hx = CP[pal]; base, light, dark = [lin(c) for c in hx[:3]]; fur = mat("fur", vcol=True, rough=.75, sheen=.45, bump=.35, bscale=38, sss=.08); s.root = link(bpy.data.objects.new(name, None))
+        s.pal = pal; hx = CP[pal]; base, light, dark = [lin(c) for c in hx[:3]]; fur = mat("fur", vcol=True, rough=.75, sheen=.45, bump=.35, bscale=38, sss=.08); s.root = link(bpy.data.objects.new(name, None))
         s.body = blend(name + "_body", [((0, y, .0 + .02 * float(sm(np.array(y), -.2, .3))), (r, .25, r)) for y, r in zip(np.linspace(-.25, .24, 9), (.225, .222, .215, .208, .205, .208, .213, .218, .22))] + [((0, .31, .12), (.16, .17, .19)), ((0, .35, .18), (.145, .15, .16))], it=45, m=fur)
         st = lambda c: (sm(np.sin(c[:, 1] * 27), .45, .75) * sm(c[:, 2], .02, .12)) if pal in ("ginger", "grey") else np.zeros(len(c))
         s.bco = paint(s.body, lambda c: mixc(mixc(base, dark, st(c)), light, np.maximum(sm(-c[:, 2], .08, .15), sm(c[:, 1], .34, .43) * sm(.22 - c[:, 2], 0, .08)))).astype(np.float64)
@@ -47,9 +48,24 @@ class Cat(Dog):
         s.tag = ellipsoid("bell", (0, 0, 0), (.036, .036, .036), mat("tag", "#FFC93C", rough=.25, metal=.6)); s.tag.parent = s.collar; s.tag.location = (0, .185, -.03)
         for o in (s.body, s.head): o.parent = s.root
         s.pose()
-    def pose(s, pupil=1., **k):
+    def arcs(s):
+        s.arc = []; col = "#FFFFFF" if s.pal == "tux" else "#1B1416"
+        for sx in (-1, 1):
+            w = bpy.data.curves.new("arc", "CURVE"); w.dimensions = "3D"; w.bevel_depth = .0115; w.bevel_resolution = 4; q = w.splines.new("BEZIER"); q.bezier_points.add(4)
+            for p, (u, v) in zip(q.bezier_points, ((-.062, -.018), (-.036, .018), (0, .032), (.036, .018), (.062, -.018))):
+                h = s.bvh.ray_cast(Vector((sx * .135 + u, 1, .255 + v)), Vector((0, -1, 0)))[0] or Vector((sx * .135 + u, .25, .255 + v)); p.co = h + Vector((0, .006, 0)); p.handle_left_type = p.handle_right_type = "AUTO"
+            w.materials.append(mat("arcm" + col, col, rough=.5)); o = link(bpy.data.objects.new("arc", w)); o.parent = s.head; s.arc.append(o)
+    def pose(s, pupil=1., happy=False, **k):
+        if happy and not hasattr(s, "arc"): s.arcs()
         for p in s.pupils: p.scale = (pupil, 1, 1)
         super().pose(**k)
+        if hasattr(s, "arc"):
+            for o in s.arc: o.hide_render = not happy
+            for e in s.eyes:
+                e.hide_render = happy
+                for c_ in e.children: c_.hide_render = happy
+            if happy:
+                for L, _ in s.lids: L.hide_render = True
         for i, (b, sx) in enumerate(s.brows): b.location.z += .0
 def txt(body, size, col, ext=.01, bev=0., align="CENTER", rough=.4):
     cu = bpy.data.curves.new("t", "FONT"); cu.body = body; cu.size = size; cu.extrude = ext; cu.bevel_depth = bev; cu.bevel_resolution = 3; cu.align_x = align; cu.align_y = "CENTER"; cu.font = bpy.data.fonts.load(FONT, check_existing=True); cu.materials.append(mat("tx" + col, col, rough=rough, coat=.2)); o = link(bpy.data.objects.new("t", cu)); o.rotation_euler = (math.pi / 2, 0, math.pi); return o

@@ -1,1 +1,1 @@
-{"script":"spin.py","pct":100,"samples":24,"crf":13}
+{"eps":[{"script":"knead.py","name":"knead"},{"script":"tilt.py","name":"tilt","w":{"B":1.5}}],"pct":100,"samples":16,"crf":13}

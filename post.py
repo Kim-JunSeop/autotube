@@ -1,15 +1,34 @@
 import json, sys, subprocess, math, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
-from spin_time import *
+import importlib; globals().update({k: v for k, v in vars(importlib.import_module(sys.argv[3] if len(sys.argv) > 3 else 'spin_time')).items() if not k.startswith('__')})
 base, out = sys.argv[1], sys.argv[2]; W, H = 1080, 1920; FPS = 24
 F = lambda s: ImageFont.truetype("/home/claude/pets/font/baloo-2-latin-800-normal.ttf", s)
 ws = json.load(open(f"vo/{VO}.json")); CAP = []
-i = 0; rep = {"nineteen": "19%", "Fifty-five": "55%!"}; punct = {"down": "down?", "bed": "bed", "carpet": "carpet?", "test": "test,", "floor": "floor,", "times": "times...", "So": "So,", "means": "means,"}
+i = 0; rep = globals().get("REP", {"nineteen": "19%", "Fifty-five": "55%!"}); punct = globals().get("PUNCT") or {"down": "down?", "bed": "bed", "carpet": "carpet?", "test": "test,", "floor": "floor,", "times": "times...", "So": "So,", "means": "means,"}
 toks = []
 while i < len(ws):
     w, a, d = ws[i]
+    if (i in globals().get('AT', {})): toks.append([AT[i], a, a + d]); i += 1; continue
     if w in rep: toks.append([rep[w], a, ws[i + 1][1] + ws[i + 1][2]]); i += 2; continue
     toks.append([punct.get(w, w), a, a + d]); i += 1
+def auto(toks):
+    seg, cur = [], []
+    for x in toks:
+        cur.append(x)
+        if x[0][-1] in ".?!:,\u201d": seg.append(cur); cur = []
+    if cur: seg.append(cur)
+    G = []
+    for q in seg:
+        i = 0
+        while i < len(q):
+            n = 2; left = len(q) - i
+            if left == 3 and sum(len(x[0]) for x in q[i:]) <= 13: n = 3
+            elif left >= 3 and sum(len(x[0]) for x in q[i:i + 3]) <= 9: n = 3
+            if left - n == 1 and sum(len(x[0]) for x in q[i:]) <= 15: n = left
+            G.append(min(n, left)); i += n
+    return G
+GROUPS = auto(toks) if globals().get("GROUPS") is None else GROUPS
+print(" | ".join(" ".join(x[0] for x in toks[sum(GROUPS[:a]):sum(GROUPS[:a + 1])]) for a in range(len(GROUPS))))
 k = 0
 for n in GROUPS:
     g = toks[k:k + n]; k += n; CAP.append(g)
