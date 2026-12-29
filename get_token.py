@@ -32,6 +32,6 @@ print("\n=== GitHub 저장소 Settings → Secrets and variables → Actions 에
 print("YT_CLIENT_ID     =", info["client_id"])
 print("YT_CLIENT_SECRET =", info["client_secret"])
 print("YT_REFRESH_TOKEN =", creds.refresh_token)
-print("\n※ 댓글용: YT_REFRESH_TOKEN 값만 YT_REFRESH_TOKEN_NEWS_COMMENTS 라는 새 이름으로 등록 (Far Corner)")
+print("\n※ 댓글용: YT_REFRESH_TOKEN 값만 YT_REFRESH_TOKEN_NEWS_COMMENTS_FAR 라는 이름으로 등록 (Far Corner)")
 print("※ 업로드용 키를 바꿀 때만: 이름 끝에 채널을 붙여 '수정' (예: YT_REFRESH_TOKEN_KIDS)")
 print("\n※ 이 값들은 비밀번호와 같습니다. 다른 곳에 공유하지 마세요.")

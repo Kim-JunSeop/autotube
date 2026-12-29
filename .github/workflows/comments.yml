@@ -42,8 +42,8 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
           YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
-          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS_COMMENTS || secrets.YT_REFRESH_TOKEN_NEWS }}  # 댓글용 키가 따로 있으면 그것을 씀(업로드 키는 그대로)
-          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS_COMMENTS_FAR || secrets.YT_REFRESH_TOKEN_NEWS }}  # 댓글용 키가 따로 있으면 그것을 씀(업로드 키는 그대로)
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_NEWS_COMMENTS || secrets.YT_REFRESH_TOKEN_SHORT }}  # 이름은 NEWS지만 "세상의 모든 구조" 채널 키
           YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
           MODE: ${{ inputs.mode }}
           CH: ${{ inputs.channel }}
