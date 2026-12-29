@@ -26,7 +26,20 @@ if is_web:
     print(f"       http://localhost:{WEB_PORT}/\n")
 
 flow = InstalledAppFlow.from_client_config(raw, SCOPES)
-creds = flow.run_local_server(port=WEB_PORT if is_web else 0, access_type="offline", prompt="consent")
+creds = flow.run_local_server(port=WEB_PORT if is_web else 0, access_type="offline", prompt="select_account consent")
+
+# 어느 채널의 키인지 먼저 보여 준다(채널을 잘못 고른 채 등록하는 실수 방지)
+try:
+    from google.auth.transport.requests import AuthorizedSession
+    r = AuthorizedSession(creds).get("https://www.googleapis.com/youtube/v3/channels",
+                                     params={"part": "snippet", "mine": "true"}, timeout=20)
+    r.raise_for_status()
+    names = [c["snippet"]["title"] for c in r.json().get("items", [])]
+    print("\n##############################################")
+    print("  이 키의 채널:", ", ".join(names) or "채널 없음(다시 실행해 채널을 고르세요)")
+    print("##############################################")
+except Exception as e:  # noqa: BLE001
+    print("\n채널 이름을 확인하지 못했습니다:", type(e).__name__)
 
 print("\n=== GitHub 저장소 Settings → Secrets and variables → Actions 에 아래 3개를 등록하세요 ===\n")
 print("YT_CLIENT_ID     =", info["client_id"])

@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 OUT = Path("results")
 MAX_REPLIES, MAX_LEN = 10, 500
 # 토큰이 엉뚱한 채널 것이면 멈춘다(다른 채널 이름으로 답글이 달리는 사고 방지)
-EXPECT = {"news": "UCKKr0Fm9GzvB0eTvj8SQAMw", "kids": "UCuCjVGmVUazOVm5c4Q8mczw", "free": "UCzXKqqXc0x5wV20DXF-IRNQ"}
+EXPECT = {"news": "UCKKr0Fm9GzvB0eTvj8SQAMw", "kids": "UCuCjVGmVUazOVm5c4Q8mczw", "free": "UCzXKqqXc0x5wV20DXF-IRNQ",
+          "short": "UC9Q4HajJ_ZoG1AGlVQJKCLA"}
 
 
 def when(s):
