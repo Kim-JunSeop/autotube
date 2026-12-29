@@ -1,0 +1,61 @@
+name: comments
+# 우리 채널 댓글 확인(list, 읽기 전용) / 사용자가 승인한 답글 등록(reply). 수동 실행만.
+# 결과: comments-<채널>-<list|reply> 브랜치의 list.json / reply.json (실행 번호 run으로 이번 결과인지 확인)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "list(확인) / reply(승인한 답글 등록)"
+        type: choice
+        options: [list, reply]
+        default: list
+      channel:
+        description: "토큰 채널 (news = Far Corner)"
+        type: choice
+        options: [news, kids, short, free, shortflix]
+        default: news
+      days:
+        description: "최근 며칠 안의 댓글 (list)"
+        default: "30"
+      replies:
+        description: '승인한 답글 (reply): [{"id":"댓글ID","text":"답글"}]'
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: comments-${{ inputs.channel }}-${{ inputs.mode }}
+  cancel-in-progress: false
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_FREE: ${{ secrets.YT_REFRESH_TOKEN_FREE }}
+          YT_REFRESH_TOKEN_KIDS: ${{ secrets.YT_REFRESH_TOKEN_KIDS }}
+          YT_REFRESH_TOKEN_NEWS: ${{ secrets.YT_REFRESH_TOKEN_NEWS }}
+          YT_REFRESH_TOKEN_SHORT: ${{ secrets.YT_REFRESH_TOKEN_SHORT }}
+          YT_REFRESH_TOKEN_SHORTFLIX: ${{ secrets.YT_REFRESH_TOKEN_SHORTFLIX }}
+          MODE: ${{ inputs.mode }}
+          CH: ${{ inputs.channel }}
+          DAYS: ${{ inputs.days }}
+          REPLIES: ${{ inputs.replies }}
+        run: python tools/comments.py "$MODE" "$CH" "$DAYS"
+      - name: Push result
+        if: always()
+        env:
+          BR: comments-${{ inputs.channel }}-${{ inputs.mode }}
+        run: |
+          mkdir -p results && cd results && git init -q -b "$BR"
+          git config user.name "autotube-bot" && git config user.email "autotube-bot@users.noreply.github.com"
+          git add -A && git commit -qm "comments" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR"
