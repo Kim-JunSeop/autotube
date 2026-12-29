@@ -122,6 +122,16 @@ def main():
     for vid, want in cfg.get("videos", {}).items():
         v = yt.videos().list(part="snippet,localizations", id=vid).execute()["items"][0]
         sn = v["snippet"]
+        if want.get("remove_localizations"):  # only drops these languages; title, tags and schedule stay untouched
+            loc = {k: x for k, x in (v.get("localizations") or {}).items() if k not in want["remove_localizations"]}
+            if sn.get("defaultLanguage") not in loc:
+                print("FAIL video", vid, "default language missing, skipped"); continue
+            try:
+                yt.videos().update(part="localizations", body={"id": vid, "localizations": loc}).execute()
+                print("OK video", vid, "localizations now", list(loc))
+            except Exception as e:  # noqa: BLE001
+                print("FAIL video", vid, str(e)[:400])
+            continue
         snippet = {"title": sn["title"], "description": sn.get("description", ""),
                    "categoryId": want.get("categoryId", sn.get("categoryId")),
                    "tags": fit_tags(want.get("tags", sn.get("tags", []))),
