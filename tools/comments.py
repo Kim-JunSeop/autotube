@@ -15,6 +15,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 OUT = Path("results")
 MAX_REPLIES, MAX_LEN = 10, 500
+# 토큰이 엉뚱한 채널 것이면 멈춘다(다른 채널 이름으로 답글이 달리는 사고 방지)
+EXPECT = {"news": "UCKKr0Fm9GzvB0eTvj8SQAMw", "kids": "UCuCjVGmVUazOVm5c4Q8mczw", "free": "UCzXKqqXc0x5wV20DXF-IRNQ"}
 
 
 def when(s):
@@ -156,7 +158,11 @@ def main():
             raise ValueError("mode는 list 또는 reply")
         todo = parse(os.environ.get("REPLIES", "")) if mode == "reply" else None
         yt = _client(channel)
-        me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+        ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]
+        me = ch["id"]
+        rep["channel_title"], rep["channel_ok"] = ch["snippet"]["title"], EXPECT.get(channel, me) == me
+        if not rep["channel_ok"]:
+            raise PermissionError(f"토큰이 다른 채널 것임: {ch['snippet']['title']}")
         if mode == "list":
             rep.update(do_list(yt, me, channel, int(sys.argv[3]) if len(sys.argv) > 3 else 30))
         else:
