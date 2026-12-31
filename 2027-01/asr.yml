@@ -1,0 +1,22 @@
+name: wrt-asr
+on:
+  push:
+    branches: ["wrt/asr"]
+permissions:
+  contents: write
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir -p v out; git clone -q --depth 1 -b wrt-patch-out "$U" a; git clone -q --depth 1 -b wrt-merge-out "$U" b
+          cp a/excuse/out.mp4 v/excuse.mp4; cp b/promise/out.mp4 v/promise.mp4; cp b/stuck/out.mp4 v/stuck.mp4
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper && python asr.py
+          cd out && git init -q -b wrt-asr-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          git add -A && git commit -qm "asr" && git push -qf "$U" wrt-asr-out
