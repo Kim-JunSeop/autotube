@@ -1,0 +1,96 @@
+{
+ "cast": {
+  "kai": "kai",
+  "teach": "teacher",
+  "leo": "red"
+ },
+ "beats": [
+  {
+   "text": "Kai doesn't have a dog. He does now.",
+   "set": "classroom",
+   "look": {
+    "desk_x": [
+     -14.0,
+     -8.0,
+     8.0,
+     14.0
+    ]
+   },
+   "place": {
+    "kai": [
+     3.0,
+     3.0,
+     10
+    ],
+    "teach": [
+     -3.6,
+     2.8,
+     -20
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog:paper",
+     "scale": 3.9,
+     "at": [
+      -0.2,
+      -7.2,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 130,
+      "rarm.raise": 20,
+      "larm.raise": 30
+     },
+     "keep": true,
+     "face": "shock"
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      -0.2,
+      0.0,
+      -0.2
+     ],
+     "size": [
+      11.6,
+      2.0,
+      12.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

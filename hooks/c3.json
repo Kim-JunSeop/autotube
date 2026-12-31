@@ -1,0 +1,200 @@
+{
+ "cast": {
+  "ben": "ben",
+  "leo": "red",
+  "teach": "teacher"
+ },
+ "beats": [
+  {
+   "text": "Ben said aliens took his homework. Then they took Ben.",
+   "set": "school_front",
+   "place": {
+    "ben": [
+     0,
+     0.4,
+     0
+    ],
+    "leo": [
+     4.0,
+     2.2,
+     24
+    ],
+    "teach": [
+     -4.1,
+     2.2,
+     -24
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "flying": {
+    "ben": 3.4
+   },
+   "props": [
+    {
+     "prop": "ufo",
+     "name": "ufo",
+     "pos": [
+      0,
+      0.2,
+      11.4
+     ]
+    },
+    {
+     "prop": "beam",
+     "name": "beam",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "scale": 0.9
+    },
+    {
+     "prop": "homework",
+     "name": "paper1",
+     "pos": [
+      2.3,
+      2.0,
+      7.4
+     ],
+     "path": [
+      [
+       0,
+       2.3,
+       2.0,
+       20,
+       7.4,
+       -72
+      ],
+      [
+       3,
+       2.3,
+       2.0,
+       20,
+       7.4,
+       -72
+      ]
+     ]
+    },
+    {
+     "prop": "homework",
+     "name": "paper2",
+     "pos": [
+      -2.5,
+      1.6,
+      5.0
+     ],
+     "path": [
+      [
+       0,
+       -2.5,
+       1.6,
+       -25,
+       5.0,
+       -80
+      ],
+      [
+       3,
+       -2.5,
+       1.6,
+       -25,
+       5.0,
+       -80
+      ]
+     ]
+    },
+    {
+     "prop": "homework",
+     "name": "paper3",
+     "pos": [
+      -1.6,
+      2.2,
+      9.2
+     ],
+     "path": [
+      [
+       0,
+       -1.6,
+       2.2,
+       -10,
+       9.2,
+       -60
+      ],
+      [
+       3,
+       -1.6,
+       2.2,
+       -10,
+       9.2,
+       -60
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       96,
+       96
+      ],
+      "legs.raise": [
+       24,
+       24
+      ],
+      "head.nod": -8
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": 0,
+     "pose": "point",
+     "keep": true,
+     "face": "shock"
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      0,
+      1.0,
+      0.2
+     ],
+     "size": [
+      10.6,
+      2.0,
+      14.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

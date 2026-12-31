@@ -1,0 +1,168 @@
+{
+ "cast": {
+  "dad": "dad",
+  "mom": "mom",
+  "leo": "red"
+ },
+ "beats": [
+  {
+   "text": "One bite, and Dad was a donut.",
+   "set": "kitchen",
+   "place": {
+    "dad": [
+     0,
+     1.6,
+     0
+    ],
+    "mom": [
+     -4.3,
+     0.6,
+     -20
+    ],
+    "leo": [
+     4.3,
+     0.6,
+     20
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       74,
+       74
+      ],
+      "arms.swing": [
+       12,
+       12
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "become",
+     "at": 0.3,
+     "item": "donut"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0.2,
+     "pose": {
+      "arms.raise": [
+       70,
+       70
+      ],
+      "arms.swing": [
+       60,
+       60
+      ],
+      "legs.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": -22
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0.2,
+     "pose": {
+      "arms.raise": [
+       70,
+       70
+      ],
+      "arms.swing": [
+       60,
+       60
+      ],
+      "legs.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": -22
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "tilt",
+     "at": 0.0,
+     "pitch": -16,
+     "z": 0.9
+    },
+    {
+     "who": "leo",
+     "do": "tilt",
+     "at": 0.0,
+     "pitch": -16,
+     "z": 0.9
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      0,
+      1.2,
+      -0.4
+     ],
+     "size": [
+      11.4,
+      2.0,
+      9.4
+     ]
+    }
+   ],
+   "fireworks": [
+    {
+     "at": 0.3,
+     "pos": [
+      0,
+      0.9,
+      4.7
+     ],
+     "color": "#ff7ab8",
+     "radius": 5.2,
+     "n": 30,
+     "size": 0.75
+    },
+    {
+     "at": 0.3,
+     "pos": [
+      0,
+      0.9,
+      4.7
+     ],
+     "color": "#ffd23f",
+     "radius": 4.0,
+     "n": 16,
+     "size": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "cast": {
+  "dad": "dad",
+  "mom": "mom",
+  "leo": "red"
+ },
+ "beats": [
+  {
+   "text": "My dad is a donut.",
+   "set": "kitchen",
+   "place": {
+    "dad": [
+     0,
+     1.6,
+     0
+    ],
+    "mom": [
+     -4.3,
+     0.6,
+     -20
+    ],
+    "leo": [
+     4.3,
+     0.6,
+     20
+    ]
+   },
+   "wear": {
+    "dad": "donut"
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       74,
+       74
+      ],
+      "arms.swing": [
+       12,
+       12
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      0,
+      1.2,
+      -0.4
+     ],
+     "size": [
+      11.0,
+      2.0,
+      9.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

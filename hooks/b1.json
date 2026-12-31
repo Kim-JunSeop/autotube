@@ -1,0 +1,554 @@
+{
+ "cast": {
+  "jax": "jax",
+  "nora": "nora",
+  "zoe": "zoe",
+  "theo": "theo",
+  "kai": "kai",
+  "lily": "lily",
+  "tess": "tess",
+  "milo": "milo",
+  "ivy": "dex",
+  "leo": "red",
+  "mia": "mia",
+  "teach": "teacher"
+ },
+ "beats": [
+  {
+   "text": "Nine kids said one word. Now they're one blob.",
+   "set": "school_hall",
+   "place": {
+    "jax": [
+     -3.3,
+     0.6,
+     -14
+    ],
+    "zoe": [
+     -1.1,
+     1.2,
+     -4
+    ],
+    "theo": [
+     1.1,
+     1.2,
+     4
+    ],
+    "kai": [
+     3.3,
+     0.6,
+     14
+    ],
+    "lily": [
+     -2.9,
+     0.2,
+     -6
+    ],
+    "tess": [
+     0.0,
+     0.7,
+     0
+    ],
+    "milo": [
+     2.9,
+     0.2,
+     6
+    ],
+    "nora": [
+     -1.9,
+     -0.4,
+     4
+    ],
+    "ivy": [
+     2.1,
+     -0.6,
+     -4
+    ],
+    "teach": [
+     -6.0,
+     3.4,
+     -34
+    ],
+    "leo": [
+     6.0,
+     3.4,
+     34
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       20
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "jax",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": -9,
+     "z": 0.0,
+     "wob": 4
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       18,
+       30
+      ],
+      "arms.swing": [
+       30,
+       60
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "zoe",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": -3,
+     "z": 0.0,
+     "wob": 4
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       70,
+       20
+      ],
+      "arms.raise": [
+       10,
+       30
+      ]
+     },
+     "keep": true,
+     "face": "dizzy"
+    },
+    {
+     "who": "theo",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": 4,
+     "z": 0.0,
+     "wob": 4
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       20,
+       62
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": 10,
+     "z": 0.0,
+     "wob": 4
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       80,
+       40
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "lily",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": -70,
+     "z": 3.7,
+     "wob": 4
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       96,
+       96
+      ]
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "tess",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": 5,
+     "z": 3.75,
+     "wob": 4
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       40,
+       84
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": 74,
+     "z": 3.6,
+     "wob": 4
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       70,
+       70
+      ]
+     },
+     "keep": true,
+     "face": "dizzy"
+    },
+    {
+     "who": "nora",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": 82,
+     "z": 6.05,
+     "wob": 4
+    },
+    {
+     "who": "ivy",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       88,
+       60
+      ],
+      "arms.swing": [
+       20,
+       40
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "ivy",
+     "do": "tilt",
+     "at": 0,
+     "pitch": 0,
+     "roll": -84,
+     "z": 5.9,
+     "wob": 4
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "scream"
+    }
+   ],
+   "contacts": [
+    [
+     "jax",
+     "zoe",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "theo",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "kai",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "lily",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "tess",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "ivy",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "theo",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "kai",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "lily",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "tess",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "ivy",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "kai",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "lily",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "tess",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "ivy",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "lily",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "tess",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "ivy",
+     0,
+     "end"
+    ],
+    [
+     "lily",
+     "tess",
+     0,
+     "end"
+    ],
+    [
+     "lily",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "lily",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "lily",
+     "ivy",
+     0,
+     "end"
+    ],
+    [
+     "tess",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "tess",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "tess",
+     "ivy",
+     0,
+     "end"
+    ],
+    [
+     "milo",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "milo",
+     "ivy",
+     0,
+     "end"
+    ],
+    [
+     "nora",
+     "ivy",
+     0,
+     "end"
+    ]
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      0,
+      0.6,
+      -0.4
+     ],
+     "size": [
+      11.6,
+      2.0,
+      13.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

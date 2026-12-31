@@ -1,0 +1,163 @@
+{
+ "cast": {
+  "jax": "jax",
+  "nora": "nora",
+  "zoe": "zoe",
+  "theo": "theo",
+  "kai": "kai",
+  "lily": "lily",
+  "tess": "tess",
+  "milo": "milo",
+  "ivy": "dex",
+  "leo": "red",
+  "mia": "mia",
+  "teach": "teacher"
+ },
+ "beats": [
+  {
+   "text": "They both said hi. Now they're stuck.",
+   "set": "school_hall",
+   "place": {
+    "jax": [
+     1.02,
+     2.6,
+     -16
+    ],
+    "nora": [
+     -1.02,
+     2.6,
+     16
+    ],
+    "leo": [
+     4.4,
+     -0.6,
+     22
+    ],
+    "mia": [
+     -4.4,
+     -0.6,
+     -22
+    ],
+    "teach": [
+     0.0,
+     -4.2,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.raise": 78,
+      "rarm.swing": 60,
+      "larm.raise": 10,
+      "head.tilt": -12
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.raise": 78,
+      "larm.swing": 60,
+      "rarm.raise": 10,
+      "head.tilt": 12
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "jax",
+     "do": "tilt",
+     "at": 0,
+     "roll": 9
+    },
+    {
+     "who": "nora",
+     "do": "tilt",
+     "at": 0,
+     "roll": -9
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "shock"
+    }
+   ],
+   "contacts": [
+    [
+     "jax",
+     "nora",
+     0,
+     "end"
+    ]
+   ],
+   "bursts": [
+    {
+     "at": 0.86,
+     "pos": [
+      0,
+      3.6,
+      5.0
+     ],
+     "radius": 2.6,
+     "n": 13,
+     "frames": 5
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      0,
+      2.0,
+      -0.4
+     ],
+     "size": [
+      9.6,
+      2.0,
+      9.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

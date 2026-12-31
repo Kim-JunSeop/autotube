@@ -1,0 +1,146 @@
+{
+ "cast": {
+  "dad": "dad",
+  "mom": "mom",
+  "leo": "red",
+  "kai": "kai",
+  "gran": "grandma"
+ },
+ "beats": [
+  {
+   "text": "Dad, don't eat that donut.",
+   "set": "kitchen",
+   "place": {
+    "dad": [
+     -0.5,
+     2.2,
+     4
+    ],
+    "leo": [
+     2.4,
+     1.0,
+     46
+    ],
+    "kai": [
+     5.3,
+     -1.0,
+     18
+    ],
+    "gran": [
+     -4.2,
+     -0.9,
+     -14
+    ]
+   },
+   "wear": {
+    "kai": "gamepad",
+    "gran": "mug"
+   },
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "donut_box",
+     "name": "box",
+     "on": "kitchen_table",
+     "x": 0,
+     "y": -4.6
+    }
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "hold",
+     "at": 0,
+     "item": "donut",
+     "arm": "down"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 80,
+      "rarm.twist": 10,
+      "rarm.raise": 2,
+      "head.nod": 10,
+      "larm.swing": 30,
+      "larm.raise": 24
+     },
+     "keep": true,
+     "face": "love"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       96,
+       96
+      ],
+      "arms.twist": [
+       -6,
+       10
+      ],
+      "torso.pitch": -6
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       74,
+       74
+      ],
+      "arms.swing": [
+       12,
+       12
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "scream"
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      0.5,
+      1.0,
+      -0.6
+     ],
+     "size": [
+      11.2,
+      2.0,
+      10.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

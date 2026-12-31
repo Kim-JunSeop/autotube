@@ -1,0 +1,113 @@
+{
+ "cast": {
+  "teach": "teacher",
+  "leo": "red",
+  "zoe": "zoe"
+ },
+ "beats": [
+  {
+   "text": "Where's your homework? Be careful what you say.",
+   "set": "classroom",
+   "look": {
+    "desk_x": [
+     -14.0,
+     -8.6,
+     8.6,
+     14.0
+    ]
+   },
+   "place": {
+    "leo": [
+     1.4,
+     2.6,
+     8
+    ],
+    "teach": [
+     -3.5,
+     3.0,
+     -52
+    ],
+    "zoe": [
+     5.0,
+     -0.6,
+     16
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "bugs": {
+    "zoe": 1
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog:paper",
+     "scale": 3.1,
+     "at": [
+      -0.9,
+      -7.4,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "shrug",
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 92,
+      "rarm.raise": 0,
+      "larm.raise": 26,
+      "larm.twist": 22
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "keep": true,
+     "face": "dizzy"
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      0.2,
+      1.0,
+      -0.3
+     ],
+     "size": [
+      11.4,
+      2.0,
+      10.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}
