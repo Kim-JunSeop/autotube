@@ -276,7 +276,7 @@
      "do": "hold",
      "at": 0,
      "item": "cookie",
-     "until": "w8",
+     "until": "w8+0.16",
      "arm": "down"
     },
     {
@@ -348,13 +348,13 @@
     {
      "who": "gran",
      "do": "become",
-     "at": "w8",
+     "at": "w8+0.16",
      "item": "cookie"
     },
     {
      "who": "gran",
      "do": "pose",
-     "at": "w8",
+     "at": "w8+0.16",
      "pose": {
       "larm.swing": 12,
       "larm.raise": 74,
@@ -393,7 +393,7 @@
     {
      "who": "mayor",
      "do": "pose",
-     "at": "w8+0.08",
+     "at": "w8+0.22",
      "pose": "both_arms_up",
      "keep": true,
      "face": "shock"
@@ -401,7 +401,7 @@
     {
      "who": "theo",
      "do": "pose",
-     "at": "w8+0.08",
+     "at": "w8+0.22",
      "pose": "hands_on_head",
      "keep": true,
      "face": "scream"
@@ -409,16 +409,16 @@
     {
      "who": "mayor",
      "do": "backwards",
-     "at": "w8+0.1",
-     "dist": 1.6,
-     "dur": 0.35
+     "at": "w8+0.24",
+     "dist": 1.4,
+     "dur": 0.3
     },
     {
      "who": "theo",
      "do": "backwards",
-     "at": "w8+0.1",
-     "dist": 1.6,
-     "dur": 0.35
+     "at": "w8+0.24",
+     "dist": 1.4,
+     "dur": 0.3
     }
    ],
    "signs": [
@@ -427,7 +427,7 @@
      "over": "gran",
      "z": 7.0,
      "show": 0.05,
-     "hide": "w8",
+     "hide": "w8+0.16",
      "size": 0.72
     }
    ],
@@ -478,13 +478,13 @@
      "amount": 0.2
     },
     {
-     "at": "w8-0.06",
+     "at": "w8+0.06",
      "on": "prop:h",
      "size": "medium",
      "height": "chest",
      "az": 0,
      "move": "hold",
-     "kick": "w8"
+     "kick": "w8+0.16"
     }
    ],
    "cap_y": 0.72,
@@ -3242,18 +3242,18 @@
       -1.5,
       0
      ],
-     "show": "w3+0.36",
+     "show": "w3+0.46",
      "scale_keys": [
       [
-       "w3+0.36",
+       "w3+0.46",
        0.35
       ],
       [
-       "w3+0.56",
+       "w3+0.66",
        1.12
       ],
       [
-       "w3+0.7",
+       "w3+0.8",
        1.0
       ]
      ]
@@ -3342,7 +3342,7 @@
     {
      "who": "leo",
      "do": "hide",
-     "at": "w3+0.36"
+     "at": "w3+0.46"
     },
     {
      "who": "dad",
@@ -3359,7 +3359,7 @@
     {
      "who": "dad",
      "do": "launch",
-     "at": "w3+0.44",
+     "at": "w3+0.54",
      "by": [
       2.2,
       1.2,
@@ -3392,7 +3392,7 @@
     {
      "who": "mom",
      "do": "launch",
-     "at": "w3+0.44",
+     "at": "w3+0.54",
      "by": [
       -2.2,
       1.2,
@@ -3425,7 +3425,7 @@
    ],
    "bursts": [
     {
-     "at": "w3+0.36",
+     "at": "w3+0.46",
      "pos": [
       0,
       3.0,
@@ -3438,7 +3438,7 @@
    ],
    "fireworks": [
     {
-     "at": "w3+0.36",
+     "at": "w3+0.46",
      "pos": [
       0,
       -5,
@@ -3454,13 +3454,8 @@
    "sfx": [
     [
      "roar",
-     "w3+0.42",
+     "w3+0.52",
      1.25
-    ],
-    [
-     "rise",
-     "w2",
-     0.5
     ]
    ],
    "frames": [
@@ -3502,13 +3497,13 @@
      "amount": 0.25
     },
     {
-     "at": "w3+0.32",
+     "at": "w3+0.42",
      "on": "prop:w",
      "size": "medium",
      "height": "chest",
      "az": 0,
      "move": "hold",
-     "kick": "w3+0.42"
+     "kick": "w3+0.52"
     }
    ],
    "cap_y": 0.72,
@@ -3586,8 +3581,8 @@
    "sfx": [
     [
      "roar",
-     "w2",
-     0.7
+     "w2+0.12",
+     0.4
     ]
    ],
    "frames": [
@@ -3657,14 +3652,15 @@
       -12.5,
       0
      ],
-     "show": "w5",
+     "show": "w6-0.08",
+     "z_ease": "in",
      "z_keys": [
       [
-       "w5",
+       "w6-0.08",
        30
       ],
       [
-       "w6",
+       "w6+0.28",
        0
       ]
      ]
@@ -3697,14 +3693,14 @@
     {
      "who": "ben",
      "do": "launch",
-     "at": "w6+0.02",
+     "at": "w6+0.3",
      "by": [
       0,
       0,
       0
      ],
      "peak": 3.0,
-     "dur": 0.62,
+     "dur": 0.6,
      "pose": {
       "larm.swing": 60,
       "larm.raise": 70,
@@ -3725,12 +3721,13 @@
        0
       ]
      },
-     "face": "scream"
+     "face": "scream",
+     "quiet": false
     },
     {
      "who": "ben",
      "do": "pose",
-     "at": "w6+0.75",
+     "at": "w6+0.9",
      "pose": "hands_on_head",
      "keep": true,
      "face": "scream"
@@ -3761,14 +3758,14 @@
     {
      "who": "zoe",
      "do": "launch",
-     "at": "w6+0.02",
+     "at": "w6+0.3",
      "by": [
       0,
       0,
       0
      ],
      "peak": 3.6,
-     "dur": 0.62,
+     "dur": 0.6,
      "pose": {
       "larm.swing": 60,
       "larm.raise": 70,
@@ -3789,12 +3786,13 @@
        0
       ]
      },
-     "face": "scream"
+     "face": "scream",
+     "quiet": true
     },
     {
      "who": "zoe",
      "do": "pose",
-     "at": "w6+0.75",
+     "at": "w6+0.9",
      "pose": "hands_on_head",
      "keep": true,
      "face": "scream"
@@ -3825,14 +3823,14 @@
     {
      "who": "nora",
      "do": "launch",
-     "at": "w6+0.02",
+     "at": "w6+0.3",
      "by": [
       0,
       0,
       0
      ],
      "peak": 3.0,
-     "dur": 0.62,
+     "dur": 0.6,
      "pose": {
       "larm.swing": 60,
       "larm.raise": 70,
@@ -3853,12 +3851,13 @@
        0
       ]
      },
-     "face": "scream"
+     "face": "scream",
+     "quiet": true
     },
     {
      "who": "nora",
      "do": "pose",
-     "at": "w6+0.75",
+     "at": "w6+0.9",
      "pose": "hands_on_head",
      "keep": true,
      "face": "scream"
@@ -3889,14 +3888,14 @@
     {
      "who": "theo",
      "do": "launch",
-     "at": "w6+0.02",
+     "at": "w6+0.3",
      "by": [
       0,
       0,
       0
      ],
      "peak": 3.6,
-     "dur": 0.62,
+     "dur": 0.6,
      "pose": {
       "larm.swing": 60,
       "larm.raise": 70,
@@ -3917,12 +3916,13 @@
        0
       ]
      },
-     "face": "scream"
+     "face": "scream",
+     "quiet": true
     },
     {
      "who": "theo",
      "do": "pose",
-     "at": "w6+0.75",
+     "at": "w6+0.9",
      "pose": "hands_on_head",
      "keep": true,
      "face": "scream"
@@ -3931,18 +3931,18 @@
    "sfx": [
     [
      "boom",
-     "w6",
-     1.2
+     "w6+0.28",
+     1.3
     ],
     [
      "fall",
      "w4",
-     0.5
+     0.3
     ]
    ],
    "bursts": [
     {
-     "at": "w6",
+     "at": "w6+0.28",
      "pos": [
       0,
       -5,
@@ -3976,7 +3976,7 @@
      "height": "chest",
      "az": 0,
      "move": "hold",
-     "kick": "w6"
+     "kick": "w6+0.28"
     }
    ],
    "cap_y": 0.565,
@@ -4217,8 +4217,8 @@
    "sfx": [
     [
      "roar",
-     "w2+0.05",
-     1.0
+     "w2+0.3",
+     0.9
     ]
    ],
    "frames": [
@@ -4429,13 +4429,13 @@
    "sfx": [
     [
      "roar",
-     "w5+0.15",
-     1.1
+     "w5+0.46",
+     1.0
     ],
     [
      "boing",
-     "w5+0.42",
-     0.5
+     "w5+0.5",
+     0.4
     ],
     [
      "boom",

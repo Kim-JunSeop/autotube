@@ -17042,6 +17042,24 @@ I1OJWx2MG~7cmMzZ
 literal 0
 HcmV?d00001
 
+diff --git a/audio_tools/mix.py b/audio_tools/mix.py
+index 1e10151..519d479 100644
+--- a/audio_tools/mix.py
++++ b/audio_tools/mix.py
+@@ -29,7 +29,12 @@ SFX = {
+     'tick': lambda: tone(2400, 0.04, 0.001, (1,)) * 0.5,
+ }
+ def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. Deliberately simple and quiet.
+-    out = np.zeros(int(d * SR) + SR); beat = 60 / 112; chords = [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]]
++    # 2027-01: every clip gets its own key, tempo and chord order (from the clip's folder name), same soft sound
++    C = dict(I=[261.6, 329.6, 392.0], V=[196.0, 246.9, 293.7], vi=[220.0, 261.6, 329.6], IV=[174.6, 220.0, 261.6], iii=[164.8, 196.0, 246.9], ii=[146.8, 174.6, 220.0])
++    hs = sum((i + 1) * ord(c) for i, c in enumerate(os.path.basename(os.getcwd())))
++    prog = (("I", "V", "vi", "IV"), ("I", "vi", "IV", "V"), ("vi", "IV", "I", "V"), ("I", "iii", "IV", "V"), ("I", "IV", "ii", "V"))[hs % 5]
++    key = 2 ** (((hs // 5) % 7 - 3) / 12); chords = [[f * key for f in C[p]] for p in prog]
++    out = np.zeros(int(d * SR) + SR); beat = 60 / (104 + (hs // 35) % 6 * 4)
+     def put(x, t, g=1.0):
+         i = int(t * SR)
+         if i < len(out): n = min(len(x), len(out) - i); out[i:i + n] += x[:n] * g
 diff --git a/bounce/core/anim.py b/bounce/core/anim.py
 index c747333..79179c6 100644
 --- a/bounce/core/anim.py
@@ -18388,7 +18406,7 @@ index 07ab880..0b956ad 100644
  
  def update_effects(frame, data, fr):
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..a8cf0f8 100644
+index 5d795e3..9e8f342 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -115,6 +115,8 @@ def frames_of(t0, t1):
@@ -18400,7 +18418,28 @@ index 5d795e3..a8cf0f8 100644
      if isinstance(v, (int, float)):
          return max(0.0, b["_t0"] - T0 + v)
      m = re.match(r"w(\d+)\s*([+-]\s*[\d.]+)?$", str(v).strip())
-@@ -280,7 +282,7 @@ def add_turkeys(S, b, at, actors):
+@@ -264,7 +266,9 @@ def add_turkeys(S, b, at, actors):
+         sk = [(at(w), v) for w, v in tk.get("scale_keys", [])]
+         hov = tk.get("hover", 0.0)
+         if zk or sk or hov:
+-            def _lerp(ks, t, dflt):
++            zin = tk.get("z_ease") == "in"           # "in" = accelerating fall (a stomp), not a soft landing
++
++            def _lerp(ks, t, dflt, hard=False):
+                 if not ks:
+                     return dflt
+                 if t <= ks[0][0]:
+@@ -272,15 +276,15 @@ def add_turkeys(S, b, at, actors):
+                 for (ta, va), (tb, vb) in zip(ks, ks[1:]):
+                     if ta <= t <= tb:
+                         u = (t - ta) / max(1e-6, tb - ta)
+-                        u = u * u * (3 - 2 * u)
++                        u = u * u if hard else u * u * (3 - 2 * u)
+                         return va + (vb - va) * u
+                 return ks[-1][1]
+             base = tk.get("scale", 1.0)
+-            keys = [(t, x_, y_, yw, (_lerp(zk, t, z) if zk else z) + hov * math.sin(t * 2 * math.pi * 1.4), pt,
++            keys = [(t, x_, y_, yw, (_lerp(zk, t, z, zin) if zk else z) + hov * math.sin(t * 2 * math.pi * 1.4), pt,
                       base * _lerp(sk, t, 1.0))
                      for (t, x_, y_, yw, z, pt) in keys]
          S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=tk.get("scale", 1.0), path=keys,
@@ -18409,7 +18448,7 @@ index 5d795e3..a8cf0f8 100644
          out[tk["id"]] = (x, y)
      return out
  
-@@ -338,6 +340,149 @@ def add_followers(S, b, at, actors, cast, seed):
+@@ -338,6 +342,149 @@ def add_followers(S, b, at, actors, cast, seed):
                         scene=S, stop_at_end=False)
  
  
@@ -18559,7 +18598,7 @@ index 5d795e3..a8cf0f8 100644
  # ------------------------------------------------------------------ sinking (heavy = sinks into the floor)
  
  def _sink_layer(a):
-@@ -362,6 +507,52 @@ def _sink_layer(a):
+@@ -362,6 +509,52 @@ def _sink_layer(a):
          return {"root.z": -d} if d else {}
  
  
@@ -18612,7 +18651,7 @@ index 5d795e3..a8cf0f8 100644
  # ------------------------------------------------------------------ cooties: bug stages + flying (2026-11-19)
  # a.bug_keys [(t, stage, dur)] -> baked "bug" (0..3): 0-1 green spots climb the body (arm, torso, legs, head),
  # 2 = antennae pop out, 3 = wings (flapping). Rendered by blender_render (_bug_kit).
-@@ -478,6 +669,9 @@ def build_beat(plan, i):
+@@ -478,6 +671,9 @@ def build_beat(plan, i):
          if name in actors:
              actors[name].fly_start = float(h)
              fly_to(actors[name], 0.0, float(h), 0.0)
@@ -18622,7 +18661,7 @@ index 5d795e3..a8cf0f8 100644
      at = lambda v: _at(b, v, T0)  # noqa: E731
      dur = S.duration
      busy, falls, walkers, reactions = set(), [], [], []
-@@ -524,6 +718,9 @@ def build_beat(plan, i):
+@@ -524,6 +720,9 @@ def build_beat(plan, i):
          elif verb == "backwards":
              backwards(a, t, t + d.get("dur", 1.4), d.get("dist", 5.0))
          elif verb == "get_up":
@@ -18632,7 +18671,7 @@ index 5d795e3..a8cf0f8 100644
              FL.get_up(a, t, scene=S)
          elif verb == "help_up":
              tg = actors[d["target"]]
-@@ -622,7 +819,7 @@ def build_beat(plan, i):
+@@ -622,7 +821,7 @@ def build_beat(plan, i):
              if on == "floor":
                  st_ = dict(h=0.0)
              else:
@@ -18641,7 +18680,7 @@ index 5d795e3..a8cf0f8 100644
              st_["box"] = False
              done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
              if on.startswith("swing"):
-@@ -753,6 +950,92 @@ def build_beat(plan, i):
+@@ -753,6 +952,92 @@ def build_beat(plan, i):
              a.show(t, False)
              S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=6, area=1.6)
              S.effect(t, "sfx", name="ui_pop", gain=0.5)
@@ -18734,7 +18773,7 @@ index 5d795e3..a8cf0f8 100644
          elif verb == "show":
              a.visible = [(0.0, False), (t, True)]
          else:
-@@ -785,6 +1068,7 @@ def build_beat(plan, i):
+@@ -785,6 +1070,7 @@ def build_beat(plan, i):
              A.pose(actors[d["who"]], tr, "neutral")
      add_turkeys(S, b, at, actors)
      add_followers(S, b, at, actors, cast, i)
@@ -18742,7 +18781,7 @@ index 5d795e3..a8cf0f8 100644
      for (na, nb, c0, c1) in b.get("contacts", []):  # intended touching: [["kai", "red", "w8", "w12"]] (holding hands)
          _contact(S, actors[na], actors[nb], at(c0), at(c1) if c1 != "end" else dur)
      for fr in b.get("frames", []):                   # invisible framing box for "prop:<name>" shots (aerials):
-@@ -845,8 +1129,21 @@ def build_beat(plan, i):
+@@ -845,8 +1131,21 @@ def build_beat(plan, i):
              crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
      if b.get("bus") is not None:
          bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
