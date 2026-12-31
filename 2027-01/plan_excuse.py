@@ -57,10 +57,10 @@ b.append(dict(set='classroom',look=dict(desk_x=[-15,-10,10,15],window='sun'),pla
  sfx=[['ding','w7+0.32',.4]],frames=[fr('h',0,2.6,10.6,top=5.9,ground=.74),fr('l',0,3.0,7.6,top=5.9,at=.37)],shots=[sh('h',move='push',amount=.14),sh('l','w6-0.04',punch='w7')],cap_y=.70))
 # 6 "We have nine dogs now."
 coats=['#c58a50','#f3efe6','#3b3b44','#e3a857','#8a5a3a','#b9bec9','#f0c98a','#6b4a35','#d9d2c3']
-pos=[(0,-7.4,3.7,0),(6.6,-5.4,2.9,-14),(-6.6,-5.4,2.9,14),(4.9,-13.5,4.7,-8),(-4.9,-13.5,4.7,8),(-4.4,8.8,1.35,16),(4.5,9.0,1.4,-16),(-1.6,10.4,1.15,8),(1.7,10.2,1.2,-8)]
+pos=[(0,-8.6,3.8,0),(6.6,-5.4,2.9,-14),(-6.6,-5.4,2.9,14),(4.9,-13.5,4.7,-8),(-4.9,-13.5,4.7,8),(-4.4,8.8,1.35,16),(4.5,9.0,1.4,-16),(-1.6,10.4,1.15,8),(1.7,10.2,1.2,-8)]
 b.append(dict(set='school_front',place=dict(leo=[0,3.8,0],mia=[4.0,3.0,10],theo=[-4.0,3.0,-10]),
  turkeys=[dict(id='d%d'%i,style='dog:'+c,scale=s_,at=[x,y,yaw],front=True,show=round(.02+.055*i,3),scale_keys=[[round(.02+.055*i,3),.3],[round(.12+.055*i,3),1.15],[round(.2+.055*i,3),1.0]],
-   z_keys=[[round(.2+.055*i+.12*k,3),(0.8 if k%2 else 0)*(1 if k<11 else 0)] for k in range(12)],pecks=[.75+.09*i,1.2+.07*i]) for i,((x,y,s_,yaw),c) in enumerate(zip(pos,coats))],
+   z_keys=[[round(.2+.055*i+.12*k,3),(0.8 if k%2 else 0)*(1 if k<11 else 0)] for k in range(12)],pecks=[.75+.09*(i-5),1.25+.07*(i-5)] if i>=5 else []) for i,((x,y,s_,yaw),c) in enumerate(zip(pos,coats))],
  do=[P('leo',SHR,'smug'),P('leo','hands_on_head','shock','w2'),F('mia','happy'),F('theo','happy'),P('mia',UP,'scream','w2'),P('theo',UP,'scream','w2+0.05'),J('leo','w4',1.2,.34,{"arms.raise":[88,88]},'scream')],
  sfx=[['bark',.02,.5],['bark',.36,.4],['bark',.68,.45],['bark','w4+0.32',1.0],['bark','w4+0.5',.9],['bark','w4+0.64',.8]],
  frames=[fr('h',0,3.6,12.4,top=11.6,ground=.70)],shots=[sh('h',height='shoulder',kick='w2',move='push',amount=.08)],cap_y=.62))
@@ -79,7 +79,7 @@ b.append(dict(set='classroom',look=dict(desk_x=[-15,-10,10,15],window='sun'),pla
 # 9 "Then the teacher made an excuse."
 rx=dict(leo=[0,3.8,0],mia=[3.1,2.0,8],kai=[-3.1,2.0,-8],zoe=[6.0,3.6,16],theo=[-6.0,3.6,-16],lily=[2.0,-0.8,4],jax=[-2.0,-0.8,-4])
 b.append(dict(set='classroom',look=dict(desk_x=[-15,-10,10,15],window='sun',board="NO EXCUSES!"),place={**rx,'teach':[0,8.8,180]},bugs=dict(zoe=1),
- turkeys=[dict(id='a',style='dog:paper',scale=3.0,at=[0,-7.0,0],show='w4-0.02',pecks=['w5+0.25']),dict(id='b',style='dog:#f3efe6',scale=2.0,at=[6.4,-3.4,-14],show='w4-0.02'),dict(id='c',style='dog:#3b3b44',scale=2.0,at=[-6.4,-3.4,14],show='w4-0.02')],
+ turkeys=[dict(id='a',style='dog:paper',scale=3.4,at=[0,-10.6,0],show='w4-0.02',hover=.35),dict(id='b',style='dog:#f3efe6',scale=2.0,at=[6.4,-3.4,-14],show='w4-0.02'),dict(id='c',style='dog:#3b3b44',scale=2.0,at=[-6.4,-3.4,14],show='w4-0.02')],
  do=[D('zoe','tint','pre',color='#6cf04a',dur=.01),P('teach',{"rarm.swing":150,"rarm.twist":30,"larm.raise":10},'worried'),D('teach','look','w2',turn=24),D('teach','look','w3',turn=-24),F('teach','sus','w3')]
   +[D('teach','hide','w4-0.02')]+[D(w,'show','w4-0.02') for w in rx]+[x for i,w in enumerate(rx) for x in (F(w,'happy' if i%2 else 'neutral'),P(w,'hands_on_head' if i%2 else {"arms.raise":[70,70]},['terror','scream','shock'][i%3],'w5+%.2f'%(.04+.03*i)),J(w,'w5+%.2f'%(.1+.03*i),1.1,.34,'hands_on_head' if i%2 else {"arms.raise":[84,84]},['terror','scream','shock'][i%3]))],
  sfx=[['bark','w5+0.25',.8],['ui_scratch','w5+0.05',.6]],
@@ -92,14 +92,14 @@ b.append(dict(set='classroom',look=dict(desk_x=[-15,-10,10,15],window='sun',boar
  frames=[fr('t',0,8.4,9.6,top=9.2,at=.25),fr('h',0,1.6,10.8,top=11.2,ground=.735)],shots=[sh('t',az=180,punch='w3'),sh('h','w5-0.04',move='push',amount=.14)],cap_y=.72))
 # 11 "It wasn't snowing."
 yard=dict(leo=[1.9,4.2,0],teach=[-1.9,4.2,0],mia=[4.9,2.4,8],kai=[-4.9,2.4,-8],zoe=[7.4,4.4,14],theo=[-7.4,4.4,-14],lily=[0,1.0,0],jax=[3.2,-0.8,6],ben=[-3.2,-0.8,-6])
-ydogs=[dict(id='a',style='dog:paper',scale=3.2,at=[0,-8.0,0],pecks=[.4]),dict(id='b',style='dog:#f3efe6',scale=2.0,at=[6.8,-5.0,-10]),dict(id='c',style='dog:#3b3b44',scale=2.0,at=[-6.8,-5.0,10])]
+ydogs=[dict(id='a',style='dog:paper',scale=3.2,at=[0,-8.4,0],hover=.18),dict(id='b',style='dog:#f3efe6',scale=2.0,at=[6.8,-5.0,-10]),dict(id='c',style='dog:#3b3b44',scale=2.0,at=[-6.8,-5.0,10])]
 yf=lambda: [fr('h',0,1.0,12.6,top=11.5,ground=.735)]
 b.append(dict(set='school_front',place=yard,bugs=dict(zoe=1),turkeys=[dict(d) for d in ydogs],
  do=[D('zoe','tint','pre',color='#6cf04a',dur=.01)]+[x for i,w in enumerate(yard) for x in (P(w,SHR if i%3 else UP,['joy','happy','grin'][i%3]),P(w,{},'happy',.35+.03*i),D(w,'look','w2+%.2f'%(.42+.03*i),nod=-34),F(w,'worried','w2+%.2f'%(.6+.03*i)))],
  sfx=[['bird',.1,.8],['bird','w2+0.2',.8],['fall','w2+0.55',.7]],frames=yf(),shots=[sh('h')],cap_y=.745))
 # 12 "It is now."
 UPS=[{"arms.swing":[172,172],"arms.raise":[-8,-8]},{"arms.raise":[96,96]},{"rarm.swing":172},{"arms.swing":[172,172]}]
-b.append(dict(set='school_front',place=yard,bugs=dict(zoe=1),turkeys=[dict(d,pecks=[1.0] if d['id']=='a' else []) for d in ydogs],
+b.append(dict(set='school_front',place=yard,bugs=dict(zoe=1),turkeys=[dict(d) for d in ydogs],
  props=[dict(prop='snow_pile',name='snow',pos=[0,0,0],path=[[0,0,0,0,32],[.10,0,0,0,18],[.20,0,0,0,-0.3],[.28,0,0,0,0.35],[.36,0,0,0,0]]),dict(prop='snow_ground',name='white',pos=[0,0,0],show=.19),
         dict(prop='snowfall',name='flakes',pos=[0,0,4],path=[[0,0,0,0,6],[2.0,0,0,0,-16]]),
         dict(prop='snowball',name='lump',pos=[-1.9,4.4,24],show=.9,path=[[.9,-1.9,4.4,0,24],[1.2,-1.9,4.4,0,4.7],[1.3,-1.9,4.4,0,2.7],[1.36,-1.9,4.4,0,3.0],[1.42,-1.9,4.4,0,2.8]])],
