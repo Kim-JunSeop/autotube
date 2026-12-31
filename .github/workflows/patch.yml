@@ -1,4 +1,5 @@
 name: wrt-patch
+# draw only the flawed frames of clips 1 and 2 again (job.json units), lay them over the frames of run 53015425742, finish both clips
 on:
   push:
     branches: ["wrt/patch"]
@@ -56,55 +57,36 @@ jobs:
         with: {name: "part-${{ matrix.id }}", path: part.tar, retention-days: 3}
   finish:
     needs: [plan, render]
-    if: always() && needs.plan.result == 'success'
+    if: needs.plan.result == 'success' && needs.render.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {clip: [promise, stuck]}
+    env: {CLIP: "${{ matrix.clip }}"}
     steps:
       - uses: actions/checkout@v4
         with: {path: job}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - uses: actions/download-artifact@v4
-        with: {path: parts}
+        with: {path: old, pattern: "part-*", run-id: 53015425742, github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {path: new, pattern: "part-fix*"}
+      - uses: actions/download-artifact@v4
+        with: {name: eng, path: engtar}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          mkdir -p eng out && tar xf parts/eng/eng.tar -C eng && pip install -q numpy scipy pillow opencv-python-headless soundfile
-          for f in parts/part-*/part.tar; do tar xf $f -C eng/bounce/clips; done
+          mkdir -p eng out && tar xf engtar/eng.tar -C eng && pip install -q numpy scipy pillow opencv-python-headless soundfile
+          for f in old/part-*/part.tar; do tar xf $f -C eng/bounce/clips "$CLIP/segs" 2>/dev/null || true; done
+          n=$(find eng/bounce/clips/$CLIP/segs -name "*.png" | wc -l); echo "frames $n"
+          for f in new/part-fix*/part.tar; do tar xf $f -C eng/bounce/clips "$CLIP/segs" 2>/dev/null || true; done
+          m=$(find eng/bounce/clips/$CLIP/segs -name "*.png" | wc -l); echo "after overlay $m"; [ "$n" = "$m" ]
+          python - <<'P'
+          import json,os
+          j=json.load(open('job/job.json')); j['clips']=[os.environ['CLIP']]; json.dump(j,open('job/job.json','w'))
+          P
           cd eng && bash ../job/finish.sh ../out
-          cd ../out && git init -q -b wrt-patch-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
-          git add -A && git commit -qm "wrt render" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-patch-out
-  # clips 1 and 2 are rendered by run 53015425742: wait for them, stop that run before it renders the old clip 3, finish them here
-  first-two:
-    needs: plan
-    runs-on: ubuntu-latest
-    timeout-minutes: 340
-    env: {OLD: "53015425742", GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}"}
-    steps:
-      - uses: actions/checkout@v4
-        with: {path: job}
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - name: Wait for clips 1 and 2
-        run: |
-          for i in $(seq 1 300); do
-            gh api --paginate "repos/$R/actions/runs/$OLD/jobs?per_page=100" --jq '.jobs[]|select(.name|test("promise|stuck"))|.status' > st.txt || true
-            t=$(wc -l < st.txt); c=$(grep -c completed st.txt || true); echo "$(date -u +%H:%M) $c / $t"
-            if [ "$t" -ge 90 ] && [ "$c" = "$t" ]; then break; fi
-            sleep 60
-          done
-          gh api -X POST "repos/$R/actions/runs/$OLD/cancel" || true
-          sleep 20
-      - uses: actions/download-artifact@v4
-        with: {path: parts, pattern: "part-*", run-id: 53015425742, github-token: "${{ github.token }}"}
-      - uses: actions/download-artifact@v4
-        with: {name: eng, path: parts/eng}
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          cp job/job12.json job/job.json
-          mkdir -p eng out && tar xf parts/eng/eng.tar -C eng && pip install -q numpy scipy pillow opencv-python-headless soundfile
-          for f in parts/part-*/part.tar; do tar xf $f -C eng/bounce/clips; done
-          cd eng && bash ../job/finish.sh ../out
-          cd ../out && git init -q -b wrt-merge-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
-          git add -A && git commit -qm "wrt clips 1 and 2" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-merge-out
+          cd ../out && git init -q -b wrt-fix-$CLIP && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          git add -A && git commit -qm "wrt $CLIP fixed" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-fix-$CLIP
