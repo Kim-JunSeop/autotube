@@ -1,0 +1,141 @@
+{
+ "promise small.en": {
+  "text": "My dad is a donut, in this town you become the promise you break. He promised to quit donuts, he lasted 9 minutes, mom quit coffee, now she's a mug. My teacher promised less homework, now he's homework. By Friday half the town was snacks, so I picked my promise very carefully. I promised to never be a dinosaur, then I broke it. Best promise ever, I walked to school in one step, there was just one problem, dinosaurs get hungry, and my dad is a donut.",
+  "differences": [
+   [
+    "replace",
+    "he is",
+    "he's"
+   ]
+  ],
+  "weak": [
+   [
+    "half",
+    12.92,
+    0.44
+   ],
+   [
+    "get",
+    26.46,
+    0.42
+   ]
+  ]
+ },
+ "stuck small.en": {
+  "text": "They both said hi. Now they're stuck. In this town, matching words are glue. Then our whole class said good morning. Then Zoe had a birthday, and everybody sang. By three o'clock, the blob was bigger than the bus. There's only one way out. Say something nobody else would say. Mia said, I love Mondays. Pop. Kai said, more broccoli please. Pop. Soon it was just me, stuck to my teacher. So I said, can we have more homework? And the whole class yelled, no. No. They all said no. Now they're stuck.",
+  "differences": [
+   [
+    "replace",
+    "oclock",
+    "o 'clock"
+   ],
+   [
+    "insert",
+    "",
+    "no"
+   ]
+  ],
+  "weak": [
+   [
+    "They",
+    0.0,
+    0.46
+   ],
+   [
+    "hi.",
+    0.56,
+    0.47
+   ],
+   [
+    "I",
+    16.1,
+    0.5
+   ],
+   [
+    "No.",
+    28.12,
+    0.19
+   ]
+  ]
+ },
+ "excuse small.en": {
+  "text": "Kai doesn't have a dog. He does now. In this town, every excuse comes true. He said a dog ate his homework. Zoe said she was sick. Now she's green. Ben said aliens took his homework. Then they took Ben. So the rest of us just said, dog. We have nine dogs now. Then the teacher looked at me. I said, mine was so good, the mayor took it. Then the teacher made an excuse. Sorry class, no school tomorrow. Too much snow. It wasn't snowing. It is now.",
+  "differences": [],
+  "weak": [
+   [
+    "Kai",
+    0.0,
+    0.34
+   ],
+   [
+    "dog.",
+    13.76,
+    0.07
+   ]
+  ]
+ },
+ "promise medium.en": {
+  "text": "My dad is a donut. In this town, you become the promise you break. He promised to quit donuts. He lasted nine minutes. Mom quit coffee. Now she's a mug. My teacher promised less homework. Now he's homework. By Friday, half the town was snacks. So I picked my promise very carefully. I promised to never be a dinosaur. Then I broke it. Best promise ever. I walked to school in one step. There was just one problem. Dinosaurs get hungry. And my dad is a donut.",
+  "differences": [
+   [
+    "replace",
+    "he is",
+    "he's"
+   ]
+  ],
+  "weak": []
+ },
+ "stuck medium.en": {
+  "text": "They both said hi, now they're stuck. In this town, matching words are glue. Then our whole class said good morning. Then Zoe had a birthday and everybody sang. By three o'clock, the blob was bigger than the bus. There's only one way out, say something nobody else would say. Mia said, I love Mondays, pop. Kai said, more broccoli please, pop. Soon it was just me, stuck to my teacher. So I said, can we have more homework? And the whole class yelled, no. They all said no, now they're stuck.",
+  "differences": [
+   [
+    "replace",
+    "oclock",
+    "o 'clock"
+   ]
+  ],
+  "weak": [
+   [
+    "They",
+    0.0,
+    0.35
+   ],
+   [
+    "hi,",
+    0.58,
+    0.42
+   ],
+   [
+    "and",
+    7.36,
+    0.35
+   ],
+   [
+    "I",
+    16.16,
+    0.43
+   ],
+   [
+    "pop.",
+    17.36,
+    0.58
+   ]
+  ]
+ },
+ "excuse medium.en": {
+  "text": "Kai doesn't have a dog. He does now. In this town, every excuse comes true. He said a dog ate his homework. Zoe said she was sick. Now she's green. Ben said aliens took his homework. Then they took Ben. So the rest of us just said, dog. We have nine dogs now. Then the teacher looked at me. I said, mine was so good. The mayor took it. Then the teacher made an excuse. Sorry class, no school tomorrow. Too much snow. It wasn't snowing. It is now.",
+  "differences": [],
+  "weak": [
+   [
+    "Kai",
+    0.0,
+    0.45
+   ],
+   [
+    "dog.",
+    13.72,
+    0.21
+   ]
+  ]
+ }
+}
