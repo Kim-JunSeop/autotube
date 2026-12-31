@@ -68,6 +68,20 @@ def main():
         secs = None
         print("   sections: cannot read (%s)" % str(e)[:200])
 
+    up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, tok = [], None
+    while True:
+        r = yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50, pageToken=tok).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r["items"]]
+        tok = r.get("nextPageToken")
+        if not tok:
+            break
+    for k in range(0, len(ids), 50):
+        for v in yt.videos().list(part="snippet,status,contentDetails", id=",".join(ids[k:k + 50])).execute()["items"]:
+            st = v["status"]
+            if st.get("privacyStatus") != "public" or v["snippet"]["publishedAt"] >= "2026-12-30":
+                print("LIST", v["id"], st.get("privacyStatus"), "| publishAt", st.get("publishAt"), "| published", v["snippet"]["publishedAt"], "|", st.get("uploadStatus"), v["contentDetails"].get("duration"), "|", v["snippet"]["title"])
+
     for vid in cfg.get("videos", {}):
         v = yt.videos().list(part="snippet,localizations,status", id=vid).execute()["items"]
         if not v:
