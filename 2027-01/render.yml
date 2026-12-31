@@ -1,0 +1,75 @@
+name: wrt-render
+on:
+  push:
+    branches: ["wrt/render"]
+permissions:
+  contents: write
+env:
+  PYTHONHASHSEED: "0"
+  ENG: 709befbdfc002d8065014fffa1e86fe174f5b930
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {matrix: "${{ steps.p.outputs.matrix }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: job}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          git clone -q https://github.com/CocajolaOffical/town-story-engine eng
+          cd eng && git checkout -q $ENG && git apply ../job/patch/engine.patch && pip install -q numpy scipy pillow opencv-python-headless soundfile
+          mkdir -p bounce/clips && cp -r ../job/clips/* bounce/clips/
+          rm -rf .git && tar cf ../eng.tar .
+      - id: p
+        run: cd eng && python ../job/job.py plan | grep ^matrix= >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: {name: eng, path: eng.tar, retention-days: 3}
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: job}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: eng}
+      - uses: actions/cache@v4
+        with: {path: blender, key: blender-5.3.1}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg xvfb libegl1 libgl1 libglx-mesa0 libgl1-mesa-dri libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1
+          [ -x blender/blender ] || (mkdir -p blender && curl -sL https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz | tar xJ --strip 1 -C blender)
+          mkdir -p eng && tar xf eng.tar -C eng && pip install -q numpy scipy pillow opencv-python-headless soundfile
+      - env: {WORK: "${{ matrix.work }}"}
+        run: |
+          export BLENDER=$PWD/blender/blender; cd eng
+          xvfb-run -a python ../job/job.py render
+          cd bounce/clips && tar cf ../../../part.tar */segs
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.id }}", path: part.tar, retention-days: 3}
+  finish:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: job}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {path: parts}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p eng out && tar xf parts/eng/eng.tar -C eng && pip install -q numpy scipy pillow opencv-python-headless soundfile
+          for f in parts/part-*/part.tar; do tar xf $f -C eng/bounce/clips; done
+          cd eng && bash ../job/finish.sh ../out
+          cd ../out && git init -q -b wrt-render-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          git add -A && git commit -qm "wrt render" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-render-out

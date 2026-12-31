@@ -1,0 +1,31 @@
+name: wrt-voice
+on:
+  push:
+    branches: ["wrt/voice"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: job}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          git clone -q https://github.com/CocajolaOffical/town-story-engine eng
+          cd eng && git checkout -q 709befbdfc002d8065014fffa1e86fe174f5b930 && git apply ../job/patch/engine.patch
+          pip install -q -r requirements.txt
+          echo '{"voice":{"provider":"edge","speed":1.0,"edge_voice":"en-US-AndrewNeural"}}' > settings.json
+          mkdir -p bounce/clips ../out
+          for n in promise; do
+            cp -r ../job/clips/$n bounce/clips/$n
+            for k in 1 2 3 4 5 6; do python make_video.py voice $n --target 999 2>&1 | tee ../out/$n.log; [ -f bounce/clips/$n/timings.json ] && break; sleep $((k*20)); done
+            mkdir -p ../out/$n/audio && cp bounce/clips/$n/timings.json ../out/$n/ && cp bounce/clips/$n/audio/vo.wav bounce/clips/$n/audio/vo_raw.* ../out/$n/audio/
+          done
+      - run: |
+          cd out && git init -q -b wrt-voice-out && git config user.name autotube-bot && git config user.email autotube-bot@users.noreply.github.com
+          git add -A && git commit -qm voice
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrt-voice-out
