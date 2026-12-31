@@ -20,9 +20,9 @@ jobs:
           pip install -q -r requirements.txt
           echo '{"voice":{"provider":"edge","speed":1.0,"edge_voice":"en-US-AndrewNeural"}}' > settings.json
           mkdir -p bounce/clips ../out
-          for n in promise stuck excuse; do
+          for n in promise; do
             cp -r ../job/clips/$n bounce/clips/$n
-            python make_video.py voice $n --target 999 2>&1 | tee ../out/$n.log
+            for k in 1 2 3 4 5 6; do python make_video.py voice $n --target 999 2>&1 | tee ../out/$n.log; [ -f bounce/clips/$n/timings.json ] && break; sleep $((k*20)); done
             mkdir -p ../out/$n/audio && cp bounce/clips/$n/timings.json ../out/$n/ && cp bounce/clips/$n/audio/vo.wav bounce/clips/$n/audio/vo_raw.* ../out/$n/audio/
           done
       - run: |
