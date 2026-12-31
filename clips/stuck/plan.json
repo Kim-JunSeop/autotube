@@ -1,0 +1,7582 @@
+{
+ "cast": {
+  "jax": "jax",
+  "nora": "nora",
+  "leo": "red",
+  "mia": "mia",
+  "teach": "teacher",
+  "kai": "kai",
+  "zoe": "zoe",
+  "theo": "theo",
+  "lily": "lily",
+  "tess": "tess",
+  "milo": "milo",
+  "ben": "ben",
+  "gran": "grandma",
+  "mayor": "mayor",
+  "mom": "mom",
+  "dad": "dad",
+  "lunch": "lunchlady",
+  "doc": "doctor",
+  "rosa": "rosa",
+  "remy": "remy",
+  "skye": "skye"
+ },
+ "hook": {
+  "lines": [
+   "THEY BOTH",
+   "SAID \"HI\""
+  ],
+  "until": 1.95
+ },
+ "beats": [
+  {
+   "set": "school_hall",
+   "place": {
+    "jax": [
+     0.98,
+     2.6,
+     -14
+    ],
+    "nora": [
+     -0.98,
+     2.6,
+     14
+    ],
+    "leo": [
+     4.3,
+     -0.4,
+     22
+    ],
+    "mia": [
+     -4.3,
+     -0.4,
+     -22
+    ],
+    "teach": [
+     0.0,
+     -3.6,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 162,
+      "rarm.raise": -25,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 162,
+      "larm.raise": -25,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0.05,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 150,
+      "rarm.raise": -6,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -6,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0.05,
+     "pose": {
+      "larm.swing": 150,
+      "larm.raise": -6,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 6,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0.28,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 162,
+      "rarm.raise": -25,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0.28,
+     "pose": {
+      "larm.swing": 162,
+      "larm.raise": -25,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "yank",
+     "at": 0.67,
+     "from": [
+      1.5,
+      0.0,
+      0
+     ],
+     "dur": 0.2,
+     "air_face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "yank",
+     "at": 0.67,
+     "from": [
+      -1.5,
+      0.0,
+      0
+     ],
+     "dur": 0.2,
+     "air_face": "shock",
+     "quiet": true
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0.69,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 10,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 78,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0.69,
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 78,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 10,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "jax",
+     "do": "tilt",
+     "at": 0.65,
+     "roll": -8,
+     "wob": 4,
+     "until": "w4"
+    },
+    {
+     "who": "nora",
+     "do": "tilt",
+     "at": 0.65,
+     "roll": 8,
+     "wob": 4,
+     "until": "w4"
+    },
+    {
+     "who": "jax",
+     "do": "launch",
+     "at": "w4",
+     "by": [
+      0.75,
+      0,
+      0
+     ],
+     "peak": 0.15,
+     "dur": 0.14,
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 26,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 104,
+      "rarm.twist": 0,
+      "torso.roll": 10,
+      "head.nod": 0,
+      "head.tilt": 16,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "launch",
+     "at": "w4",
+     "by": [
+      -0.75,
+      0,
+      0
+     ],
+     "peak": 0.15,
+     "dur": 0.14,
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 104,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 26,
+      "rarm.twist": 0,
+      "torso.roll": -10,
+      "head.nod": 0,
+      "head.tilt": -16,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "launch",
+     "at": "w6+0.1",
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.1,
+     "dur": 0.09,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 10,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 78,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "pain",
+     "start": [
+      0.75,
+      0,
+      0
+     ]
+    },
+    {
+     "who": "nora",
+     "do": "launch",
+     "at": "w6+0.1",
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.1,
+     "dur": 0.09,
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 78,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 10,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "pain",
+     "start": [
+      -0.75,
+      0,
+      0
+     ]
+    },
+    {
+     "who": "jax",
+     "do": "tilt",
+     "at": "w6+0.12",
+     "roll": -8,
+     "wob": 4
+    },
+    {
+     "who": "nora",
+     "do": "tilt",
+     "at": "w6+0.12",
+     "roll": 8,
+     "wob": 4
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "teach",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0.78,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": 0.8,
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": 0.82,
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "goo",
+     "name": "goo",
+     "pos": [
+      0.0,
+      2.6,
+      0.1
+     ],
+     "show": "w4+0.050",
+     "hide": "w6+0.1"
+    }
+   ],
+   "contacts": [
+    [
+     "jax",
+     "nora",
+     0,
+     "end"
+    ]
+   ],
+   "bursts": [
+    {
+     "at": 0.67,
+     "pos": [
+      0,
+      3.8,
+      5.0
+     ],
+     "radius": 2.6,
+     "n": 13,
+     "frames": 6
+    },
+    {
+     "at": "w6+0.2",
+     "pos": [
+      0,
+      3.8,
+      5.0
+     ],
+     "radius": 2.4,
+     "n": 11,
+     "frames": 5
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w4",
+     0.5
+    ],
+    [
+     "punch",
+     "w6+0.2",
+     0.6
+    ]
+   ],
+   "frames": [
+    {
+     "name": "h",
+     "pos": [
+      0,
+      2.2,
+      -1.97
+     ],
+     "size": [
+      7.44,
+      2,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:h",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "kick": 0.67,
+     "punch": "w6+0.2"
+    }
+   ],
+   "cap_y": 0.69,
+   "text": "They both said hi. Now they're stuck."
+  },
+  {
+   "set": "park",
+   "place": {
+    "gran": [
+     0.98,
+     2.0,
+     -14
+    ],
+    "mayor": [
+     -0.98,
+     2.0,
+     14
+    ],
+    "lily": [
+     5.4,
+     -1.0,
+     20
+    ],
+    "theo": [
+     -5.4,
+     -1.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "gran",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "happy"
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 162,
+      "rarm.raise": -25,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w1+0.05",
+     "pose": {
+      "larm.swing": 162,
+      "larm.raise": -25,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "happy"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "at": "w3",
+     "face": "talk"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w3",
+     "face": "talk"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "gran",
+     "do": "yank",
+     "at": "w6+0.08",
+     "from": [
+      2.0,
+      0.0,
+      0
+     ],
+     "dur": 0.2,
+     "air_face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "yank",
+     "at": "w6+0.08",
+     "from": [
+      -2.0,
+      0.0,
+      0
+     ],
+     "dur": 0.2,
+     "air_face": "shock",
+     "quiet": true
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "at": "w6+0.100",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 10,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 78,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w6+0.100",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 78,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 10,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "gran",
+     "do": "tilt",
+     "at": "w6+0.06",
+     "roll": -8,
+     "wob": 4
+    },
+    {
+     "who": "mayor",
+     "do": "tilt",
+     "at": "w6+0.06",
+     "roll": 8,
+     "wob": 4
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w6+0.15",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w6+0.15",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "shock"
+    }
+   ],
+   "signs": [
+    {
+     "text": "HELLO!",
+     "pos": [
+      2.75,
+      2.3,
+      7.2
+     ],
+     "show": "w3",
+     "hide": "w6+0.05",
+     "size": 0.56
+    },
+    {
+     "text": "HELLO!",
+     "pos": [
+      -2.75,
+      2.3,
+      7.2
+     ],
+     "show": "w3",
+     "hide": "w6+0.05",
+     "size": 0.56,
+     "sfx": "tick"
+    }
+   ],
+   "contacts": [
+    [
+     "gran",
+     "mayor",
+     0,
+     "end"
+    ]
+   ],
+   "bursts": [
+    {
+     "at": "w6+0.08",
+     "pos": [
+      0,
+      3.2,
+      5.0
+     ],
+     "radius": 2.8,
+     "n": 13,
+     "frames": 6
+    }
+   ],
+   "frames": [
+    {
+     "name": "h",
+     "pos": [
+      0,
+      1.6,
+      -2.53
+     ],
+     "size": [
+      9.12,
+      2,
+      10.54
+     ]
+    },
+    {
+     "name": "g",
+     "pos": [
+      0,
+      1.8,
+      -1.37
+     ],
+     "size": [
+      6.72,
+      2,
+      7.77
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:h",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": "w6-0.04",
+     "on": "prop:g",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "kick": "w6+0.08"
+    }
+   ],
+   "cap_y": 0.7,
+   "text": "In this town, matching words are glue.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "classroom",
+   "look": {
+    "desk_x": [
+     -15,
+     -10,
+     10,
+     15
+    ]
+   },
+   "place": {
+    "leo": [
+     6.0,
+     3.0,
+     -14
+    ],
+    "mia": [
+     3.1,
+     4.2,
+     -8
+    ],
+    "kai": [
+     -3.1,
+     4.2,
+     8
+    ],
+    "zoe": [
+     -6.0,
+     3.0,
+     14
+    ],
+    "theo": [
+     5.0,
+     -1.2,
+     -10
+    ],
+    "lily": [
+     -5.0,
+     -1.2,
+     10
+    ],
+    "jax": [
+     0,
+     -2.6,
+     0
+    ],
+    "nora": [
+     2.6,
+     -4.6,
+     -4
+    ],
+    "tess": [
+     -2.6,
+     -4.6,
+     4
+    ],
+    "teach": [
+     0,
+     5.4,
+     0
+    ]
+   },
+   "ball": {
+    "c": [
+     0,
+     -1.0
+    ],
+    "r": 3.9,
+    "z": 4.6,
+    "n": 0,
+    "core_r": 0.72,
+    "members": {
+     "leo": {
+      "p": [
+       2.9,
+       -1.5
+      ],
+      "roll": -20,
+      "yaw": 8,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "mia": {
+      "p": [
+       1.2,
+       -2.3
+      ],
+      "roll": -6,
+      "yaw": -4,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "kai": {
+      "p": [
+       -1.3,
+       -2.2
+      ],
+      "roll": 10,
+      "yaw": 6,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "zoe": {
+      "p": [
+       -3.0,
+       -1.3
+      ],
+      "roll": 24,
+      "yaw": -8,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "theo": {
+      "p": [
+       3.4,
+       1.3
+      ],
+      "roll": -60,
+      "yaw": 0,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "lily": {
+      "p": [
+       -3.4,
+       1.4
+      ],
+      "roll": 66,
+      "yaw": 0,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "jax": {
+      "p": [
+       1.6,
+       3.0
+      ],
+      "roll": -150,
+      "yaw": 0,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "nora": {
+      "p": [
+       -1.6,
+       3.0
+      ],
+      "roll": 160,
+      "yaw": 0,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "tess": {
+      "p": [
+       -0.7,
+       0.9
+      ],
+      "roll": -24,
+      "yaw": 0,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     },
+     "teach": {
+      "p": [
+       1.0,
+       1.2
+      ],
+      "roll": 12,
+      "yaw": 0,
+      "join": "w6+0.2",
+      "dur": 0.28,
+      "peak": 2.2
+     }
+    }
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "teach",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w4+0.00",
+     "pose": {
+      "larm.swing": 162,
+      "larm.raise": -25,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w4+0.03",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 162,
+      "rarm.raise": -25,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w4+0.06",
+     "pose": {
+      "larm.swing": 162,
+      "larm.raise": -25,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w4+0.09",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 162,
+      "rarm.raise": -25,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w4+0.12",
+     "pose": {
+      "larm.swing": 162,
+      "larm.raise": -25,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w4+0.15",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 162,
+      "rarm.raise": -25,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w4+0.18",
+     "pose": {
+      "larm.swing": 162,
+      "larm.raise": -25,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w4+0.21",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 162,
+      "rarm.raise": -25,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": "w4+0.24",
+     "pose": {
+      "larm.swing": 162,
+      "larm.raise": -25,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "w4+0.27",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 162,
+      "rarm.raise": -25,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 150,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 150,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "dizzy"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 150,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 150,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "w6-0.04",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "dizzy"
+    }
+   ],
+   "bursts": [
+    {
+     "at": "w6+0.2",
+     "pos": [
+      0,
+      3.8,
+      5.0
+     ],
+     "radius": 4.6,
+     "n": 18,
+     "frames": 6
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w6-0.05",
+     1.0
+    ],
+    [
+     "punch",
+     "w6+0.2",
+     1.0
+    ],
+    [
+     "boing",
+     "w6+0.24",
+     0.6
+    ],
+    [
+     "ui_pop",
+     "w6+0.28",
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "h",
+     "pos": [
+      0,
+      1.6,
+      -3.14
+     ],
+     "size": [
+      10.08,
+      2,
+      11.65
+     ]
+    },
+    {
+     "name": "b",
+     "pos": [
+      0,
+      1.0,
+      -1.9
+     ],
+     "size": [
+      8.48,
+      2,
+      9.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:h",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w6+0.02",
+     "on": "prop:b",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "kick": "w6+0.2"
+    }
+   ],
+   "cap_y": 0.7,
+   "text": "Then our whole class said good morning.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "park",
+   "place": {
+    "zoe": [
+     1.75,
+     2.6,
+     -10
+    ],
+    "mom": [
+     4.3,
+     0.2,
+     16
+    ],
+    "dad": [
+     -4.5,
+     0.2,
+     -16
+    ],
+    "gran": [
+     6.6,
+     2.8,
+     24
+    ],
+    "mayor": [
+     -6.6,
+     2.8,
+     -24
+    ],
+    "lunch": [
+     2.1,
+     -2.4,
+     6
+    ],
+    "doc": [
+     -1.6,
+     -2.4,
+     -6
+    ],
+    "rosa": [
+     6.6,
+     -2.2,
+     16
+    ],
+    "remy": [
+     -6.6,
+     -2.2,
+     -16
+    ]
+   },
+   "props": [
+    {
+     "prop": "birthday_table",
+     "name": "birthday",
+     "pos": [
+      -1.55,
+      2.3,
+      0
+     ],
+     "scale": 0.86,
+     "yaw": 8
+    },
+    {
+     "prop": "balloons",
+     "name": "balloons",
+     "pos": [
+      6.6,
+      -4.6,
+      0
+     ]
+    },
+    {
+     "prop": "balloons",
+     "name": "balloons2",
+     "pos": [
+      -6.4,
+      -4.6,
+      0
+     ],
+     "yaw": 50
+    }
+   ],
+   "ball": {
+    "c": [
+     0,
+     -4.6
+    ],
+    "r": 5.6,
+    "z": 6.0,
+    "n": 11,
+    "seed": 9,
+    "core_r": 0.78,
+    "join": "w7+0.34",
+    "crowd": [
+     -6.4,
+     2,
+     17
+    ],
+    "face": "joy",
+    "members": {
+     "zoe": {
+      "p": [
+       0.2,
+       -1.9
+      ],
+      "roll": 6,
+      "yaw": 0,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "mom": {
+      "p": [
+       2.7,
+       -2.5
+      ],
+      "roll": -16,
+      "yaw": -6,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "dad": {
+      "p": [
+       -2.7,
+       -2.4
+      ],
+      "roll": 18,
+      "yaw": 6,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "gran": {
+      "p": [
+       4.9,
+       -0.7
+      ],
+      "roll": -60,
+      "yaw": -10,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "mayor": {
+      "p": [
+       -4.9,
+       -0.6
+      ],
+      "roll": 64,
+      "yaw": 10,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "lunch": {
+      "p": [
+       2.4,
+       1.7
+      ],
+      "roll": -30,
+      "yaw": 0,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "doc": {
+      "p": [
+       -2.2,
+       1.8
+      ],
+      "roll": 28,
+      "yaw": 0,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "rosa": {
+      "p": [
+       3.2,
+       4.3
+      ],
+      "roll": -150,
+      "yaw": 0,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "remy": {
+      "p": [
+       -3.2,
+       4.3
+      ],
+      "roll": 150,
+      "yaw": 0,
+      "join": "w7+0.34",
+      "dur": 0.3,
+      "peak": 2.4
+     }
+    }
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 60,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 60,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "launch",
+     "at": 0.05,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.9,
+     "dur": 0.34,
+     "pose": {
+      "larm.swing": 165,
+      "larm.raise": -36,
+      "larm.twist": 0,
+      "rarm.swing": 165,
+      "rarm.raise": -36,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "launch",
+     "at": 0.55,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.9,
+     "dur": 0.34,
+     "pose": {
+      "larm.swing": 165,
+      "larm.raise": -36,
+      "larm.twist": 0,
+      "rarm.swing": 165,
+      "rarm.raise": -36,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "love"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "larm.swing": 100,
+      "larm.raise": 0,
+      "larm.twist": 40,
+      "rarm.swing": 100,
+      "rarm.raise": 0,
+      "rarm.twist": 40,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "blushing"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w5+0.04",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 44,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 44,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "mom",
+     "do": "tilt",
+     "at": "w5",
+     "wob": 6,
+     "until": "w7+0.06"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w6+0.10",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w5+0.08",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 44,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 44,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "dad",
+     "do": "tilt",
+     "at": "w5",
+     "wob": 6,
+     "until": "w7+0.06"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w6+0.20",
+     "face": "joy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "at": "w5+0.12",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 44,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 44,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "gran",
+     "do": "tilt",
+     "at": "w5",
+     "wob": 6,
+     "until": "w7+0.06"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "at": "w6+0.00",
+     "face": "joy"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 44,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 44,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "mayor",
+     "do": "tilt",
+     "at": "w5",
+     "wob": 6,
+     "until": "w7+0.06"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w6+0.10",
+     "face": "joy"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "lunch",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "lunch",
+     "do": "pose",
+     "at": "w5+0.20",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 44,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 44,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "lunch",
+     "do": "tilt",
+     "at": "w5",
+     "wob": 6,
+     "until": "w7+0.06"
+    },
+    {
+     "who": "lunch",
+     "do": "face",
+     "at": "w6+0.20",
+     "face": "joy"
+    },
+    {
+     "who": "lunch",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "doc",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "doc",
+     "do": "pose",
+     "at": "w5+0.24",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 44,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 44,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "doc",
+     "do": "tilt",
+     "at": "w5",
+     "wob": 6,
+     "until": "w7+0.06"
+    },
+    {
+     "who": "doc",
+     "do": "face",
+     "at": "w6+0.00",
+     "face": "joy"
+    },
+    {
+     "who": "doc",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "rosa",
+     "do": "pose",
+     "at": "w5+0.28",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 44,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 44,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "rosa",
+     "do": "tilt",
+     "at": "w5",
+     "wob": 6,
+     "until": "w7+0.06"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": "w6+0.10",
+     "face": "joy"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "remy",
+     "do": "pose",
+     "at": "w5+0.32",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 44,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 44,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "remy",
+     "do": "tilt",
+     "at": "w5",
+     "wob": 6,
+     "until": "w7+0.06"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": "w6+0.20",
+     "face": "joy"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "lunch",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "doc",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "rosa",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "pose",
+     "at": "w7+0.08",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    }
+   ],
+   "bursts": [
+    {
+     "at": "w7+0.34",
+     "pos": [
+      0,
+      1.6,
+      6.0
+     ],
+     "radius": 5.6,
+     "n": 20,
+     "frames": 6
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w5",
+     0.5
+    ],
+    [
+     "sparkle",
+     "w4",
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "z",
+     "pos": [
+      0.1,
+      2.4,
+      -1.76
+     ],
+     "size": [
+      6.08,
+      2,
+      7.03
+     ]
+    },
+    {
+     "name": "h",
+     "pos": [
+      0,
+      0.2,
+      -5.12
+     ],
+     "size": [
+      11.52,
+      2,
+      13.31
+     ]
+    },
+    {
+     "name": "b",
+     "pos": [
+      0,
+      -1.6,
+      -4.03
+     ],
+     "size": [
+      11.2,
+      2,
+      12.94
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:z",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": "w5-0.04",
+     "on": "prop:h",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w7+0.1",
+     "on": "prop:b",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "kick": "w7+0.36"
+    }
+   ],
+   "cap_y": 0.7,
+   "text": "Then Zoe had a birthday. And everybody sang.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "skye": [
+     4.4,
+     4.0,
+     60
+    ],
+    "milo": [
+     0.4,
+     5.6,
+     60
+    ],
+    "ben": [
+     8.6,
+     6.2,
+     60
+    ]
+   },
+   "parked_bus": [
+    1.0,
+    -13.4,
+    0
+   ],
+   "ball": {
+    "c": [
+     0,
+     -1.2
+    ],
+    "r": 8.4,
+    "z": 8.8,
+    "n": 42,
+    "seed": 6,
+    "x": [
+     [
+      "w0",
+      -15.5
+     ],
+     [
+      "w8",
+      -1.0
+     ],
+     [
+      "w9+0.5",
+      0.6
+     ]
+    ],
+    "members": {}
+   },
+   "do": [
+    {
+     "who": "skye",
+     "do": "run",
+     "at": 0,
+     "to": [
+      17,
+      4.0
+     ],
+     "stop": false
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      13.5,
+      5.6
+     ],
+     "stop": false
+    },
+    {
+     "who": "ben",
+     "do": "run",
+     "at": 0,
+     "to": [
+      21,
+      6.2
+     ],
+     "stop": false
+    },
+    {
+     "who": "skye",
+     "do": "face",
+     "at": "pre",
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "pre",
+     "face": "scream"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": "pre",
+     "face": "scream"
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     "w4",
+     0.6
+    ],
+    [
+     "boom",
+     "w7",
+     0.8
+    ],
+    [
+     "metal_heavy",
+     "w9",
+     0.8
+    ]
+   ],
+   "frames": [
+    {
+     "name": "h",
+     "pos": [
+      0,
+      -1,
+      -5.64
+     ],
+     "size": [
+      18.8,
+      2,
+      21.72
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:h",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "kick": "w6",
+     "amount": 0.08
+    }
+   ],
+   "cap_y": 0.765,
+   "text": "By three o'clock, the blob was bigger than the bus.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     0,
+     0,
+     0
+    ],
+    "kai": [
+     0,
+     0,
+     0
+    ],
+    "teach": [
+     0,
+     0,
+     0
+    ],
+    "lily": [
+     0,
+     0,
+     0
+    ],
+    "theo": [
+     0,
+     0,
+     0
+    ],
+    "zoe": [
+     0,
+     0,
+     0
+    ],
+    "jax": [
+     0,
+     0,
+     0
+    ],
+    "dad": [
+     -6.0,
+     5.0,
+     -150
+    ],
+    "mom": [
+     6.0,
+     5.2,
+     150
+    ]
+   },
+   "ball": {
+    "c": [
+     0,
+     -3.0
+    ],
+    "r": 7.6,
+    "z": 7.9,
+    "n": 30,
+    "seed": 3,
+    "clear": 2.3,
+    "members": {
+     "leo": {
+      "p": [
+       0.0,
+       -3.4
+      ],
+      "roll": 4
+     },
+     "mia": {
+      "p": [
+       3.7,
+       -2.6
+      ],
+      "roll": -14,
+      "yaw": -8
+     },
+     "kai": {
+      "p": [
+       -3.7,
+       -2.5
+      ],
+      "roll": 16,
+      "yaw": 8
+     },
+     "teach": {
+      "p": [
+       0.3,
+       1.9
+      ],
+      "roll": -8
+     },
+     "lily": {
+      "p": [
+       4.3,
+       2.1
+      ],
+      "roll": -64
+     },
+     "theo": {
+      "p": [
+       -4.2,
+       2.2
+      ],
+      "roll": 58
+     },
+     "zoe": {
+      "p": [
+       1.9,
+       5.0
+      ],
+      "roll": -140
+     },
+     "jax": {
+      "p": [
+       -2.2,
+       5.1
+      ],
+      "roll": 150
+     }
+    }
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 52,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 52,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 70,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 70,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 60,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 20,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "dizzy"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 70,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 70,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 84,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 80,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 96,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 96,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 18,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 60,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4",
+     "face": "sus"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 176,
+      "rarm.raise": 2,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "evil"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w8",
+     "face": "sus"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w8",
+     "face": "sus"
+    }
+   ],
+   "frames": [
+    {
+     "name": "h",
+     "pos": [
+      0,
+      -1,
+      -3.89
+     ],
+     "size": [
+      14.0,
+      2,
+      16.18
+     ]
+    },
+    {
+     "name": "l",
+     "pos": [
+      0,
+      3.0,
+      -0.64
+     ],
+     "size": [
+      6.88,
+      2,
+      7.95
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:h",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": "w5-0.05",
+     "on": "prop:l",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w7",
+     0.6
+    ]
+   ],
+   "cap_y": 0.735,
+   "text": "There's only one way out. Say something nobody else would say.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     2.9,
+     6.0,
+     -6
+    ],
+    "kai": [
+     0,
+     0,
+     0
+    ],
+    "teach": [
+     0,
+     0,
+     0
+    ],
+    "lily": [
+     0,
+     0,
+     0
+    ],
+    "theo": [
+     0,
+     0,
+     0
+    ],
+    "zoe": [
+     0,
+     0,
+     0
+    ],
+    "jax": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ball": {
+    "c": [
+     0,
+     -3.0
+    ],
+    "r": 7.6,
+    "z": 7.9,
+    "n": 30,
+    "seed": 3,
+    "clear": 2.3,
+    "members": {
+     "leo": {
+      "p": [
+       0.0,
+       -3.4
+      ],
+      "roll": 4
+     },
+     "mia": {
+      "p": [
+       3.7,
+       -2.6
+      ],
+      "roll": -14,
+      "yaw": -8,
+      "leave": "w5",
+      "dur": 0.32,
+      "peak": 1.5,
+      "spin": -346
+     },
+     "kai": {
+      "p": [
+       -3.7,
+       -2.5
+      ],
+      "roll": 16,
+      "yaw": 8
+     },
+     "teach": {
+      "p": [
+       0.3,
+       1.9
+      ],
+      "roll": -8
+     },
+     "lily": {
+      "p": [
+       4.3,
+       2.1
+      ],
+      "roll": -64
+     },
+     "theo": {
+      "p": [
+       -4.2,
+       2.2
+      ],
+      "roll": 58
+     },
+     "zoe": {
+      "p": [
+       1.9,
+       5.0
+      ],
+      "roll": -140
+     },
+     "jax": {
+      "p": [
+       -2.2,
+       5.1
+      ],
+      "roll": 150
+     }
+    }
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 52,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 52,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 60,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 20,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "dizzy"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 70,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 70,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 84,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 80,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 96,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 96,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 18,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 60,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 30,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 30,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "sus"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w2",
+     "face": "talk"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "larm.swing": 56,
+      "larm.raise": 0,
+      "larm.twist": 50,
+      "rarm.swing": 56,
+      "rarm.raise": 0,
+      "rarm.twist": 50,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 14,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "love"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "larm.swing": 165,
+      "larm.raise": -40,
+      "larm.twist": 0,
+      "rarm.swing": 165,
+      "rarm.raise": -40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5+0.1",
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w5+0.1",
+     "face": "shock"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w5+0.1",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "w5+0.1",
+     "face": "shock"
+    },
+    {
+     "who": "teach",
+     "do": "face",
+     "at": "w4",
+     "face": "sus"
+    }
+   ],
+   "frames": [
+    {
+     "name": "m",
+     "pos": [
+      2.3,
+      3.4,
+      -0.86
+     ],
+     "size": [
+      7.52,
+      2,
+      8.69
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:m",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.08,
+     "punch": "w5"
+    }
+   ],
+   "cap_y": 0.745,
+   "text": "Mia said, I love Mondays. Pop.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     5.0,
+     5.4,
+     18
+    ],
+    "kai": [
+     -2.9,
+     6.0,
+     6
+    ],
+    "teach": [
+     0,
+     0,
+     0
+    ],
+    "lily": [
+     0,
+     0,
+     0
+    ],
+    "theo": [
+     -7.4,
+     4.6,
+     14
+    ],
+    "zoe": [
+     0,
+     0,
+     0
+    ],
+    "jax": [
+     1.2,
+     6.6,
+     0
+    ]
+   },
+   "ball": {
+    "c": [
+     0,
+     -3.0
+    ],
+    "r": 7.6,
+    "z": 7.9,
+    "n": 30,
+    "seed": 3,
+    "clear": 2.3,
+    "members": {
+     "leo": {
+      "p": [
+       0.0,
+       -3.4
+      ],
+      "roll": 4
+     },
+     "kai": {
+      "p": [
+       -3.7,
+       -2.5
+      ],
+      "roll": 16,
+      "yaw": 8,
+      "leave": "w5",
+      "dur": 0.32,
+      "peak": 1.5,
+      "spin": 344
+     },
+     "teach": {
+      "p": [
+       0.3,
+       1.9
+      ],
+      "roll": -8
+     },
+     "lily": {
+      "p": [
+       4.3,
+       2.1
+      ],
+      "roll": -64
+     },
+     "theo": {
+      "p": [
+       -4.2,
+       2.2
+      ],
+      "roll": 58,
+      "leave": "w5+0.4",
+      "dur": 0.36,
+      "peak": 2.0
+     },
+     "zoe": {
+      "p": [
+       1.9,
+       5.0
+      ],
+      "roll": -140
+     },
+     "jax": {
+      "p": [
+       -2.2,
+       5.1
+      ],
+      "roll": 150,
+      "leave": "w5+0.62",
+      "dur": 0.36,
+      "peak": 2.0
+     }
+    }
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 52,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 52,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 70,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 70,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 84,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 80,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 96,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 96,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 18,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 60,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "pre",
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hips",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": "pre",
+     "item": "broccoli",
+     "arm": "down"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 58,
+      "rarm.raise": 62,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w2",
+     "face": "pain"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 78,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w4",
+     "face": "cry"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 70,
+      "larm.twist": 0,
+      "rarm.swing": 165,
+      "rarm.raise": -30,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5+0.1",
+     "face": "shock"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w5+0.1",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w5+0.4",
+     "pose": {
+      "larm.swing": 165,
+      "larm.raise": -40,
+      "larm.twist": 0,
+      "rarm.swing": 165,
+      "rarm.raise": -40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w5+0.62",
+     "pose": {
+      "larm.swing": 165,
+      "larm.raise": -40,
+      "larm.twist": 0,
+      "rarm.swing": 165,
+      "rarm.raise": -40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    }
+   ],
+   "frames": [
+    {
+     "name": "m",
+     "pos": [
+      -2.3,
+      3.4,
+      -0.86
+     ],
+     "size": [
+      7.52,
+      2,
+      8.69
+     ]
+    },
+    {
+     "name": "w",
+     "pos": [
+      0,
+      1.0,
+      -3.47
+     ],
+     "size": [
+      12.0,
+      2,
+      13.87
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:m",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.08,
+     "punch": "w5"
+    },
+    {
+     "at": "w5+0.36",
+     "on": "prop:w",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "cap_y": 0.745,
+   "text": "Kai said, more broccoli please. Pop.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "mia": [
+     4.3,
+     -0.2,
+     16
+    ],
+    "kai": [
+     -4.3,
+     -0.2,
+     -16
+    ],
+    "zoe": [
+     7.6,
+     -3.0,
+     18
+    ],
+    "theo": [
+     -7.6,
+     -3.0,
+     -18
+    ],
+    "lily": [
+     2.3,
+     -3.4,
+     6
+    ],
+    "jax": [
+     -2.3,
+     -3.4,
+     -6
+    ],
+    "leo": [
+     0.98,
+     3.0,
+     -12
+    ],
+    "teach": [
+     -0.98,
+     3.0,
+     12
+    ]
+   },
+   "contacts": [
+    [
+     "leo",
+     "teach",
+     0,
+     "end"
+    ]
+   ],
+   "props": [
+    {
+     "prop": "goo",
+     "name": "goo",
+     "pos": [
+      0.0,
+      3.0,
+      0.1
+     ],
+     "show": "w5+0.090",
+     "hide": "w8+0.22"
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 10,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 78,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 10,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "tilt",
+     "at": 0,
+     "roll": -8,
+     "wob": 3,
+     "until": "w5+0.04"
+    },
+    {
+     "who": "teach",
+     "do": "tilt",
+     "at": 0,
+     "roll": 8,
+     "wob": 3,
+     "until": "w5+0.04"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "launch",
+     "at": "w5+0.04",
+     "by": [
+      0.8,
+      0,
+      0
+     ],
+     "peak": 0.15,
+     "dur": 0.14,
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 26,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 104,
+      "rarm.twist": 0,
+      "torso.roll": 10,
+      "head.nod": 0,
+      "head.tilt": 16,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "pain"
+    },
+    {
+     "who": "teach",
+     "do": "launch",
+     "at": "w5+0.04",
+     "by": [
+      -0.8,
+      0,
+      0
+     ],
+     "peak": 0.15,
+     "dur": 0.14,
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 104,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 26,
+      "rarm.twist": 0,
+      "torso.roll": -10,
+      "head.nod": 0,
+      "head.tilt": -16,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "furious"
+    },
+    {
+     "who": "leo",
+     "do": "launch",
+     "at": "w8+0.22",
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.1,
+     "dur": 0.09,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 10,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 78,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "pain",
+     "start": [
+      0.8,
+      0,
+      0
+     ]
+    },
+    {
+     "who": "teach",
+     "do": "launch",
+     "at": "w8+0.22",
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.1,
+     "dur": 0.09,
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 78,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 10,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "pain",
+     "start": [
+      -0.8,
+      0,
+      0
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "tilt",
+     "at": "w8+0.3",
+     "roll": -8,
+     "wob": 4
+    },
+    {
+     "who": "teach",
+     "do": "tilt",
+     "at": "w8+0.3",
+     "roll": 8,
+     "wob": 4
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "pre",
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "launch",
+     "at": 0.05,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": "both_arms_up",
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "launch",
+     "at": 0.65,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": "both_arms_up",
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "tilt",
+     "at": 0,
+     "wob": 4
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 92,
+      "larm.raise": 0,
+      "larm.twist": -12,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "launch",
+     "at": 0.14,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": {
+      "larm.swing": 92,
+      "larm.raise": 0,
+      "larm.twist": -12,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "launch",
+     "at": 0.74,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": {
+      "larm.swing": 92,
+      "larm.raise": 0,
+      "larm.twist": -12,
+      "rarm.swing": 0,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "tilt",
+     "at": 0,
+     "wob": 4
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 14
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "launch",
+     "at": 0.22999999999999998,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 14
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "launch",
+     "at": 0.8300000000000001,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 14
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "tilt",
+     "at": 0,
+     "wob": 4
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "pre",
+     "pose": "both_arms_up",
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "launch",
+     "at": 0.32,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": "both_arms_up",
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "launch",
+     "at": 0.92,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": "both_arms_up",
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "tilt",
+     "at": 0,
+     "wob": 4
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 14
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "launch",
+     "at": 0.41,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 14
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "launch",
+     "at": 1.01,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 0,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 0,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 14
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "tilt",
+     "at": 0,
+     "wob": 4
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hips",
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "launch",
+     "at": 0.49999999999999994,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": "hips",
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "launch",
+     "at": 1.1,
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.5,
+     "dur": 0.26,
+     "pose": "hips",
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "tilt",
+     "at": 0,
+     "wob": 4
+    }
+   ],
+   "bursts": [
+    {
+     "at": "w8+0.31",
+     "pos": [
+      0,
+      4.2,
+      5.0
+     ],
+     "radius": 2.4,
+     "n": 11,
+     "frames": 5
+    }
+   ],
+   "sfx": [
+    [
+     "sad",
+     "w5",
+     0.5
+    ],
+    [
+     "boing",
+     "w5+0.04",
+     0.5
+    ],
+    [
+     "punch",
+     "w8+0.31",
+     0.7
+    ]
+   ],
+   "frames": [
+    {
+     "name": "h",
+     "pos": [
+      0,
+      1.8,
+      -2.4
+     ],
+     "size": [
+      8.32,
+      2,
+      9.61
+     ]
+    },
+    {
+     "name": "d",
+     "pos": [
+      0,
+      3.0,
+      -0.12
+     ],
+     "size": [
+      5.44,
+      2,
+      6.29
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:h",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": "w5-0.05",
+     "on": "prop:d",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "punch": "w8+0.31"
+    }
+   ],
+   "cap_y": 0.7,
+   "text": "Soon it was just me, stuck to my teacher.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "mia": [
+     4.3,
+     -0.2,
+     16
+    ],
+    "kai": [
+     -4.3,
+     -0.2,
+     -16
+    ],
+    "zoe": [
+     7.6,
+     -3.0,
+     18
+    ],
+    "theo": [
+     -7.6,
+     -3.0,
+     -18
+    ],
+    "lily": [
+     2.3,
+     -3.4,
+     6
+    ],
+    "jax": [
+     -2.3,
+     -3.4,
+     -6
+    ],
+    "leo": [
+     0.98,
+     3.0,
+     -12
+    ],
+    "teach": [
+     -0.98,
+     3.0,
+     12
+    ]
+   },
+   "contacts": [
+    [
+     "leo",
+     "teach",
+     0,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 10,
+      "larm.twist": 0,
+      "rarm.swing": 172,
+      "rarm.raise": 4,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -8,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "smug"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 10,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "tilt",
+     "at": 0,
+     "roll": -8,
+     "wob": 2,
+     "until": "w7+0.5"
+    },
+    {
+     "who": "teach",
+     "do": "tilt",
+     "at": 0,
+     "roll": 8,
+     "wob": 2,
+     "until": "w7+0.5"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w6",
+     "face": "grin"
+    },
+    {
+     "who": "teach",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "w7+0.1",
+     "pose": {
+      "larm.swing": 100,
+      "larm.raise": 0,
+      "larm.twist": 44,
+      "rarm.swing": 100,
+      "rarm.raise": 0,
+      "rarm.twist": 44,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "love"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": "w5",
+     "item": "homework_up",
+     "arm": "down"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w7+0.12",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w7+0.16",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w7+0.20",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w7+0.24",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w7+0.28",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "pre",
+     "face": "happy"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w7+0.32",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "leo",
+     "do": "launch",
+     "at": "w7+0.5",
+     "by": [
+      1.5,
+      0.4,
+      0
+     ],
+     "peak": 1.4,
+     "dur": 0.36,
+     "pose": {
+      "larm.swing": 10,
+      "larm.raise": 84,
+      "larm.twist": 0,
+      "rarm.swing": 10,
+      "rarm.raise": 84,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "teach",
+     "do": "launch",
+     "at": "w7+0.5",
+     "by": [
+      -1.5,
+      0.4,
+      0
+     ],
+     "peak": 1.4,
+     "dur": 0.36,
+     "pose": {
+      "larm.swing": 10,
+      "larm.raise": 84,
+      "larm.twist": 0,
+      "rarm.swing": 10,
+      "rarm.raise": 84,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w7+0.9",
+     "pose": {
+      "larm.swing": 165,
+      "larm.raise": -40,
+      "larm.twist": 0,
+      "rarm.swing": 165,
+      "rarm.raise": -40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "w7+0.92",
+     "pose": {
+      "larm.swing": 165,
+      "larm.raise": -40,
+      "larm.twist": 0,
+      "rarm.swing": 165,
+      "rarm.raise": -40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "joy"
+    }
+   ],
+   "bursts": [
+    {
+     "at": "w7+0.5",
+     "pos": [
+      0,
+      4.2,
+      4.6
+     ],
+     "radius": 2.8,
+     "n": 13,
+     "frames": 6
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w7+0.5",
+     1.0
+    ],
+    [
+     "boing",
+     "w7+0.52",
+     0.6
+    ],
+    [
+     "ding",
+     "w3",
+     0.4
+    ]
+   ],
+   "frames": [
+    {
+     "name": "d",
+     "pos": [
+      0,
+      3.0,
+      0.42
+     ],
+     "size": [
+      5.12,
+      2,
+      5.92
+     ]
+    },
+    {
+     "name": "h",
+     "pos": [
+      0,
+      1.6,
+      -2.4
+     ],
+     "size": [
+      8.32,
+      2,
+      9.61
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:d",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w7-0.05",
+     "on": "prop:h",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "punch": "w7+0.1",
+     "kick": "w7+0.5"
+    }
+   ],
+   "cap_y": 0.7,
+   "text": "So I said, can we have more homework?",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "mia": [
+     2.2,
+     4.4,
+     -4
+    ],
+    "kai": [
+     -2.2,
+     4.4,
+     4
+    ],
+    "zoe": [
+     6.0,
+     3.4,
+     -10
+    ],
+    "theo": [
+     -6.0,
+     3.4,
+     10
+    ],
+    "lily": [
+     4.3,
+     1.2,
+     -6
+    ],
+    "jax": [
+     -4.3,
+     1.2,
+     6
+    ],
+    "nora": [
+     0,
+     1.4,
+     0
+    ],
+    "tess": [
+     8.6,
+     -0.4,
+     -12
+    ],
+    "milo": [
+     -8.6,
+     -0.4,
+     12
+    ]
+   },
+   "ball": {
+    "c": [
+     0,
+     -3.0
+    ],
+    "r": 6.6,
+    "z": 6.9,
+    "n": 18,
+    "seed": 11,
+    "join": "w5+0.38",
+    "crowd": [
+     -1.6,
+     3,
+     17
+    ],
+    "face": "terror",
+    "crowd_pose": {
+     "larm.swing": 46,
+     "larm.raise": 34,
+     "larm.twist": 0,
+     "rarm.swing": 46,
+     "rarm.raise": 34,
+     "rarm.twist": 0,
+     "torso.roll": 0,
+     "head.nod": -14,
+     "head.tilt": 0,
+     "torso.pitch": 16
+    },
+    "crowd_at": "w4",
+    "crowd_face": "furious",
+    "members": {
+     "mia": {
+      "p": [
+       2.7,
+       -3.0
+      ],
+      "roll": -12,
+      "yaw": -6,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "kai": {
+      "p": [
+       -2.7,
+       -2.9
+      ],
+      "roll": 14,
+      "yaw": 6,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "zoe": {
+      "p": [
+       5.3,
+       -0.6
+      ],
+      "roll": -56,
+      "yaw": -10,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "theo": {
+      "p": [
+       -5.3,
+       -0.5
+      ],
+      "roll": 60,
+      "yaw": 10,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "lily": {
+      "p": [
+       2.9,
+       1.2
+      ],
+      "roll": -28,
+      "yaw": 0,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "jax": {
+      "p": [
+       -2.9,
+       1.3
+      ],
+      "roll": 30,
+      "yaw": 0,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "nora": {
+      "p": [
+       0,
+       -0.6
+      ],
+      "roll": 8,
+      "yaw": 0,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "tess": {
+      "p": [
+       4.4,
+       4.2
+      ],
+      "roll": -140,
+      "yaw": 0,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     },
+     "milo": {
+      "p": [
+       -4.4,
+       4.2
+      ],
+      "roll": 146,
+      "yaw": 0,
+      "join": "w5+0.38",
+      "dur": 0.3,
+      "peak": 2.4
+     }
+    }
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w2+0.00",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w4+0.00",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w2+0.03",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w4+0.02",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w2+0.06",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w4+0.04",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w2+0.09",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w4+0.06",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w2+0.12",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w4+0.08",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w2+0.15",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w4+0.10",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w2+0.18",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w4+0.12",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": "w2+0.21",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": "w4+0.14",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "pre",
+     "pose": "hands_on_head",
+     "keep": true,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w2+0.24",
+     "pose": {
+      "larm.swing": 30,
+      "larm.raise": 24,
+      "larm.twist": 0,
+      "rarm.swing": 30,
+      "rarm.raise": 24,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": -12
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w4+0.16",
+     "pose": {
+      "larm.swing": 46,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 46,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": -14,
+      "head.tilt": 0,
+      "torso.pitch": 16
+     },
+     "keep": true,
+     "face": "furious"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w5+0.16",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    }
+   ],
+   "signs": [
+    {
+     "text": "NO!",
+     "pos": [
+      0,
+      5.2,
+      8.7
+     ],
+     "show": "w5",
+     "hide": "w5+0.3",
+     "size": 1.6,
+     "color": "#ef4444"
+    }
+   ],
+   "bursts": [
+    {
+     "at": "w5+0.38",
+     "pos": [
+      0,
+      2.8,
+      7
+     ],
+     "radius": 6,
+     "n": 20,
+     "frames": 6
+    }
+   ],
+   "frames": [
+    {
+     "name": "h",
+     "pos": [
+      0,
+      3.6,
+      -2.26
+     ],
+     "size": [
+      8.48,
+      2,
+      9.8
+     ]
+    },
+    {
+     "name": "b",
+     "pos": [
+      0,
+      -1,
+      -3.47
+     ],
+     "size": [
+      12.48,
+      2,
+      14.42
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:h",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.22
+    },
+    {
+     "at": "w5+0.18",
+     "on": "prop:b",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "kick": "w5+0.38"
+    }
+   ],
+   "cap_y": 0.7,
+   "text": "And the whole class yelled, no!",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "mia": [
+     0,
+     0,
+     0
+    ],
+    "kai": [
+     0,
+     0,
+     0
+    ],
+    "zoe": [
+     0,
+     0,
+     0
+    ],
+    "theo": [
+     0,
+     0,
+     0
+    ],
+    "lily": [
+     0,
+     0,
+     0
+    ],
+    "jax": [
+     0,
+     0,
+     0
+    ],
+    "nora": [
+     0,
+     0,
+     0
+    ],
+    "tess": [
+     0,
+     0,
+     0
+    ],
+    "milo": [
+     0,
+     0,
+     0
+    ],
+    "leo": [
+     0.98,
+     6.0,
+     -12
+    ],
+    "teach": [
+     -0.98,
+     6.0,
+     12
+    ]
+   },
+   "contacts": [
+    [
+     "leo",
+     "teach",
+     0,
+     "end"
+    ]
+   ],
+   "ball": {
+    "c": [
+     0,
+     -3.4
+    ],
+    "r": 6.6,
+    "z": 6.9,
+    "n": 18,
+    "seed": 11,
+    "clear": 2.3,
+    "x": [
+     [
+      "w0",
+      -0.8
+     ],
+     [
+      "w4",
+      0.8
+     ],
+     [
+      "w6",
+      -0.6
+     ],
+     [
+      "w6+1.4",
+      0.4
+     ]
+    ],
+    "members": {
+     "mia": {
+      "p": [
+       2.7,
+       -3.0
+      ],
+      "roll": -12,
+      "yaw": -6
+     },
+     "kai": {
+      "p": [
+       -2.7,
+       -2.9
+      ],
+      "roll": 14,
+      "yaw": 6
+     },
+     "zoe": {
+      "p": [
+       5.3,
+       -0.6
+      ],
+      "roll": -56,
+      "yaw": -10
+     },
+     "theo": {
+      "p": [
+       -5.3,
+       -0.5
+      ],
+      "roll": 60,
+      "yaw": 10
+     },
+     "lily": {
+      "p": [
+       2.9,
+       1.2
+      ],
+      "roll": -28,
+      "yaw": 0
+     },
+     "jax": {
+      "p": [
+       -2.9,
+       1.3
+      ],
+      "roll": 30,
+      "yaw": 0
+     },
+     "nora": {
+      "p": [
+       0,
+       -0.6
+      ],
+      "roll": 8,
+      "yaw": 0
+     },
+     "tess": {
+      "p": [
+       4.4,
+       4.2
+      ],
+      "roll": -140,
+      "yaw": 0
+     },
+     "milo": {
+      "p": [
+       -4.4,
+       4.2
+      ],
+      "roll": 146,
+      "yaw": 0
+     }
+    }
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "cry"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 12,
+      "larm.raise": 74,
+      "larm.twist": 0,
+      "rarm.swing": 12,
+      "rarm.raise": 74,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "scream"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 100,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 40,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "pre",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 40,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 90,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "leo",
+     "do": "launch",
+     "at": "pre",
+     "by": [
+      2.2,
+      0,
+      0
+     ],
+     "peak": 0,
+     "dur": 0.05,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 44,
+      "larm.twist": -27,
+      "rarm.swing": 0,
+      "rarm.raise": 44,
+      "rarm.twist": -27,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 14,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "smug",
+     "start": [
+      2.2,
+      0,
+      0
+     ]
+    },
+    {
+     "who": "teach",
+     "do": "launch",
+     "at": "pre",
+     "by": [
+      -2.2,
+      0,
+      0
+     ],
+     "peak": 0,
+     "dur": 0.05,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 44,
+      "larm.twist": -27,
+      "rarm.swing": 0,
+      "rarm.raise": 44,
+      "rarm.twist": -27,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -14,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "grin",
+     "start": [
+      -2.2,
+      0,
+      0
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "happy"
+    },
+    {
+     "who": "teach",
+     "do": "face",
+     "at": "w5",
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w6+0.4",
+     "pose": {
+      "larm.swing": 24,
+      "larm.raise": 16,
+      "larm.twist": 0,
+      "rarm.swing": 24,
+      "rarm.raise": 16,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 10,
+      "head.tilt": 0,
+      "torso.pitch": 14
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "w6+0.4",
+     "pose": {
+      "larm.swing": 24,
+      "larm.raise": 16,
+      "larm.twist": 0,
+      "rarm.swing": 24,
+      "rarm.raise": 16,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 10,
+      "head.tilt": 0,
+      "torso.pitch": 14
+     },
+     "keep": true,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "launch",
+     "at": "w6+0.92",
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.3,
+     "dur": 0.16,
+     "pose": {
+      "larm.swing": 70,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 70,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       8,
+       8
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "shock",
+     "start": [
+      2.2,
+      0,
+      0
+     ]
+    },
+    {
+     "who": "teach",
+     "do": "launch",
+     "at": "w6+0.92",
+     "by": [
+      0,
+      0,
+      0
+     ],
+     "peak": 0.3,
+     "dur": 0.16,
+     "pose": {
+      "larm.swing": 70,
+      "larm.raise": 34,
+      "larm.twist": 0,
+      "rarm.swing": 70,
+      "rarm.raise": 34,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 0,
+      "torso.pitch": 0,
+      "legs.raise": [
+       8,
+       8
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "quiet": true,
+     "face": "shock",
+     "start": [
+      -2.2,
+      0,
+      0
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w6+1.1",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 10,
+      "larm.twist": 0,
+      "rarm.swing": 60,
+      "rarm.raise": 78,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": -10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "teach",
+     "do": "pose",
+     "at": "w6+1.1",
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 78,
+      "larm.twist": 0,
+      "rarm.swing": 0,
+      "rarm.raise": 10,
+      "rarm.twist": 0,
+      "torso.roll": 0,
+      "head.nod": 0,
+      "head.tilt": 10,
+      "torso.pitch": 0,
+      "legs.raise": [
+       0,
+       0
+      ],
+      "legs.swing": [
+       0,
+       0
+      ]
+     },
+     "keep": true,
+     "face": "pain"
+    },
+    {
+     "who": "leo",
+     "do": "tilt",
+     "at": "w6+1.06",
+     "roll": -8,
+     "wob": 6
+    },
+    {
+     "who": "teach",
+     "do": "tilt",
+     "at": "w6+1.06",
+     "roll": 8,
+     "wob": 6
+    }
+   ],
+   "signs": [
+    {
+     "text": "PHEW!",
+     "pos": [
+      2.45,
+      6.2,
+      7.0
+     ],
+     "show": "w6+0.42",
+     "hide": "w6+0.94",
+     "size": 0.52
+    },
+    {
+     "text": "PHEW!",
+     "pos": [
+      -2.45,
+      6.2,
+      7.0
+     ],
+     "show": "w6+0.42",
+     "hide": "w6+0.94",
+     "size": 0.52,
+     "sfx": "tick"
+    }
+   ],
+   "bursts": [
+    {
+     "at": "w6+1.08",
+     "pos": [
+      0,
+      7.4,
+      5.0
+     ],
+     "radius": 2.8,
+     "n": 14,
+     "frames": 7
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w6+0.9",
+     0.8
+    ],
+    [
+     "punch",
+     "w6+1.08",
+     1.0
+    ],
+    [
+     "boing",
+     "w6+1.1",
+     0.6
+    ]
+   ],
+   "frames": [
+    {
+     "name": "b",
+     "pos": [
+      0,
+      0,
+      -3.11
+     ],
+     "size": [
+      11.68,
+      2,
+      13.5
+     ]
+    },
+    {
+     "name": "p",
+     "pos": [
+      0,
+      5.6,
+      -1.67
+     ],
+     "size": [
+      7.52,
+      2,
+      8.69
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:b",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w6+0.2",
+     "on": "prop:p",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "kick": "w6+1.08"
+    }
+   ],
+   "cap_y": 0.77,
+   "text": "They all said no. Now they're stuck.",
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}
