@@ -1,0 +1,24 @@
+{
+ "mode": "list",
+ "channel": "news",
+ "run": "53217737594",
+ "at": "2027-01-01T23:41:09+00:00",
+ "channel_title": "Far Corner",
+ "channel_ok": true,
+ "checked_threads": 3,
+ "need_reply": 1,
+ "items": [
+  {
+   "id": "UgwpXYgVC_F6EwQZujl4AaABAg",
+   "state": "new",
+   "video": "pjWTpve49R4",
+   "at": "2026-12-30T22:51:41Z",
+   "likes": 0,
+   "text": "Don’t recommend this channel",
+   "by_us": false,
+   "thread": [],
+   "link": "https://www.youtube.com/watch?v=pjWTpve49R4&lc=UgwpXYgVC_F6EwQZujl4AaABAg",
+   "title": "Why Were Liverpool Down to 10 Men? ⏱️ #shorts"
+  }
+ ]
+}
